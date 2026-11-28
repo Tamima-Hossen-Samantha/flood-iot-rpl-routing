@@ -1,0 +1,5 @@
+scenario,n_pairs,mean_diff_pct,ci95_half,t_stat,significant_p05,pred_wins,ties,mrhof_wins
+stable,30,-0.23,2.15,-0.22,no,13,5,12
+single-link,30,-0.58,2.63,-0.45,no,14,4,12
+all-links,30,0.98,2.48,0.81,no,12,5,13
+sensor-death,30,0.02,2.79,0.01,no,12,2,16

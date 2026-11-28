@@ -1,0 +1,1917 @@
+msg_id,sensor_id,msg_type,generated_at_s,deadline_at_s,event_at_s,arrived_at_s,status,drop_reason,path
+r6-5,6,routine,0.000,,0.110,,dropped,link 6->0 failed after 4,6
+r2-1,2,routine,0.000,,0.220,,dropped,link 6->0 failed after 4,2 -> 6
+r7-6,7,routine,0.000,,0.250,,dropped,link 18->15 failed after 4,7 -> 18
+r3-2,3,routine,0.000,,0.330,,dropped,link 6->0 failed after 4,3 -> 6
+r4-3,4,routine,0.000,,0.440,,dropped,link 6->0 failed after 4,4 -> 6
+r5-4,5,routine,0.000,,0.460,0.460,delivered,,5 -> 6 -> 0
+r12-11,12,routine,0.000,,0.570,,dropped,link 6->0 failed after 4,12 -> 6
+r13-12,13,routine,0.000,,0.590,0.590,delivered,,13 -> 6 -> 0
+r14-13,14,routine,0.000,,0.640,0.640,delivered,,14 -> 6 -> 0
+r15-14,15,routine,0.000,,0.660,0.660,delivered,,15 -> 6 -> 0
+r21-20,21,routine,0.000,,0.680,0.680,delivered,,21 -> 6 -> 0
+r22-21,22,routine,0.000,,0.700,0.700,delivered,,22 -> 6 -> 0
+r1-0,1,routine,0.000,,0.810,0.810,delivered,,1 -> 5 -> 6 -> 0
+r17-16,17,routine,0.000,,0.860,0.860,delivered,,17 -> 6 -> 0
+r8-7,8,routine,0.000,,0.910,0.910,delivered,,8 -> 5 -> 6 -> 0
+r24-23,24,routine,0.000,,1.020,,dropped,link 6->0 failed after 4,24 -> 17 -> 6
+r18-17,18,routine,0.000,,1.100,1.100,delivered,,18 -> 15 -> 6 -> 0
+a7-1,7,alarm,1.000,3.000,1.160,,lost,link 18->15 failed after 4,7 -> 18
+r25-24,25,routine,0.000,,1.210,,dropped,link 6->0 failed after 4,25 -> 21 -> 6
+r10-9,10,routine,0.000,,1.320,,dropped,link 6->0 failed after 4,10 -> 5 -> 6
+r20-19,20,routine,0.000,,1.370,1.370,delivered,,20 -> 18 -> 15 -> 6 -> 0
+r11-10,11,routine,0.000,,1.480,,dropped,link 6->0 failed after 4,11 -> 2 -> 6
+r19-18,19,routine,0.000,,1.500,1.500,delivered,,19 -> 5 -> 6 -> 0
+r28-27,28,routine,0.000,,1.520,1.520,delivered,,28 -> 11 -> 2 -> 6 -> 0
+r16-15,16,routine,0.000,,1.600,1.600,delivered,,16 -> 12 -> 6 -> 0
+r30-29,30,routine,0.000,,1.620,1.620,delivered,,30 -> 18 -> 15 -> 6 -> 0
+r9-8,9,routine,0.000,,1.640,1.640,delivered,,9 -> 11 -> 2 -> 6 -> 0
+r23-22,23,routine,0.000,,1.660,1.660,delivered,,23 -> 12 -> 6 -> 0
+a19-0,19,alarm,0.000,2.000,1.740,1.740,on_time,,19 -> 5 -> 6 -> 0
+r29-28,29,routine,0.000,,1.760,1.760,delivered,,29 -> 20 -> 18 -> 15 -> 6 -> 0
+r26-25,26,routine,0.000,,1.840,1.840,delivered,,26 -> 20 -> 18 -> 15 -> 6 -> 0
+r27-26,27,routine,0.000,,1.890,1.890,delivered,,27 -> 30 -> 18 -> 15 -> 6 -> 0
+a11-2,11,alarm,4.000,6.000,4.110,,lost,link 11->2 failed after 4,11
+r6-35,6,routine,5.000,,5.050,5.050,delivered,,6 -> 0
+r8-36,8,routine,5.000,,5.110,,dropped,link 8->5 failed after 4,8
+r15-42,15,routine,5.000,,5.110,,dropped,link 15->6 failed after 4,15
+r26-52,26,routine,5.000,,5.110,,dropped,link 26->20 failed after 4,26
+r3-32,3,routine,5.000,,5.160,5.160,delivered,,3 -> 6 -> 0
+r28-54,28,routine,5.000,,5.240,,dropped,link 11->2 failed after 4,28 -> 11
+r4-33,4,routine,5.000,,5.240,5.240,delivered,,4 -> 6 -> 0
+r5-34,5,routine,5.000,,5.260,5.260,delivered,,5 -> 6 -> 0
+r12-39,12,routine,5.000,,5.370,,dropped,link 6->0 failed after 4,12 -> 6
+r14-41,14,routine,5.000,,5.390,5.390,delivered,,14 -> 6 -> 0
+r17-44,17,routine,5.000,,5.410,5.410,delivered,,17 -> 6 -> 0
+r29-55,29,routine,5.000,,5.430,,dropped,link 18->15 failed after 4,29 -> 20 -> 18
+r21-47,21,routine,5.000,,5.490,5.490,delivered,,21 -> 6 -> 0
+r23-49,23,routine,5.000,,5.540,5.540,delivered,,23 -> 12 -> 6 -> 0
+r2-31,2,routine,5.000,,5.650,,dropped,link 6->0 failed after 4,2 -> 6
+r19-57,19,routine,5.000,,5.730,5.730,delivered,,19 -> 5 -> 6 -> 0
+r24-50,24,routine,5.000,,5.780,5.780,delivered,,24 -> 17 -> 6 -> 0
+r11-59,11,routine,5.000,,5.830,5.830,delivered,,11 -> 2 -> 6 -> 0
+r25-51,25,routine,5.000,,5.850,5.850,delivered,,25 -> 21 -> 6 -> 0
+r13-40,13,routine,5.000,,5.960,,dropped,link 6->0 failed after 4,13 -> 6
+r22-48,22,routine,5.000,,6.010,6.010,delivered,,22 -> 6 -> 0
+r16-43,16,routine,5.000,,6.030,6.030,delivered,,16 -> 12 -> 6 -> 0
+r1-30,1,routine,5.000,,6.140,,dropped,link 6->0 failed after 4,1 -> 5 -> 6
+r18-45,18,routine,5.000,,6.250,6.250,delivered,,18 -> 15 -> 6 -> 0
+r10-38,10,routine,5.000,,6.330,6.330,delivered,,10 -> 5 -> 6 -> 0
+r9-37,9,routine,5.000,,6.350,6.350,delivered,,9 -> 11 -> 2 -> 6 -> 0
+r20-46,20,routine,5.000,,6.460,,dropped,link 6->0 failed after 4,20 -> 18 -> 15 -> 6
+r7-58,7,routine,5.000,,6.540,6.540,delivered,,7 -> 18 -> 15 -> 6 -> 0
+a9-3,9,alarm,5.000,7.000,6.590,6.590,on_time,,9 -> 11 -> 2 -> 6 -> 0
+r30-56,30,routine,5.000,,6.610,6.610,delivered,,30 -> 18 -> 15 -> 6 -> 0
+r27-53,27,routine,5.000,,6.630,6.630,delivered,,27 -> 30 -> 18 -> 15 -> 6 -> 0
+a16-4,16,alarm,6.000,8.000,6.650,6.650,on_time,,16 -> 12 -> 6 -> 0
+a9-5,9,alarm,7.000,9.000,7.140,7.140,on_time,,9 -> 11 -> 2 -> 6 -> 0
+r6-65,6,routine,10.000,,10.050,10.050,delivered,,6 -> 0
+r4-63,4,routine,10.000,,10.070,10.070,delivered,,4 -> 6 -> 0
+r5-64,5,routine,10.000,,10.110,,dropped,link 5->6 failed after 4,5
+r20-74,20,routine,10.000,,10.110,,dropped,link 20->18 failed after 4,20
+r24-78,24,routine,10.000,,10.110,,dropped,link 24->17 failed after 4,24
+r12-68,12,routine,10.000,,10.150,10.150,delivered,,12 -> 6 -> 0
+r14-70,14,routine,10.000,,10.170,10.170,delivered,,14 -> 6 -> 0
+r15-71,15,routine,10.000,,10.220,10.220,delivered,,15 -> 6 -> 0
+r27-81,27,routine,10.000,,10.280,,dropped,link 15->6 failed after 4,27 -> 30 -> 18 -> 15
+r17-72,17,routine,10.000,,10.330,,dropped,link 6->0 failed after 4,17 -> 6
+r26-80,26,routine,10.000,,10.340,,dropped,link 2->6 failed after 4,26 -> 28 -> 11 -> 2
+r18-73,18,routine,10.000,,10.350,10.350,delivered,,18 -> 15 -> 6 -> 0
+r2-61,2,routine,10.000,,10.460,,dropped,link 6->0 failed after 4,2 -> 6
+r3-62,3,routine,10.000,,10.480,10.480,delivered,,3 -> 6 -> 0
+r13-69,13,routine,10.000,,10.530,10.530,delivered,,13 -> 6 -> 0
+r22-76,22,routine,10.000,,10.580,10.580,delivered,,22 -> 6 -> 0
+r11-87,11,routine,10.000,,10.660,10.660,delivered,,11 -> 2 -> 6 -> 0
+r21-75,21,routine,10.000,,10.680,10.680,delivered,,21 -> 6 -> 0
+r8-66,8,routine,10.000,,10.730,10.730,delivered,,8 -> 21 -> 6 -> 0
+r25-79,25,routine,10.000,,10.750,10.750,delivered,,25 -> 21 -> 6 -> 0
+r23-77,23,routine,10.000,,10.860,,dropped,link 6->0 failed after 4,23 -> 12 -> 6
+r1-60,1,routine,10.000,,10.880,10.880,delivered,,1 -> 5 -> 6 -> 0
+r7-86,7,routine,10.000,,10.990,,dropped,link 6->0 failed after 4,7 -> 18 -> 15 -> 6
+r30-84,30,routine,10.000,,11.010,11.010,delivered,,30 -> 18 -> 15 -> 6 -> 0
+r16-88,16,routine,10.000,,11.060,11.060,delivered,,16 -> 12 -> 6 -> 0
+r10-67,10,routine,10.000,,11.140,11.140,delivered,,10 -> 5 -> 6 -> 0
+r28-82,28,routine,10.000,,11.160,11.160,delivered,,28 -> 11 -> 2 -> 6 -> 0
+r9-89,9,routine,10.000,,11.180,11.180,delivered,,9 -> 11 -> 2 -> 6 -> 0
+r19-85,19,routine,10.000,,11.290,,dropped,link 6->0 failed after 4,19 -> 5 -> 6
+r29-83,29,routine,10.000,,11.340,11.340,delivered,,29 -> 20 -> 18 -> 15 -> 6 -> 0
+r6-95,6,routine,15.000,,15.080,15.080,delivered,,6 -> 0
+r20-104,20,routine,15.000,,15.110,,dropped,link 20->18 failed after 4,20
+r24-108,24,routine,15.000,,15.110,,dropped,link 24->17 failed after 4,24
+r2-91,2,routine,15.000,,15.160,15.160,delivered,,2 -> 6 -> 0
+r4-93,4,routine,15.000,,15.240,15.240,delivered,,4 -> 6 -> 0
+r5-94,5,routine,15.000,,15.260,15.260,delivered,,5 -> 6 -> 0
+r9-119,9,routine,15.000,,15.290,,dropped,link 2->6 failed after 4,9 -> 11 -> 2
+r14-100,14,routine,15.000,,15.310,15.310,delivered,,14 -> 6 -> 0
+r7-116,7,routine,15.000,,15.350,,dropped,link 15->6 failed after 4,7 -> 18 -> 15
+r17-102,17,routine,15.000,,15.420,15.420,delivered,,17 -> 6 -> 0
+r21-105,21,routine,15.000,,15.440,15.440,delivered,,21 -> 6 -> 0
+r22-106,22,routine,15.000,,15.490,15.490,delivered,,22 -> 6 -> 0
+r1-90,1,routine,15.000,,15.570,15.570,delivered,,1 -> 5 -> 6 -> 0
+r8-96,8,routine,15.000,,15.680,,dropped,link 6->0 failed after 4,8 -> 21 -> 6
+r3-92,3,routine,15.000,,15.790,,dropped,link 6->0 failed after 4,3 -> 6
+r12-98,12,routine,15.000,,15.900,,dropped,link 6->0 failed after 4,12 -> 6
+r13-99,13,routine,15.000,,15.920,15.920,delivered,,13 -> 6 -> 0
+r15-101,15,routine,15.000,,16.030,16.030,delivered,,15 -> 6 -> 0
+r25-109,25,routine,15.000,,16.140,16.140,delivered,,25 -> 21 -> 6 -> 0
+r10-97,10,routine,15.000,,16.250,16.250,delivered,,10 -> 5 -> 6 -> 0
+r18-103,18,routine,15.000,,16.360,16.360,delivered,,18 -> 15 -> 6 -> 0
+r11-117,11,routine,15.000,,16.380,16.380,delivered,,11 -> 2 -> 6 -> 0
+r23-107,23,routine,15.000,,16.430,16.430,delivered,,23 -> 12 -> 6 -> 0
+r19-115,19,routine,15.000,,16.480,16.480,delivered,,19 -> 5 -> 6 -> 0
+r16-118,16,routine,15.000,,16.590,,dropped,link 6->0 failed after 4,16 -> 12 -> 6
+r28-112,28,routine,15.000,,16.610,16.610,delivered,,28 -> 11 -> 2 -> 6 -> 0
+r30-114,30,routine,15.000,,16.720,16.720,delivered,,30 -> 18 -> 15 -> 6 -> 0
+r26-110,26,routine,15.000,,16.800,16.800,delivered,,26 -> 28 -> 11 -> 2 -> 6 -> 0
+r27-111,27,routine,15.000,,16.850,16.850,delivered,,27 -> 30 -> 18 -> 15 -> 6 -> 0
+r29-113,29,routine,15.000,,16.900,16.900,delivered,,29 -> 20 -> 18 -> 15 -> 6 -> 0
+a17-6,17,alarm,17.000,19.000,17.070,17.070,on_time,,17 -> 6 -> 0
+r6-125,6,routine,20.000,,20.110,,dropped,link 6->0 failed after 4,6
+r25-138,25,routine,20.000,,20.110,,dropped,link 25->21 failed after 4,25
+r2-121,2,routine,20.000,,20.160,20.160,delivered,,2 -> 6 -> 0
+r3-122,3,routine,20.000,,20.270,,dropped,link 6->0 failed after 4,3 -> 6
+r4-123,4,routine,20.000,,20.320,20.320,delivered,,4 -> 6 -> 0
+r12-128,12,routine,20.000,,20.340,20.340,delivered,,12 -> 6 -> 0
+r15-131,15,routine,20.000,,20.450,,dropped,link 6->0 failed after 4,15 -> 6
+r22-135,22,routine,20.000,,20.560,,dropped,link 6->0 failed after 4,22 -> 6
+r17-149,17,routine,20.000,,20.670,,dropped,link 6->0 failed after 4,17 -> 6
+r11-146,11,routine,20.000,,20.690,20.690,delivered,,11 -> 2 -> 6 -> 0
+r5-124,5,routine,20.000,,20.740,20.740,delivered,,5 -> 6 -> 0
+r21-134,21,routine,20.000,,20.760,20.760,delivered,,21 -> 6 -> 0
+r23-136,23,routine,20.000,,20.840,20.840,delivered,,23 -> 12 -> 6 -> 0
+r18-132,18,routine,20.000,,20.890,20.890,delivered,,18 -> 15 -> 6 -> 0
+r13-129,13,routine,20.000,,21.000,,dropped,link 6->0 failed after 4,13 -> 6
+r14-130,14,routine,20.000,,21.110,,dropped,link 6->0 failed after 4,14 -> 6
+r16-147,16,routine,20.000,,21.220,,dropped,link 6->0 failed after 4,16 -> 12 -> 6
+r20-133,20,routine,20.000,,21.300,21.300,delivered,,20 -> 18 -> 15 -> 6 -> 0
+r8-126,8,routine,20.000,,21.320,21.320,delivered,,8 -> 21 -> 6 -> 0
+r28-141,28,routine,20.000,,21.370,21.370,delivered,,28 -> 11 -> 2 -> 6 -> 0
+r19-144,19,routine,20.000,,21.480,21.480,delivered,,19 -> 5 -> 6 -> 0
+r24-137,24,routine,20.000,,21.590,21.590,delivered,,24 -> 13 -> 6 -> 0
+r7-145,7,routine,20.000,,21.640,21.640,delivered,,7 -> 18 -> 15 -> 6 -> 0
+r9-148,9,routine,20.000,,21.660,21.660,delivered,,9 -> 11 -> 2 -> 6 -> 0
+r30-143,30,routine,20.000,,21.770,,dropped,link 6->0 failed after 4,30 -> 18 -> 15 -> 6
+r27-140,27,routine,20.000,,21.790,21.790,delivered,,27 -> 30 -> 18 -> 15 -> 6 -> 0
+r10-127,10,routine,20.000,,21.900,,dropped,link 6->0 failed after 4,10 -> 5 -> 6
+r29-142,29,routine,20.000,,21.920,21.920,delivered,,29 -> 11 -> 2 -> 6 -> 0
+r1-120,1,routine,20.000,,21.940,21.940,delivered,,1 -> 5 -> 6 -> 0
+r26-139,26,routine,20.000,,22.020,22.020,delivered,,26 -> 28 -> 11 -> 2 -> 6 -> 0
+r6-155,6,routine,25.000,,25.020,25.020,delivered,,6 -> 0
+r4-153,4,routine,25.000,,25.040,25.040,delivered,,4 -> 6 -> 0
+r12-158,12,routine,25.000,,25.150,,dropped,link 6->0 failed after 4,12 -> 6
+r13-159,13,routine,25.000,,25.200,25.200,delivered,,13 -> 6 -> 0
+r29-172,29,routine,25.000,,25.240,,dropped,link 2->6 failed after 4,29 -> 11 -> 2
+r7-175,7,routine,25.000,,25.240,,dropped,link 15->6 failed after 4,7 -> 18 -> 15
+r15-161,15,routine,25.000,,25.310,,dropped,link 6->0 failed after 4,15 -> 6
+r21-164,21,routine,25.000,,25.330,25.330,delivered,,21 -> 6 -> 0
+r17-179,17,routine,25.000,,25.350,25.350,delivered,,17 -> 6 -> 0
+r30-173,30,routine,25.000,,25.370,,dropped,link 15->6 failed after 4,30 -> 18 -> 15
+r8-156,8,routine,25.000,,25.460,25.460,delivered,,8 -> 21 -> 6 -> 0
+r2-151,2,routine,25.000,,25.570,,dropped,link 6->0 failed after 4,2 -> 6
+r5-154,5,routine,25.000,,25.680,,dropped,link 6->0 failed after 4,5 -> 6
+r22-165,22,routine,25.000,,25.700,25.700,delivered,,22 -> 6 -> 0
+r1-150,1,routine,25.000,,25.750,25.750,delivered,,1 -> 5 -> 6 -> 0
+r3-152,3,routine,25.000,,25.800,25.800,delivered,,3 -> 6 -> 0
+r14-160,14,routine,25.000,,25.820,25.820,delivered,,14 -> 6 -> 0
+r25-168,25,routine,25.000,,25.870,25.870,delivered,,25 -> 21 -> 6 -> 0
+r23-166,23,routine,25.000,,25.980,25.980,delivered,,23 -> 12 -> 6 -> 0
+r18-162,18,routine,25.000,,26.090,,dropped,link 6->0 failed after 4,18 -> 15 -> 6
+r16-177,16,routine,25.000,,26.170,26.170,delivered,,16 -> 12 -> 6 -> 0
+r24-167,24,routine,25.000,,26.250,26.250,delivered,,24 -> 13 -> 6 -> 0
+r11-176,11,routine,25.000,,26.360,,dropped,link 6->0 failed after 4,11 -> 2 -> 6
+r10-157,10,routine,25.000,,26.380,26.380,delivered,,10 -> 5 -> 6 -> 0
+r19-174,19,routine,25.000,,26.430,26.430,delivered,,19 -> 5 -> 6 -> 0
+r20-163,20,routine,25.000,,26.540,26.540,delivered,,20 -> 18 -> 15 -> 6 -> 0
+r9-178,9,routine,25.000,,26.590,26.590,delivered,,9 -> 11 -> 2 -> 6 -> 0
+r27-170,27,routine,25.000,,26.610,26.610,delivered,,27 -> 30 -> 18 -> 15 -> 6 -> 0
+r28-171,28,routine,25.000,,26.690,26.690,delivered,,28 -> 11 -> 2 -> 6 -> 0
+r26-169,26,routine,25.000,,26.770,26.770,delivered,,26 -> 28 -> 11 -> 2 -> 6 -> 0
+a30-7,30,alarm,29.000,31.000,29.110,,lost,link 30->18 failed after 4,30
+a7-8,7,alarm,29.000,31.000,29.170,,lost,link 6->0 failed after 4,7 -> 18 -> 15 -> 6
+r6-185,6,routine,30.000,,30.110,,dropped,link 6->0 failed after 4,6
+r4-183,4,routine,30.000,,30.130,30.130,delivered,,4 -> 6 -> 0
+r26-199,26,routine,30.000,,30.160,,dropped,link 28->11 failed after 4,26 -> 28
+r5-184,5,routine,30.000,,30.180,30.180,delivered,,5 -> 6 -> 0
+r14-190,14,routine,30.000,,30.230,30.230,delivered,,14 -> 6 -> 0
+r20-193,20,routine,30.000,,30.270,,dropped,link 15->6 failed after 4,20 -> 18 -> 15
+r21-194,21,routine,30.000,,30.280,30.280,delivered,,21 -> 6 -> 0
+r27-200,27,routine,30.000,,30.320,,dropped,link 18->15 failed after 4,27 -> 30 -> 18
+r17-207,17,routine,30.000,,30.360,30.360,delivered,,17 -> 6 -> 0
+r2-181,2,routine,30.000,,30.470,,dropped,link 6->0 failed after 4,2 -> 6
+r3-182,3,routine,30.000,,30.490,30.490,delivered,,3 -> 6 -> 0
+r12-188,12,routine,30.000,,30.600,,dropped,link 6->0 failed after 4,12 -> 6
+r13-189,13,routine,30.000,,30.710,,dropped,link 6->0 failed after 4,13 -> 6
+r15-191,15,routine,30.000,,30.760,30.760,delivered,,15 -> 6 -> 0
+r22-195,22,routine,30.000,,30.840,30.840,delivered,,22 -> 6 -> 0
+r1-180,1,routine,30.000,,30.950,30.950,delivered,,1 -> 5 -> 6 -> 0
+r25-198,25,routine,30.000,,31.060,31.060,delivered,,25 -> 21 -> 6 -> 0
+r11-204,11,routine,30.000,,31.110,31.110,delivered,,11 -> 2 -> 6 -> 0
+r23-196,23,routine,30.000,,31.160,31.160,delivered,,23 -> 12 -> 6 -> 0
+r24-197,24,routine,30.000,,31.210,31.210,delivered,,24 -> 13 -> 6 -> 0
+r18-192,18,routine,30.000,,31.230,31.230,delivered,,18 -> 15 -> 6 -> 0
+r8-186,8,routine,30.000,,31.250,31.250,delivered,,8 -> 21 -> 6 -> 0
+r16-205,16,routine,30.000,,31.270,31.270,delivered,,16 -> 12 -> 6 -> 0
+r7-209,7,routine,30.000,,31.350,31.350,delivered,,7 -> 18 -> 15 -> 6 -> 0
+r10-187,10,routine,30.000,,31.370,31.370,delivered,,10 -> 5 -> 6 -> 0
+r9-206,9,routine,30.000,,31.390,31.390,delivered,,9 -> 11 -> 2 -> 6 -> 0
+r28-201,28,routine,30.000,,31.440,31.440,delivered,,28 -> 11 -> 2 -> 6 -> 0
+r19-203,19,routine,30.000,,31.460,31.460,delivered,,19 -> 5 -> 6 -> 0
+r29-202,29,routine,30.000,,31.540,31.540,delivered,,29 -> 11 -> 2 -> 6 -> 0
+r30-208,30,routine,30.000,,31.560,31.560,delivered,,30 -> 18 -> 15 -> 6 -> 0
+r6-215,6,routine,35.000,,35.080,35.080,delivered,,6 -> 0
+r29-232,29,routine,35.000,,35.110,,dropped,link 29->11 failed after 4,29
+r20-223,20,routine,35.000,,35.130,,dropped,link 18->15 failed after 4,20 -> 18
+r2-211,2,routine,35.000,,35.160,35.160,delivered,,2 -> 6 -> 0
+r3-212,3,routine,35.000,,35.180,35.180,delivered,,3 -> 6 -> 0
+r27-230,27,routine,35.000,,35.190,,dropped,link 30->18 failed after 4,27 -> 30
+r4-213,4,routine,35.000,,35.200,35.200,delivered,,4 -> 6 -> 0
+r12-218,12,routine,35.000,,35.220,35.220,delivered,,12 -> 6 -> 0
+r13-219,13,routine,35.000,,35.330,,dropped,link 6->0 failed after 4,13 -> 6
+r21-224,21,routine,35.000,,35.350,35.350,delivered,,21 -> 6 -> 0
+r11-234,11,routine,35.000,,35.460,,dropped,link 6->0 failed after 4,11 -> 2 -> 6
+r23-226,23,routine,35.000,,35.540,35.540,delivered,,23 -> 12 -> 6 -> 0
+r5-214,5,routine,35.000,,35.620,35.620,delivered,,5 -> 6 -> 0
+r14-220,14,routine,35.000,,35.700,35.700,delivered,,14 -> 6 -> 0
+r22-225,22,routine,35.000,,35.750,35.750,delivered,,22 -> 6 -> 0
+r17-237,17,routine,35.000,,35.860,,dropped,link 6->0 failed after 4,17 -> 6
+r1-210,1,routine,35.000,,35.880,35.880,delivered,,1 -> 5 -> 6 -> 0
+r25-228,25,routine,35.000,,35.930,35.930,delivered,,25 -> 21 -> 6 -> 0
+r16-235,16,routine,35.000,,35.950,35.950,delivered,,16 -> 12 -> 6 -> 0
+r19-233,19,routine,35.000,,36.000,36.000,delivered,,19 -> 5 -> 6 -> 0
+r15-221,15,routine,35.000,,36.020,36.020,delivered,,15 -> 6 -> 0
+r24-227,24,routine,35.000,,36.040,36.040,delivered,,24 -> 13 -> 6 -> 0
+r18-222,18,routine,35.000,,36.150,36.150,delivered,,18 -> 15 -> 6 -> 0
+r10-217,10,routine,35.000,,36.170,36.170,delivered,,10 -> 5 -> 6 -> 0
+r9-236,9,routine,35.000,,36.220,36.220,delivered,,9 -> 11 -> 2 -> 6 -> 0
+r8-216,8,routine,35.000,,36.270,36.270,delivered,,8 -> 21 -> 6 -> 0
+r28-231,28,routine,35.000,,36.290,36.290,delivered,,28 -> 11 -> 2 -> 6 -> 0
+r7-239,7,routine,35.000,,36.370,36.370,delivered,,7 -> 18 -> 15 -> 6 -> 0
+r26-229,26,routine,35.000,,36.480,,dropped,link 6->0 failed after 4,26 -> 28 -> 11 -> 2 -> 6
+r30-238,30,routine,35.000,,36.500,36.500,delivered,,30 -> 18 -> 15 -> 6 -> 0
+r6-245,6,routine,40.000,,40.050,40.050,delivered,,6 -> 0
+r3-242,3,routine,40.000,,40.130,40.130,delivered,,3 -> 6 -> 0
+r26-259,26,routine,40.000,,40.130,,dropped,link 28->11 failed after 4,26 -> 28
+r4-243,4,routine,40.000,,40.240,,dropped,link 6->0 failed after 4,4 -> 6
+r12-248,12,routine,40.000,,40.260,40.260,delivered,,12 -> 6 -> 0
+r13-249,13,routine,40.000,,40.370,40.370,delivered,,13 -> 6 -> 0
+r14-250,14,routine,40.000,,40.390,40.390,delivered,,14 -> 6 -> 0
+r15-251,15,routine,40.000,,40.500,40.500,delivered,,15 -> 6 -> 0
+r21-254,21,routine,40.000,,40.550,40.550,delivered,,21 -> 6 -> 0
+r22-255,22,routine,40.000,,40.630,40.630,delivered,,22 -> 6 -> 0
+r17-267,17,routine,40.000,,40.680,40.680,delivered,,17 -> 6 -> 0
+r24-257,24,routine,40.000,,40.730,40.730,delivered,,24 -> 13 -> 6 -> 0
+r8-246,8,routine,40.000,,40.750,40.750,delivered,,8 -> 21 -> 6 -> 0
+r2-241,2,routine,40.000,,40.770,40.770,delivered,,2 -> 6 -> 0
+r25-258,25,routine,40.000,,40.880,40.880,delivered,,25 -> 21 -> 6 -> 0
+r23-256,23,routine,40.000,,40.930,40.930,delivered,,23 -> 12 -> 6 -> 0
+r16-265,16,routine,40.000,,40.980,40.980,delivered,,16 -> 12 -> 6 -> 0
+r5-244,5,routine,40.000,,41.030,41.030,delivered,,5 -> 6 -> 0
+r1-240,1,routine,40.000,,41.110,41.110,delivered,,1 -> 5 -> 6 -> 0
+r11-264,11,routine,40.000,,41.130,41.130,delivered,,11 -> 2 -> 6 -> 0
+r19-263,19,routine,40.000,,41.150,41.150,delivered,,19 -> 5 -> 6 -> 0
+r28-261,28,routine,40.000,,41.170,41.170,delivered,,28 -> 11 -> 2 -> 6 -> 0
+r10-247,10,routine,40.000,,41.250,41.250,delivered,,10 -> 5 -> 6 -> 0
+r29-262,29,routine,40.000,,41.360,41.360,delivered,,29 -> 11 -> 2 -> 6 -> 0
+r18-252,18,routine,40.000,,41.380,41.380,delivered,,18 -> 5 -> 6 -> 0
+r9-266,9,routine,40.000,,41.400,41.400,delivered,,9 -> 11 -> 2 -> 6 -> 0
+r20-253,20,routine,40.000,,41.510,,dropped,link 6->0 failed after 4,20 -> 18 -> 5 -> 6
+r7-269,7,routine,40.000,,41.560,41.560,delivered,,7 -> 18 -> 5 -> 6 -> 0
+r30-268,30,routine,40.000,,41.580,41.580,delivered,,30 -> 11 -> 2 -> 6 -> 0
+r27-260,27,routine,40.000,,41.660,41.660,delivered,,27 -> 30 -> 11 -> 2 -> 6 -> 0
+a11-9,11,alarm,41.000,43.000,41.770,,lost,link 6->0 failed after 4,11 -> 2 -> 6
+a17-10,17,alarm,42.000,44.000,42.070,42.070,on_time,,17 -> 6 -> 0
+a27-11,27,alarm,43.000,45.000,43.250,43.250,on_time,,27 -> 30 -> 11 -> 2 -> 6 -> 0
+a22-12,22,alarm,44.000,46.000,44.070,44.070,on_time,,22 -> 6 -> 0
+r6-275,6,routine,45.000,,45.080,45.080,delivered,,6 -> 0
+r5-274,5,routine,45.000,,45.100,45.100,delivered,,5 -> 6 -> 0
+r14-280,14,routine,45.000,,45.110,,dropped,link 14->6 failed after 4,14
+r28-289,28,routine,45.000,,45.110,,dropped,link 28->11 failed after 4,28
+r27-298,27,routine,45.000,,45.110,,dropped,link 27->30 failed after 4,27
+r12-278,12,routine,45.000,,45.150,45.150,delivered,,12 -> 6 -> 0
+r16-292,16,routine,45.000,,45.160,,dropped,link 12->6 failed after 4,16 -> 12
+r13-279,13,routine,45.000,,45.170,45.170,delivered,,13 -> 6 -> 0
+r9-293,9,routine,45.000,,45.180,,dropped,link 2->6 failed after 4,9 -> 11 -> 2
+r15-281,15,routine,45.000,,45.220,45.220,delivered,,15 -> 6 -> 0
+r29-290,29,routine,45.000,,45.230,,dropped,link 11->2 failed after 4,29 -> 11
+r30-294,30,routine,45.000,,45.290,,dropped,link 2->6 failed after 4,30 -> 11 -> 2
+r17-297,17,routine,45.000,,45.330,,dropped,link 6->0 failed after 4,17 -> 6
+r26-288,26,routine,45.000,,45.340,,dropped,link 11->2 failed after 4,26 -> 28 -> 11
+r22-299,22,routine,45.000,,45.350,45.350,delivered,,22 -> 6 -> 0
+r18-282,18,routine,45.000,,45.430,45.430,delivered,,18 -> 5 -> 6 -> 0
+r24-286,24,routine,45.000,,45.480,45.480,delivered,,24 -> 13 -> 6 -> 0
+r2-271,2,routine,45.000,,45.560,45.560,delivered,,2 -> 6 -> 0
+r3-272,3,routine,45.000,,45.580,45.580,delivered,,3 -> 6 -> 0
+r4-273,4,routine,45.000,,45.600,45.600,delivered,,4 -> 6 -> 0
+r21-284,21,routine,45.000,,45.710,,dropped,link 6->0 failed after 4,21 -> 6
+r19-291,19,routine,45.000,,45.730,45.730,delivered,,19 -> 5 -> 6 -> 0
+r11-296,11,routine,45.000,,45.750,45.750,delivered,,11 -> 2 -> 6 -> 0
+r8-276,8,routine,45.000,,45.770,45.770,delivered,,8 -> 21 -> 6 -> 0
+r20-283,20,routine,45.000,,45.850,45.850,delivered,,20 -> 18 -> 5 -> 6 -> 0
+r25-287,25,routine,45.000,,45.870,45.870,delivered,,25 -> 21 -> 6 -> 0
+r7-295,7,routine,45.000,,45.890,45.890,delivered,,7 -> 18 -> 5 -> 6 -> 0
+r1-270,1,routine,45.000,,45.970,45.970,delivered,,1 -> 5 -> 6 -> 0
+r10-277,10,routine,45.000,,46.080,46.080,delivered,,10 -> 5 -> 6 -> 0
+r23-285,23,routine,45.000,,46.100,46.100,delivered,,23 -> 12 -> 6 -> 0
+a6-13,6,alarm,48.000,50.000,48.020,48.020,on_time,,6 -> 0
+r6-329,6,routine,50.000,,50.020,50.020,delivered,,6 -> 0
+r2-301,2,routine,50.000,,50.040,50.040,delivered,,2 -> 6 -> 0
+r3-302,3,routine,50.000,,50.060,50.060,delivered,,3 -> 6 -> 0
+r13-308,13,routine,50.000,,50.110,,dropped,link 13->6 failed after 4,13
+r18-311,18,routine,50.000,,50.110,,dropped,link 18->5 failed after 4,18
+r5-304,5,routine,50.000,,50.170,,dropped,link 6->0 failed after 4,5 -> 6
+r12-307,12,routine,50.000,,50.250,50.250,delivered,,12 -> 6 -> 0
+r14-309,14,routine,50.000,,50.270,50.270,delivered,,14 -> 6 -> 0
+r15-310,15,routine,50.000,,50.290,50.290,delivered,,15 -> 6 -> 0
+r26-317,26,routine,50.000,,50.360,,dropped,link 18->5 failed after 4,26 -> 28 -> 20 -> 18
+r21-313,21,routine,50.000,,50.400,50.400,delivered,,21 -> 6 -> 0
+r8-305,8,routine,50.000,,50.510,,dropped,link 6->0 failed after 4,8 -> 21 -> 6
+r4-303,4,routine,50.000,,50.590,50.590,delivered,,4 -> 6 -> 0
+r17-326,17,routine,50.000,,50.640,50.640,delivered,,17 -> 6 -> 0
+r10-306,10,routine,50.000,,50.690,50.690,delivered,,10 -> 5 -> 6 -> 0
+r22-328,22,routine,50.000,,50.800,50.800,delivered,,22 -> 6 -> 0
+r19-320,19,routine,50.000,,50.910,,dropped,link 6->0 failed after 4,19 -> 5 -> 6
+a12-14,12,alarm,50.000,52.000,51.020,51.020,on_time,,12 -> 6 -> 0
+r1-300,1,routine,50.000,,51.100,51.100,delivered,,1 -> 5 -> 6 -> 0
+r16-321,16,routine,50.000,,51.210,,dropped,link 6->0 failed after 4,16 -> 12 -> 6
+r20-312,20,routine,50.000,,51.230,51.230,delivered,,20 -> 18 -> 5 -> 6 -> 0
+r25-316,25,routine,50.000,,51.340,51.340,delivered,,25 -> 21 -> 6 -> 0
+r23-314,23,routine,50.000,,51.450,,dropped,link 6->0 failed after 4,23 -> 12 -> 6
+r24-315,24,routine,50.000,,51.530,51.530,delivered,,24 -> 13 -> 6 -> 0
+r7-324,7,routine,50.000,,51.640,51.640,delivered,,7 -> 18 -> 5 -> 6 -> 0
+r11-325,11,routine,50.000,,51.690,51.690,delivered,,11 -> 13 -> 6 -> 0
+r28-318,28,routine,50.000,,51.770,51.770,delivered,,28 -> 20 -> 18 -> 5 -> 6 -> 0
+r27-327,27,routine,50.000,,51.820,51.820,delivered,,27 -> 20 -> 18 -> 5 -> 6 -> 0
+r29-319,29,routine,50.000,,51.840,51.840,delivered,,29 -> 11 -> 13 -> 6 -> 0
+r9-322,9,routine,50.000,,51.860,51.860,delivered,,9 -> 11 -> 13 -> 6 -> 0
+r30-323,30,routine,50.000,,51.970,,dropped,link 6->0 failed after 4,30 -> 11 -> 13 -> 6
+a9-15,9,alarm,50.000,52.000,51.990,51.990,on_time,,9 -> 11 -> 13 -> 6 -> 0
+a8-16,8,alarm,51.000,53.000,52.100,,lost,link 6->0 failed after 4,8 -> 21 -> 6
+a2-17,2,alarm,52.000,54.000,52.180,52.180,on_time,,2 -> 6 -> 0
+a17-18,17,alarm,52.000,54.000,52.260,52.260,on_time,,17 -> 6 -> 0
+r30-349,30,routine,55.000,,55.110,,dropped,link 30->11 failed after 4,30
+r6-354,6,routine,55.000,,55.110,,dropped,link 6->0 failed after 4,6
+r25-343,25,routine,55.000,,55.130,,dropped,link 21->6 failed after 4,25 -> 21
+r3-331,3,routine,55.000,,55.130,55.130,delivered,,3 -> 6 -> 0
+r4-332,4,routine,55.000,,55.150,55.150,delivered,,4 -> 6 -> 0
+r1-330,1,routine,55.000,,55.160,,dropped,link 5->6 failed after 4,1 -> 5
+r20-339,20,routine,55.000,,55.160,,dropped,link 18->5 failed after 4,20 -> 18
+r5-333,5,routine,55.000,,55.200,55.200,delivered,,5 -> 6 -> 0
+r11-351,11,routine,55.000,,55.210,,dropped,link 13->6 failed after 4,11 -> 13
+r21-340,21,routine,55.000,,55.220,55.220,delivered,,21 -> 6 -> 0
+r7-350,7,routine,55.000,,55.270,,dropped,link 18->5 failed after 4,7 -> 18
+r22-353,22,routine,55.000,,55.300,55.300,delivered,,22 -> 6 -> 0
+r29-346,29,routine,55.000,,55.340,,dropped,link 13->6 failed after 4,29 -> 11 -> 13
+r2-358,2,routine,55.000,,55.410,,dropped,link 6->0 failed after 4,2 -> 6
+r17-359,17,routine,55.000,,55.520,55.520,delivered,,17 -> 6 -> 0
+r26-344,26,routine,55.000,,55.540,,dropped,link 18->5 failed after 4,26 -> 28 -> 20 -> 18
+r10-334,10,routine,55.000,,55.630,55.630,delivered,,10 -> 5 -> 6 -> 0
+r13-335,13,routine,55.000,,55.710,55.710,delivered,,13 -> 6 -> 0
+r14-336,14,routine,55.000,,55.760,55.760,delivered,,14 -> 6 -> 0
+r15-337,15,routine,55.000,,55.810,55.810,delivered,,15 -> 6 -> 0
+r12-355,12,routine,55.000,,55.920,,dropped,link 6->0 failed after 4,12 -> 6
+r24-342,24,routine,55.000,,55.970,55.970,delivered,,24 -> 13 -> 6 -> 0
+r23-341,23,routine,55.000,,56.020,56.020,delivered,,23 -> 12 -> 6 -> 0
+r16-348,16,routine,55.000,,56.040,56.040,delivered,,16 -> 12 -> 6 -> 0
+r8-357,8,routine,55.000,,56.090,56.090,delivered,,8 -> 21 -> 6 -> 0
+r18-338,18,routine,55.000,,56.170,56.170,delivered,,18 -> 5 -> 6 -> 0
+r19-347,19,routine,55.000,,56.280,56.280,delivered,,19 -> 5 -> 6 -> 0
+r9-356,9,routine,55.000,,56.360,56.360,delivered,,9 -> 11 -> 13 -> 6 -> 0
+r27-352,27,routine,55.000,,56.440,56.440,delivered,,27 -> 20 -> 18 -> 5 -> 6 -> 0
+r28-345,28,routine,55.000,,56.520,56.520,delivered,,28 -> 20 -> 18 -> 5 -> 6 -> 0
+a12-20,12,alarm,59.000,61.000,59.070,59.070,on_time,,12 -> 6 -> 0
+a2-21,2,alarm,59.000,61.000,59.180,,lost,link 6->0 failed after 4,2 -> 6
+a11-19,11,alarm,59.000,61.000,59.230,59.230,on_time,,11 -> 13 -> 6 -> 0
+r6-383,6,routine,60.000,,60.050,60.050,delivered,,6 -> 0
+r27-381,27,routine,60.000,,60.160,,dropped,link 20->18 failed after 4,27 -> 20
+r4-362,4,routine,60.000,,60.160,,dropped,link 6->0 failed after 4,4 -> 6
+r30-379,30,routine,60.000,,60.160,,dropped,link 11->13 failed after 4,30 -> 11
+r5-363,5,routine,60.000,,60.210,60.210,delivered,,5 -> 6 -> 0
+r21-370,21,routine,60.000,,60.230,60.230,delivered,,21 -> 6 -> 0
+r22-382,22,routine,60.000,,60.250,60.250,delivered,,22 -> 6 -> 0
+r17-386,17,routine,60.000,,60.360,,dropped,link 6->0 failed after 4,17 -> 6
+r12-388,12,routine,60.000,,60.410,60.410,delivered,,12 -> 6 -> 0
+r26-374,26,routine,60.000,,60.430,,dropped,link 18->5 failed after 4,26 -> 28 -> 20 -> 18
+r3-361,3,routine,60.000,,60.460,60.460,delivered,,3 -> 6 -> 0
+r9-384,9,routine,60.000,,60.490,,dropped,link 13->6 failed after 4,9 -> 11 -> 13
+r14-366,14,routine,60.000,,60.570,,dropped,link 6->0 failed after 4,14 -> 6
+r2-389,2,routine,60.000,,60.650,60.650,delivered,,2 -> 6 -> 0
+r13-365,13,routine,60.000,,60.760,,dropped,link 6->0 failed after 4,13 -> 6
+r7-380,7,routine,60.000,,60.870,,dropped,link 6->0 failed after 4,7 -> 2 -> 6
+r18-368,18,routine,60.000,,60.890,60.890,delivered,,18 -> 5 -> 6 -> 0
+r25-373,25,routine,60.000,,61.000,,dropped,link 6->0 failed after 4,25 -> 21 -> 6
+r23-371,23,routine,60.000,,61.050,61.050,delivered,,23 -> 12 -> 6 -> 0
+r15-367,15,routine,60.000,,61.070,61.070,delivered,,15 -> 6 -> 0
+r8-385,8,routine,60.000,,61.120,61.120,delivered,,8 -> 21 -> 6 -> 0
+r24-372,24,routine,60.000,,61.230,61.230,delivered,,24 -> 13 -> 6 -> 0
+a25-22,25,alarm,60.000,62.000,61.250,61.250,on_time,,25 -> 21 -> 6 -> 0
+r16-378,16,routine,60.000,,61.300,61.300,delivered,,16 -> 12 -> 6 -> 0
+r11-387,11,routine,60.000,,61.320,61.320,delivered,,11 -> 13 -> 6 -> 0
+r19-377,19,routine,60.000,,61.340,61.340,delivered,,19 -> 5 -> 6 -> 0
+r10-364,10,routine,60.000,,61.360,61.360,delivered,,10 -> 5 -> 6 -> 0
+r1-360,1,routine,60.000,,61.440,61.440,delivered,,1 -> 5 -> 6 -> 0
+r20-369,20,routine,60.000,,61.550,,dropped,link 6->0 failed after 4,20 -> 18 -> 5 -> 6
+r29-376,29,routine,60.000,,61.600,61.600,delivered,,29 -> 11 -> 13 -> 6 -> 0
+r28-375,28,routine,60.000,,61.650,61.650,delivered,,28 -> 20 -> 18 -> 5 -> 6 -> 0
+a1-23,1,alarm,61.000,63.000,61.700,61.700,on_time,,1 -> 5 -> 6 -> 0
+a16-24,16,alarm,62.000,64.000,62.180,62.180,on_time,,16 -> 12 -> 6 -> 0
+a21-25,21,alarm,63.000,65.000,63.130,,lost,link 6->0 failed after 4,21 -> 6
+a16-26,16,alarm,63.000,65.000,63.240,,lost,link 6->0 failed after 4,16 -> 12 -> 6
+r6-409,6,routine,65.000,,65.020,65.020,delivered,,6 -> 0
+r19-404,19,routine,65.000,,65.110,,dropped,link 19->5 failed after 4,19
+r25-416,25,routine,65.000,,65.110,,dropped,link 25->21 failed after 4,25
+r4-391,4,routine,65.000,,65.130,65.130,delivered,,4 -> 6 -> 0
+r20-398,20,routine,65.000,,65.160,,dropped,link 18->5 failed after 4,20 -> 18
+r14-395,14,routine,65.000,,65.180,65.180,delivered,,14 -> 6 -> 0
+r22-408,22,routine,65.000,,65.200,65.200,delivered,,22 -> 6 -> 0
+r9-410,9,routine,65.000,,65.210,,dropped,link 11->13 failed after 4,9 -> 11
+r12-414,12,routine,65.000,,65.250,65.250,delivered,,12 -> 6 -> 0
+r27-407,27,routine,65.000,,65.270,,dropped,link 18->5 failed after 4,27 -> 20 -> 18
+r2-415,2,routine,65.000,,65.330,65.330,delivered,,2 -> 6 -> 0
+r21-418,21,routine,65.000,,65.350,65.350,delivered,,21 -> 6 -> 0
+r28-402,28,routine,65.000,,65.380,,dropped,link 18->5 failed after 4,28 -> 20 -> 18
+r23-399,23,routine,65.000,,65.460,,dropped,link 6->0 failed after 4,23 -> 12 -> 6
+r7-406,7,routine,65.000,,65.540,65.540,delivered,,7 -> 2 -> 6 -> 0
+r8-411,8,routine,65.000,,65.650,,dropped,link 6->0 failed after 4,8 -> 21 -> 6
+r3-390,3,routine,65.000,,65.700,65.700,delivered,,3 -> 6 -> 0
+r5-392,5,routine,65.000,,65.750,65.750,delivered,,5 -> 6 -> 0
+r13-394,13,routine,65.000,,65.860,65.860,delivered,,13 -> 6 -> 0
+r15-396,15,routine,65.000,,65.940,65.940,delivered,,15 -> 6 -> 0
+r17-412,17,routine,65.000,,65.990,65.990,delivered,,17 -> 6 -> 0
+r16-419,16,routine,65.000,,66.100,66.100,delivered,,16 -> 12 -> 6 -> 0
+r1-417,1,routine,65.000,,66.120,66.120,delivered,,1 -> 5 -> 6 -> 0
+r18-397,18,routine,65.000,,66.230,,dropped,link 6->0 failed after 4,18 -> 5 -> 6
+r24-400,24,routine,65.000,,66.310,66.310,delivered,,24 -> 13 -> 6 -> 0
+r10-393,10,routine,65.000,,66.390,66.390,delivered,,10 -> 5 -> 6 -> 0
+r11-413,11,routine,65.000,,66.500,,dropped,link 6->0 failed after 4,11 -> 13 -> 6
+r30-405,30,routine,65.000,,66.520,66.520,delivered,,30 -> 11 -> 13 -> 6 -> 0
+r29-403,29,routine,65.000,,66.540,66.540,delivered,,29 -> 11 -> 13 -> 6 -> 0
+r26-401,26,routine,65.000,,66.560,66.560,delivered,,26 -> 28 -> 20 -> 18 -> 5 -> 6 -> 0
+a20-27,20,alarm,67.000,69.000,67.080,67.080,on_time,,20 -> 18 -> 5 -> 6 -> 0
+r6-438,6,routine,70.000,,70.020,70.020,delivered,,6 -> 0
+r4-421,4,routine,70.000,,70.040,70.040,delivered,,4 -> 6 -> 0
+r10-423,10,routine,70.000,,70.130,,dropped,link 5->6 failed after 4,10 -> 5
+r24-429,24,routine,70.000,,70.130,,dropped,link 13->6 failed after 4,24 -> 13
+r5-422,5,routine,70.000,,70.150,,dropped,link 6->0 failed after 4,5 -> 6
+r30-434,30,routine,70.000,,70.190,,dropped,link 11->13 failed after 4,30 -> 11
+r13-424,13,routine,70.000,,70.200,70.200,delivered,,13 -> 6 -> 0
+r22-437,22,routine,70.000,,70.280,70.280,delivered,,22 -> 6 -> 0
+r12-443,12,routine,70.000,,70.330,70.330,delivered,,12 -> 6 -> 0
+r29-432,29,routine,70.000,,70.430,,dropped,link 13->6 failed after 4,29 -> 11 -> 13
+r2-444,2,routine,70.000,,70.440,,dropped,link 6->0 failed after 4,2 -> 6
+r21-447,21,routine,70.000,,70.460,70.460,delivered,,21 -> 6 -> 0
+r3-420,3,routine,70.000,,70.570,70.570,delivered,,3 -> 6 -> 0
+r15-426,15,routine,70.000,,70.680,,dropped,link 6->0 failed after 4,15 -> 6
+r23-428,23,routine,70.000,,70.790,,dropped,link 6->0 failed after 4,23 -> 12 -> 6
+r25-445,25,routine,70.000,,70.870,70.870,delivered,,25 -> 21 -> 6 -> 0
+r14-425,14,routine,70.000,,70.950,70.950,delivered,,14 -> 6 -> 0
+r16-448,16,routine,70.000,,71.030,71.030,delivered,,16 -> 12 -> 6 -> 0
+r8-440,8,routine,70.000,,71.050,71.050,delivered,,8 -> 21 -> 6 -> 0
+r7-435,7,routine,70.000,,71.070,71.070,delivered,,7 -> 2 -> 6 -> 0
+r17-441,17,routine,70.000,,71.180,,dropped,link 6->0 failed after 4,17 -> 6
+r18-427,18,routine,70.000,,71.200,71.200,delivered,,18 -> 5 -> 6 -> 0
+r19-433,19,routine,70.000,,71.280,71.280,delivered,,19 -> 5 -> 6 -> 0
+r1-446,1,routine,70.000,,71.330,71.330,delivered,,1 -> 5 -> 6 -> 0
+r11-442,11,routine,70.000,,71.410,71.410,delivered,,11 -> 13 -> 6 -> 0
+r20-449,20,routine,70.000,,71.460,71.460,delivered,,20 -> 18 -> 5 -> 6 -> 0
+r28-431,28,routine,70.000,,71.480,71.480,delivered,,28 -> 20 -> 18 -> 5 -> 6 -> 0
+r9-439,9,routine,70.000,,71.500,71.500,delivered,,9 -> 11 -> 13 -> 6 -> 0
+r27-436,27,routine,70.000,,71.520,71.520,delivered,,27 -> 20 -> 18 -> 5 -> 6 -> 0
+r26-430,26,routine,70.000,,71.570,71.570,delivered,,26 -> 28 -> 20 -> 18 -> 5 -> 6 -> 0
+a10-28,10,alarm,72.000,74.000,72.090,72.090,on_time,,10 -> 5 -> 6 -> 0
+r6-467,6,routine,75.000,,75.020,75.020,delivered,,6 -> 0
+r4-451,4,routine,75.000,,75.100,75.100,delivered,,4 -> 6 -> 0
+r13-453,13,routine,75.000,,75.110,,dropped,link 13->6 failed after 4,13
+r30-463,30,routine,75.000,,75.110,,dropped,link 30->11 failed after 4,30
+r27-465,27,routine,75.000,,75.110,,dropped,link 27->20 failed after 4,27
+r14-454,14,routine,75.000,,75.210,75.210,delivered,,14 -> 6 -> 0
+r15-455,15,routine,75.000,,75.290,75.290,delivered,,15 -> 6 -> 0
+r22-466,22,routine,75.000,,75.370,75.370,delivered,,22 -> 6 -> 0
+r17-470,17,routine,75.000,,75.420,75.420,delivered,,17 -> 6 -> 0
+r12-472,12,routine,75.000,,75.440,75.440,delivered,,12 -> 6 -> 0
+r21-476,21,routine,75.000,,75.460,75.460,delivered,,21 -> 6 -> 0
+a17-29,17,alarm,75.000,77.000,75.570,,lost,link 6->0 failed after 4,17 -> 6
+r8-469,8,routine,75.000,,75.590,75.590,delivered,,8 -> 21 -> 6 -> 0
+r16-477,16,routine,75.000,,75.700,,dropped,link 6->0 failed after 4,16 -> 12 -> 6
+r25-474,25,routine,75.000,,75.780,75.780,delivered,,25 -> 21 -> 6 -> 0
+r3-450,3,routine,75.000,,75.890,,dropped,link 6->0 failed after 4,3 -> 6
+r5-452,5,routine,75.000,,76.000,,dropped,link 6->0 failed after 4,5 -> 6
+r2-473,2,routine,75.000,,76.050,76.050,delivered,,2 -> 6 -> 0
+r18-456,18,routine,75.000,,76.100,76.100,delivered,,18 -> 5 -> 6 -> 0
+r23-457,23,routine,75.000,,76.210,76.210,delivered,,23 -> 12 -> 6 -> 0
+r7-464,7,routine,75.000,,76.230,76.230,delivered,,7 -> 2 -> 6 -> 0
+r24-458,24,routine,75.000,,76.250,76.250,delivered,,24 -> 13 -> 6 -> 0
+r19-462,19,routine,75.000,,76.360,,dropped,link 6->0 failed after 4,19 -> 5 -> 6
+r1-475,1,routine,75.000,,76.380,76.380,delivered,,1 -> 5 -> 6 -> 0
+r11-471,11,routine,75.000,,76.490,,dropped,link 6->0 failed after 4,11 -> 13 -> 6
+r10-479,10,routine,75.000,,76.540,76.540,delivered,,10 -> 5 -> 6 -> 0
+r20-478,20,routine,75.000,,76.560,76.560,delivered,,20 -> 18 -> 5 -> 6 -> 0
+r28-460,28,routine,75.000,,76.580,76.580,delivered,,28 -> 20 -> 18 -> 5 -> 6 -> 0
+r29-461,29,routine,75.000,,76.600,76.600,delivered,,29 -> 11 -> 13 -> 6 -> 0
+r9-468,9,routine,75.000,,76.710,,dropped,link 6->0 failed after 4,9 -> 11 -> 13 -> 6
+r26-459,26,routine,75.000,,76.760,76.760,delivered,,26 -> 28 -> 20 -> 18 -> 5 -> 6 -> 0
+a9-30,9,alarm,78.000,80.000,78.140,78.140,on_time,,9 -> 11 -> 13 -> 6 -> 0
+a17-31,17,alarm,79.000,81.000,79.070,79.070,on_time,,17 -> 6 -> 0
+r30-493,30,routine,80.000,,80.110,,dropped,link 30->11 failed after 4,30
+r6-497,6,routine,80.000,,80.110,80.110,delivered,,6 -> 0
+r3-480,3,routine,80.000,,80.160,80.160,delivered,,3 -> 6 -> 0
+r4-481,4,routine,80.000,,80.210,80.210,delivered,,4 -> 6 -> 0
+r5-482,5,routine,80.000,,80.260,80.260,delivered,,5 -> 6 -> 0
+r20-506,20,routine,80.000,,80.300,,dropped,link 5->6 failed after 4,20 -> 18 -> 5
+r14-484,14,routine,80.000,,80.370,80.370,delivered,,14 -> 6 -> 0
+r15-485,15,routine,80.000,,80.390,80.390,delivered,,15 -> 6 -> 0
+r22-496,22,routine,80.000,,80.410,80.410,delivered,,22 -> 6 -> 0
+r2-501,2,routine,80.000,,80.430,80.430,delivered,,2 -> 6 -> 0
+r21-504,21,routine,80.000,,80.450,80.450,delivered,,21 -> 6 -> 0
+r18-486,18,routine,80.000,,80.500,80.500,delivered,,18 -> 5 -> 6 -> 0
+r13-483,13,routine,80.000,,80.550,80.550,delivered,,13 -> 6 -> 0
+r25-502,25,routine,80.000,,80.630,80.630,delivered,,25 -> 21 -> 6 -> 0
+r12-500,12,routine,80.000,,80.680,80.680,delivered,,12 -> 6 -> 0
+r17-509,17,routine,80.000,,80.700,80.700,delivered,,17 -> 6 -> 0
+r10-507,10,routine,80.000,,80.780,80.780,delivered,,10 -> 5 -> 6 -> 0
+r24-488,24,routine,80.000,,80.800,80.800,delivered,,24 -> 13 -> 6 -> 0
+r7-494,7,routine,80.000,,80.850,80.850,delivered,,7 -> 2 -> 6 -> 0
+r19-492,19,routine,80.000,,80.900,80.900,delivered,,19 -> 5 -> 6 -> 0
+r1-503,1,routine,80.000,,80.980,80.980,delivered,,1 -> 5 -> 6 -> 0
+r8-498,8,routine,80.000,,81.090,81.090,delivered,,8 -> 21 -> 6 -> 0
+r11-499,11,routine,80.000,,81.110,81.110,delivered,,11 -> 13 -> 6 -> 0
+r23-487,23,routine,80.000,,81.130,81.130,delivered,,23 -> 12 -> 6 -> 0
+r16-505,16,routine,80.000,,81.150,81.150,delivered,,16 -> 12 -> 6 -> 0
+r29-491,29,routine,80.000,,81.170,81.170,delivered,,29 -> 11 -> 13 -> 6 -> 0
+r28-490,28,routine,80.000,,81.250,81.250,delivered,,28 -> 20 -> 18 -> 5 -> 6 -> 0
+r9-508,9,routine,80.000,,81.300,81.300,delivered,,9 -> 11 -> 13 -> 6 -> 0
+r27-495,27,routine,80.000,,81.320,81.320,delivered,,27 -> 20 -> 18 -> 5 -> 6 -> 0
+r26-489,26,routine,80.000,,81.400,81.400,delivered,,26 -> 28 -> 20 -> 18 -> 5 -> 6 -> 0
+a30-32,30,alarm,82.000,84.000,82.190,,lost,link 11->13 failed after 4,30 -> 11
+a30-33,30,alarm,83.000,85.000,83.110,,lost,link 30->11 failed after 4,30
+r6-526,6,routine,85.000,,85.050,85.050,delivered,,6 -> 0
+r18-516,18,routine,85.000,,85.110,,dropped,link 18->5 failed after 4,18
+r24-518,24,routine,85.000,,85.160,,dropped,link 13->6 failed after 4,24 -> 13
+r3-510,3,routine,85.000,,85.160,85.160,delivered,,3 -> 6 -> 0
+r4-511,4,routine,85.000,,85.270,85.270,delivered,,4 -> 6 -> 0
+r5-512,5,routine,85.000,,85.290,85.290,delivered,,5 -> 6 -> 0
+r29-521,29,routine,85.000,,85.320,,dropped,link 13->6 failed after 4,29 -> 11 -> 13
+r14-514,14,routine,85.000,,85.340,85.340,delivered,,14 -> 6 -> 0
+r22-525,22,routine,85.000,,85.360,85.360,delivered,,22 -> 6 -> 0
+r12-529,12,routine,85.000,,85.380,85.380,delivered,,12 -> 6 -> 0
+r27-524,27,routine,85.000,,85.380,,dropped,link 5->6 failed after 4,27 -> 20 -> 18 -> 5
+r21-533,21,routine,85.000,,85.490,85.490,delivered,,21 -> 6 -> 0
+r25-531,25,routine,85.000,,85.570,85.570,delivered,,25 -> 21 -> 6 -> 0
+r13-513,13,routine,85.000,,85.590,85.590,delivered,,13 -> 6 -> 0
+r15-515,15,routine,85.000,,85.640,85.640,delivered,,15 -> 6 -> 0
+r17-538,17,routine,85.000,,85.660,85.660,delivered,,17 -> 6 -> 0
+r1-532,1,routine,85.000,,85.710,85.710,delivered,,1 -> 5 -> 6 -> 0
+r2-530,2,routine,85.000,,85.820,,dropped,link 6->0 failed after 4,2 -> 6
+r7-523,7,routine,85.000,,85.930,85.930,delivered,,7 -> 2 -> 6 -> 0
+a25-34,25,alarm,85.000,87.000,85.950,85.950,on_time,,25 -> 21 -> 6 -> 0
+r8-527,8,routine,85.000,,86.030,86.030,delivered,,8 -> 21 -> 6 -> 0
+r10-536,10,routine,85.000,,86.050,86.050,delivered,,10 -> 5 -> 6 -> 0
+r11-528,11,routine,85.000,,86.070,86.070,delivered,,11 -> 13 -> 6 -> 0
+r19-522,19,routine,85.000,,86.120,86.120,delivered,,19 -> 5 -> 6 -> 0
+r9-537,9,routine,85.000,,86.230,,dropped,link 6->0 failed after 4,9 -> 11 -> 13 -> 6
+r23-517,23,routine,85.000,,86.280,86.280,delivered,,23 -> 12 -> 6 -> 0
+r20-535,20,routine,85.000,,86.300,86.300,delivered,,20 -> 18 -> 5 -> 6 -> 0
+r16-534,16,routine,85.000,,86.350,86.350,delivered,,16 -> 12 -> 6 -> 0
+r30-539,30,routine,85.000,,86.460,,dropped,link 6->0 failed after 4,30 -> 11 -> 13 -> 6
+r28-520,28,routine,85.000,,86.510,86.510,delivered,,28 -> 20 -> 18 -> 5 -> 6 -> 0
+r26-519,26,routine,85.000,,86.590,86.590,delivered,,26 -> 28 -> 20 -> 18 -> 5 -> 6 -> 0
+a17-35,17,alarm,86.000,88.000,86.610,86.610,on_time,,17 -> 6 -> 0
+r6-556,6,routine,90.000,,90.020,90.020,delivered,,6 -> 0
+r3-540,3,routine,90.000,,90.040,90.040,delivered,,3 -> 6 -> 0
+r4-541,4,routine,90.000,,90.090,90.090,delivered,,4 -> 6 -> 0
+r5-542,5,routine,90.000,,90.110,90.110,delivered,,5 -> 6 -> 0
+r11-558,11,routine,90.000,,90.110,,dropped,link 11->13 failed after 4,11
+r18-546,18,routine,90.000,,90.130,,dropped,link 5->6 failed after 4,18 -> 5
+r7-553,7,routine,90.000,,90.130,,dropped,link 2->6 failed after 4,7 -> 2
+r24-548,24,routine,90.000,,90.160,,dropped,link 13->6 failed after 4,24 -> 13
+r14-544,14,routine,90.000,,90.220,90.220,delivered,,14 -> 6 -> 0
+r15-545,15,routine,90.000,,90.270,90.270,delivered,,15 -> 6 -> 0
+r22-555,22,routine,90.000,,90.290,90.290,delivered,,22 -> 6 -> 0
+r28-550,28,routine,90.000,,90.340,,dropped,link 7->2 failed after 4,28 -> 9 -> 7
+r2-560,2,routine,90.000,,90.370,90.370,delivered,,2 -> 6 -> 0
+r21-562,21,routine,90.000,,90.390,90.390,delivered,,21 -> 6 -> 0
+r1-561,1,routine,90.000,,90.400,,dropped,link 5->6 failed after 4,1 -> 5
+r26-549,26,routine,90.000,,90.470,,dropped,link 2->6 failed after 4,26 -> 28 -> 9 -> 7 -> 2
+r17-569,17,routine,90.000,,90.500,,dropped,link 6->0 failed after 4,17 -> 6
+r8-557,8,routine,90.000,,90.580,90.580,delivered,,8 -> 21 -> 6 -> 0
+r13-543,13,routine,90.000,,90.660,90.660,delivered,,13 -> 6 -> 0
+r12-559,12,routine,90.000,,90.740,90.740,delivered,,12 -> 6 -> 0
+r25-568,25,routine,90.000,,90.790,90.790,delivered,,25 -> 21 -> 6 -> 0
+r16-563,16,routine,90.000,,90.840,90.840,delivered,,16 -> 12 -> 6 -> 0
+r19-552,19,routine,90.000,,90.860,90.860,delivered,,19 -> 5 -> 6 -> 0
+r23-547,23,routine,90.000,,90.970,,dropped,link 6->0 failed after 4,23 -> 2 -> 6
+r29-551,29,routine,90.000,,91.080,91.080,delivered,,29 -> 7 -> 2 -> 6 -> 0
+r9-566,9,routine,90.000,,91.160,91.160,delivered,,9 -> 7 -> 2 -> 6 -> 0
+r10-565,10,routine,90.000,,91.180,91.180,delivered,,10 -> 5 -> 6 -> 0
+r30-567,30,routine,90.000,,91.200,91.200,delivered,,30 -> 7 -> 2 -> 6 -> 0
+r20-564,20,routine,90.000,,91.220,91.220,delivered,,20 -> 18 -> 5 -> 6 -> 0
+r27-554,27,routine,90.000,,91.270,91.270,delivered,,27 -> 20 -> 18 -> 5 -> 6 -> 0
+r6-586,6,routine,95.000,,95.020,95.020,delivered,,6 -> 0
+r4-571,4,routine,95.000,,95.070,95.070,delivered,,4 -> 6 -> 0
+r3-570,3,routine,95.000,,95.110,,dropped,link 3->6 failed after 4,3
+r1-591,1,routine,95.000,,95.110,,dropped,link 1->5 failed after 4,1
+r25-598,25,routine,95.000,,95.110,,dropped,link 25->21 failed after 4,25
+r17-599,17,routine,95.000,,95.110,,dropped,link 17->6 failed after 4,17
+r14-574,14,routine,95.000,,95.120,95.120,delivered,,14 -> 6 -> 0
+r22-585,22,routine,95.000,,95.230,,dropped,link 6->0 failed after 4,22 -> 6
+r26-579,26,routine,95.000,,95.240,,dropped,link 7->2 failed after 4,26 -> 28 -> 9 -> 7
+r27-584,27,routine,95.000,,95.270,,dropped,link 18->5 failed after 4,27 -> 20 -> 18
+r12-589,12,routine,95.000,,95.340,,dropped,link 6->0 failed after 4,12 -> 6
+r5-572,5,routine,95.000,,95.360,95.360,delivered,,5 -> 6 -> 0
+r21-592,21,routine,95.000,,95.470,,dropped,link 6->0 failed after 4,21 -> 6
+r16-593,16,routine,95.000,,95.550,95.550,delivered,,16 -> 12 -> 6 -> 0
+r19-582,19,routine,95.000,,95.570,95.570,delivered,,19 -> 5 -> 6 -> 0
+r8-587,8,routine,95.000,,95.590,95.590,delivered,,8 -> 21 -> 6 -> 0
+r13-573,13,routine,95.000,,95.700,,dropped,link 6->0 failed after 4,13 -> 6
+r2-590,2,routine,95.000,,95.750,95.750,delivered,,2 -> 6 -> 0
+r24-578,24,routine,95.000,,95.800,95.800,delivered,,24 -> 13 -> 6 -> 0
+r23-577,23,routine,95.000,,95.910,,dropped,link 6->0 failed after 4,23 -> 2 -> 6
+r15-575,15,routine,95.000,,96.020,,dropped,link 6->0 failed after 4,15 -> 6
+r11-588,11,routine,95.000,,96.130,96.130,delivered,,11 -> 13 -> 6 -> 0
+r18-576,18,routine,95.000,,96.180,96.180,delivered,,18 -> 5 -> 6 -> 0
+r10-595,10,routine,95.000,,96.200,96.200,delivered,,10 -> 5 -> 6 -> 0
+r7-583,7,routine,95.000,,96.220,96.220,delivered,,7 -> 2 -> 6 -> 0
+r20-594,20,routine,95.000,,96.240,96.240,delivered,,20 -> 18 -> 5 -> 6 -> 0
+r29-581,29,routine,95.000,,96.320,96.320,delivered,,29 -> 7 -> 2 -> 6 -> 0
+r9-596,9,routine,95.000,,96.430,96.430,delivered,,9 -> 7 -> 2 -> 6 -> 0
+r30-597,30,routine,95.000,,96.540,,dropped,link 6->0 failed after 4,30 -> 7 -> 2 -> 6
+r28-580,28,routine,95.000,,96.620,96.620,delivered,,28 -> 9 -> 7 -> 2 -> 6 -> 0
+a18-36,18,alarm,96.000,98.000,96.640,96.640,on_time,,18 -> 5 -> 6 -> 0
+a1-37,1,alarm,97.000,99.000,97.120,97.120,on_time,,1 -> 5 -> 6 -> 0
+a10-38,10,alarm,98.000,100.000,98.090,98.090,on_time,,10 -> 5 -> 6 -> 0
+r6-615,6,routine,100.000,,100.080,100.080,delivered,,6 -> 0
+r13-603,13,routine,100.000,,100.110,,dropped,link 13->6 failed after 4,13
+r18-627,18,routine,100.000,,100.110,,dropped,link 18->5 failed after 4,18
+r3-600,3,routine,100.000,,100.160,100.160,delivered,,3 -> 6 -> 0
+r24-607,24,routine,100.000,,100.220,,dropped,link 13->6 failed after 4,24 -> 13
+r7-612,7,routine,100.000,,100.240,,dropped,link 2->6 failed after 4,7 -> 2
+r5-602,5,routine,100.000,,100.270,,dropped,link 6->0 failed after 4,5 -> 6
+r14-604,14,routine,100.000,,100.290,100.290,delivered,,14 -> 6 -> 0
+r15-605,15,routine,100.000,,100.340,100.340,delivered,,15 -> 6 -> 0
+r22-614,22,routine,100.000,,100.420,100.420,delivered,,22 -> 6 -> 0
+r30-624,30,routine,100.000,,100.460,,dropped,link 2->6 failed after 4,30 -> 7 -> 2
+r12-618,12,routine,100.000,,100.470,100.470,delivered,,12 -> 6 -> 0
+r19-611,19,routine,100.000,,100.580,,dropped,link 6->0 failed after 4,19 -> 5 -> 6
+r28-609,28,routine,100.000,,100.590,,dropped,link 2->6 failed after 4,28 -> 9 -> 7 -> 2
+r4-601,4,routine,100.000,,100.690,100.690,delivered,,4 -> 6 -> 0
+r26-608,26,routine,100.000,,100.700,,dropped,link 2->6 failed after 4,26 -> 28 -> 9 -> 7 -> 2
+r21-620,21,routine,100.000,,100.800,,dropped,link 6->0 failed after 4,21 -> 6
+r17-626,17,routine,100.000,,100.820,100.820,delivered,,17 -> 6 -> 0
+r10-629,10,routine,100.000,,100.930,100.930,delivered,,10 -> 5 -> 6 -> 0
+r8-616,8,routine,100.000,,100.950,100.950,delivered,,8 -> 21 -> 6 -> 0
+r25-625,25,routine,100.000,,100.970,100.970,delivered,,25 -> 22 -> 6 -> 0
+r1-628,1,routine,100.000,,101.050,101.050,delivered,,1 -> 5 -> 6 -> 0
+r2-619,2,routine,100.000,,101.070,101.070,delivered,,2 -> 6 -> 0
+r23-606,23,routine,100.000,,101.120,101.120,delivered,,23 -> 2 -> 6 -> 0
+r16-621,16,routine,100.000,,101.230,,dropped,link 6->0 failed after 4,16 -> 12 -> 6
+r20-622,20,routine,100.000,,101.310,101.310,delivered,,20 -> 18 -> 5 -> 6 -> 0
+r11-617,11,routine,100.000,,101.420,,dropped,link 6->0 failed after 4,11 -> 13 -> 6
+r27-613,27,routine,100.000,,101.440,101.440,delivered,,27 -> 20 -> 18 -> 5 -> 6 -> 0
+r29-610,29,routine,100.000,,101.460,101.460,delivered,,29 -> 7 -> 2 -> 6 -> 0
+r9-623,9,routine,100.000,,101.510,101.510,delivered,,9 -> 7 -> 2 -> 6 -> 0
+a11-39,11,alarm,101.000,103.000,101.620,101.620,on_time,,11 -> 13 -> 6 -> 0
+r6-645,6,routine,105.000,,105.110,,dropped,link 6->0 failed after 4,6
+r8-646,8,routine,105.000,,105.110,,dropped,link 8->21 failed after 4,8
+r9-652,9,routine,105.000,,105.110,,dropped,link 9->7 failed after 4,9
+r4-631,4,routine,105.000,,105.130,105.130,delivered,,4 -> 6 -> 0
+r15-635,15,routine,105.000,,105.240,105.240,delivered,,15 -> 6 -> 0
+r28-639,28,routine,105.000,,105.270,,dropped,link 7->2 failed after 4,28 -> 9 -> 7
+r22-644,22,routine,105.000,,105.350,,dropped,link 6->0 failed after 4,22 -> 6
+r12-647,12,routine,105.000,,105.430,105.430,delivered,,12 -> 6 -> 0
+r2-648,2,routine,105.000,,105.510,105.510,delivered,,2 -> 6 -> 0
+r21-649,21,routine,105.000,,105.620,,dropped,link 6->0 failed after 4,21 -> 6
+r25-654,25,routine,105.000,,105.640,105.640,delivered,,25 -> 22 -> 6 -> 0
+r16-650,16,routine,105.000,,105.660,105.660,delivered,,16 -> 12 -> 6 -> 0
+r3-630,3,routine,105.000,,105.680,105.680,delivered,,3 -> 6 -> 0
+r5-632,5,routine,105.000,,105.730,105.730,delivered,,5 -> 6 -> 0
+r13-633,13,routine,105.000,,105.750,105.750,delivered,,13 -> 6 -> 0
+r14-634,14,routine,105.000,,105.800,105.800,delivered,,14 -> 6 -> 0
+r17-655,17,routine,105.000,,105.910,,dropped,link 6->0 failed after 4,17 -> 6
+a16-40,16,alarm,105.000,107.000,106.020,106.020,on_time,,16 -> 12 -> 6 -> 0
+r1-657,1,routine,105.000,,106.070,106.070,delivered,,1 -> 5 -> 6 -> 0
+r10-658,10,routine,105.000,,106.090,106.090,delivered,,10 -> 5 -> 6 -> 0
+r23-636,23,routine,105.000,,106.200,106.200,delivered,,23 -> 2 -> 6 -> 0
+r18-656,18,routine,105.000,,106.220,106.220,delivered,,18 -> 5 -> 6 -> 0
+r7-642,7,routine,105.000,,106.240,106.240,delivered,,7 -> 2 -> 6 -> 0
+r24-637,24,routine,105.000,,106.290,106.290,delivered,,24 -> 13 -> 6 -> 0
+r29-640,29,routine,105.000,,106.340,106.340,delivered,,29 -> 7 -> 2 -> 6 -> 0
+r19-641,19,routine,105.000,,106.450,106.450,delivered,,19 -> 5 -> 6 -> 0
+r30-653,30,routine,105.000,,106.530,106.530,delivered,,30 -> 7 -> 2 -> 6 -> 0
+r11-659,11,routine,105.000,,106.640,106.640,delivered,,11 -> 13 -> 6 -> 0
+r20-651,20,routine,105.000,,106.660,106.660,delivered,,20 -> 18 -> 5 -> 6 -> 0
+r26-638,26,routine,105.000,,106.710,106.710,delivered,,26 -> 28 -> 9 -> 7 -> 2 -> 6 -> 0
+r27-643,27,routine,105.000,,106.760,106.760,delivered,,27 -> 20 -> 18 -> 5 -> 6 -> 0
+a16-41,16,alarm,106.000,108.000,106.780,106.780,on_time,,16 -> 12 -> 6 -> 0
+a28-42,28,alarm,107.000,109.000,107.150,,lost,link 7->2 failed after 4,28 -> 9 -> 7
+r6-674,6,routine,110.000,,110.050,110.050,delivered,,6 -> 0
+r27-672,27,routine,110.000,,110.110,,dropped,link 27->20 failed after 4,27
+r21-678,21,routine,110.000,,110.110,,dropped,link 21->6 failed after 4,21
+r11-687,11,routine,110.000,,110.110,,dropped,link 11->13 failed after 4,11
+r23-666,23,routine,110.000,,110.130,,dropped,link 2->6 failed after 4,23 -> 2
+r14-664,14,routine,110.000,,110.160,,dropped,link 6->0 failed after 4,14 -> 6
+r22-673,22,routine,110.000,,110.180,110.180,delivered,,22 -> 6 -> 0
+r9-680,9,routine,110.000,,110.190,,dropped,link 7->2 failed after 4,9 -> 7
+r2-677,2,routine,110.000,,110.230,110.230,delivered,,2 -> 6 -> 0
+r17-683,17,routine,110.000,,110.250,110.250,delivered,,17 -> 6 -> 0
+r29-669,29,routine,110.000,,110.300,,dropped,link 7->2 failed after 4,29 -> 7
+r25-682,25,routine,110.000,,110.330,110.330,delivered,,25 -> 22 -> 6 -> 0
+r3-660,3,routine,110.000,,110.380,110.380,delivered,,3 -> 6 -> 0
+r13-663,13,routine,110.000,,110.400,110.400,delivered,,13 -> 6 -> 0
+r28-689,28,routine,110.000,,110.410,,dropped,link 7->2 failed after 4,28 -> 9 -> 7
+r15-665,15,routine,110.000,,110.510,110.510,delivered,,15 -> 6 -> 0
+r24-667,24,routine,110.000,,110.590,110.590,delivered,,24 -> 13 -> 6 -> 0
+r4-661,4,routine,110.000,,110.670,110.670,delivered,,4 -> 6 -> 0
+r5-662,5,routine,110.000,,110.720,110.720,delivered,,5 -> 6 -> 0
+r12-676,12,routine,110.000,,110.770,110.770,delivered,,12 -> 6 -> 0
+r19-670,19,routine,110.000,,110.850,110.850,delivered,,19 -> 5 -> 6 -> 0
+r1-685,1,routine,110.000,,110.960,,dropped,link 6->0 failed after 4,1 -> 5 -> 6
+r16-688,16,routine,110.000,,110.980,110.980,delivered,,16 -> 12 -> 6 -> 0
+r8-675,8,routine,110.000,,111.000,111.000,delivered,,8 -> 21 -> 6 -> 0
+r18-684,18,routine,110.000,,111.020,111.020,delivered,,18 -> 21 -> 6 -> 0
+r10-686,10,routine,110.000,,111.070,111.070,delivered,,10 -> 5 -> 6 -> 0
+r20-679,20,routine,110.000,,111.090,111.090,delivered,,20 -> 18 -> 21 -> 6 -> 0
+r7-671,7,routine,110.000,,111.200,111.200,delivered,,7 -> 2 -> 6 -> 0
+r30-681,30,routine,110.000,,111.280,111.280,delivered,,30 -> 18 -> 21 -> 6 -> 0
+r26-668,26,routine,110.000,,111.390,,dropped,link 6->0 failed after 4,26 -> 28 -> 9 -> 7 -> 2 -> 6
+a30-43,30,alarm,111.000,113.000,111.410,111.410,on_time,,30 -> 18 -> 21 -> 6 -> 0
+a12-44,12,alarm,112.000,114.000,112.100,112.100,on_time,,12 -> 6 -> 0
+a16-45,16,alarm,112.000,114.000,112.180,112.180,on_time,,16 -> 12 -> 6 -> 0
+a30-46,30,alarm,113.000,115.000,113.230,113.230,on_time,,30 -> 18 -> 21 -> 6 -> 0
+r6-704,6,routine,115.000,,115.050,115.050,delivered,,6 -> 0
+r3-690,3,routine,115.000,,115.100,115.100,delivered,,3 -> 6 -> 0
+r17-711,17,routine,115.000,,115.110,,dropped,link 17->6 failed after 4,17
+r1-713,1,routine,115.000,,115.110,,dropped,link 1->5 failed after 4,1
+r20-708,20,routine,115.000,,115.130,,dropped,link 18->21 failed after 4,20 -> 18
+r7-701,7,routine,115.000,,115.160,,dropped,link 2->6 failed after 4,7 -> 2
+r4-691,4,routine,115.000,,115.210,115.210,delivered,,4 -> 6 -> 0
+r13-693,13,routine,115.000,,115.230,115.230,delivered,,13 -> 6 -> 0
+r14-694,14,routine,115.000,,115.280,115.280,delivered,,14 -> 6 -> 0
+r26-698,26,routine,115.000,,115.310,,dropped,link 7->2 failed after 4,26 -> 28 -> 9 -> 7
+r22-703,22,routine,115.000,,115.330,115.330,delivered,,22 -> 6 -> 0
+r21-707,21,routine,115.000,,115.350,115.350,delivered,,21 -> 6 -> 0
+r24-697,24,routine,115.000,,115.430,115.430,delivered,,24 -> 13 -> 6 -> 0
+a14-47,14,alarm,115.000,117.000,115.450,115.450,on_time,,14 -> 6 -> 0
+r18-712,18,routine,115.000,,115.560,,dropped,link 6->0 failed after 4,18 -> 21 -> 6
+r5-692,5,routine,115.000,,115.610,115.610,delivered,,5 -> 6 -> 0
+r15-695,15,routine,115.000,,115.690,115.690,delivered,,15 -> 6 -> 0
+r2-706,2,routine,115.000,,115.710,115.710,delivered,,2 -> 6 -> 0
+r25-710,25,routine,115.000,,115.730,115.730,delivered,,25 -> 22 -> 6 -> 0
+r10-714,10,routine,115.000,,115.780,115.780,delivered,,10 -> 5 -> 6 -> 0
+r11-715,11,routine,115.000,,115.890,,dropped,link 6->0 failed after 4,11 -> 13 -> 6
+r12-717,12,routine,115.000,,116.000,,dropped,link 6->0 failed after 4,12 -> 6
+r19-700,19,routine,115.000,,116.020,116.020,delivered,,19 -> 5 -> 6 -> 0
+r8-705,8,routine,115.000,,116.130,,dropped,link 6->0 failed after 4,8 -> 21 -> 6
+r16-718,16,routine,115.000,,116.150,116.150,delivered,,16 -> 12 -> 6 -> 0
+r30-719,30,routine,115.000,,116.230,116.230,delivered,,30 -> 18 -> 21 -> 6 -> 0
+r23-696,23,routine,115.000,,116.280,116.280,delivered,,23 -> 2 -> 6 -> 0
+r9-709,9,routine,115.000,,116.300,116.300,delivered,,9 -> 7 -> 2 -> 6 -> 0
+r28-716,28,routine,115.000,,116.320,116.320,delivered,,28 -> 9 -> 7 -> 2 -> 6 -> 0
+r29-699,29,routine,115.000,,116.400,116.400,delivered,,29 -> 7 -> 2 -> 6 -> 0
+r27-702,27,routine,115.000,,116.450,116.450,delivered,,27 -> 20 -> 18 -> 21 -> 6 -> 0
+r6-733,6,routine,120.000,,120.050,120.050,delivered,,6 -> 0
+r7-730,7,routine,120.000,,120.110,,dropped,link 7->2 failed after 4,7
+r24-726,24,routine,120.000,,120.130,,dropped,link 13->6 failed after 4,24 -> 13
+r3-720,3,routine,120.000,,120.160,120.160,delivered,,3 -> 6 -> 0
+r27-731,27,routine,120.000,,120.210,,dropped,link 18->21 failed after 4,27 -> 20 -> 18
+r13-723,13,routine,120.000,,120.240,120.240,delivered,,13 -> 6 -> 0
+r22-732,22,routine,120.000,,120.350,,dropped,link 6->0 failed after 4,22 -> 6
+r17-740,17,routine,120.000,,120.400,120.400,delivered,,17 -> 6 -> 0
+r12-746,12,routine,120.000,,120.510,120.510,delivered,,12 -> 6 -> 0
+r14-749,14,routine,120.000,,120.560,120.560,delivered,,14 -> 6 -> 0
+r4-721,4,routine,120.000,,120.610,120.610,delivered,,4 -> 6 -> 0
+r15-724,15,routine,120.000,,120.630,120.630,delivered,,15 -> 6 -> 0
+r2-735,2,routine,120.000,,120.710,120.710,delivered,,2 -> 6 -> 0
+r21-736,21,routine,120.000,,120.760,120.760,delivered,,21 -> 6 -> 0
+r25-739,25,routine,120.000,,120.780,120.780,delivered,,25 -> 22 -> 6 -> 0
+r23-725,23,routine,120.000,,120.890,,dropped,link 6->0 failed after 4,23 -> 2 -> 6
+r8-734,8,routine,120.000,,120.910,120.910,delivered,,8 -> 21 -> 6 -> 0
+r5-722,5,routine,120.000,,121.020,121.020,delivered,,5 -> 6 -> 0
+r19-729,19,routine,120.000,,121.040,121.040,delivered,,19 -> 5 -> 6 -> 0
+r18-741,18,routine,120.000,,121.090,121.090,delivered,,18 -> 21 -> 6 -> 0
+r16-747,16,routine,120.000,,121.110,121.110,delivered,,16 -> 12 -> 6 -> 0
+r1-742,1,routine,120.000,,121.160,121.160,delivered,,1 -> 5 -> 6 -> 0
+r20-737,20,routine,120.000,,121.210,121.210,delivered,,20 -> 18 -> 21 -> 6 -> 0
+r11-744,11,routine,120.000,,121.320,,dropped,link 6->0 failed after 4,11 -> 13 -> 6
+r29-728,29,routine,120.000,,121.340,121.340,delivered,,29 -> 7 -> 2 -> 6 -> 0
+r10-743,10,routine,120.000,,121.360,121.360,delivered,,10 -> 5 -> 6 -> 0
+r30-748,30,routine,120.000,,121.380,121.380,delivered,,30 -> 18 -> 21 -> 6 -> 0
+r9-738,9,routine,120.000,,121.400,121.400,delivered,,9 -> 7 -> 2 -> 6 -> 0
+r28-745,28,routine,120.000,,121.450,121.450,delivered,,28 -> 9 -> 7 -> 2 -> 6 -> 0
+r26-727,26,routine,120.000,,121.560,,dropped,link 6->0 failed after 4,26 -> 28 -> 9 -> 7 -> 2 -> 6
+a17-49,17,alarm,121.000,123.000,121.580,121.580,on_time,,17 -> 6 -> 0
+a9-48,9,alarm,121.000,123.000,121.630,121.630,on_time,,9 -> 7 -> 2 -> 6 -> 0
+a22-50,22,alarm,122.000,124.000,122.130,,lost,link 6->0 failed after 4,22 -> 6
+a17-51,17,alarm,122.000,124.000,122.240,,lost,link 6->0 failed after 4,17 -> 6
+a10-53,10,alarm,124.000,126.000,124.210,,lost,link 6->0 failed after 4,10 -> 5 -> 6
+a26-52,26,alarm,124.000,126.000,124.260,124.260,on_time,,26 -> 28 -> 9 -> 7 -> 2 -> 6 -> 0
+r6-761,6,routine,125.000,,125.020,125.020,delivered,,6 -> 0
+r4-751,4,routine,125.000,,125.130,,dropped,link 6->0 failed after 4,4 -> 6
+r29-757,29,routine,125.000,,125.190,,dropped,link 7->2 failed after 4,29 -> 7
+r5-752,5,routine,125.000,,125.240,125.240,delivered,,5 -> 6 -> 0
+r15-754,15,routine,125.000,,125.350,125.350,delivered,,15 -> 6 -> 0
+r21-764,21,routine,125.000,,125.400,125.400,delivered,,21 -> 6 -> 0
+r14-774,14,routine,125.000,,125.420,125.420,delivered,,14 -> 6 -> 0
+r26-778,26,routine,125.000,,125.430,,dropped,link 7->2 failed after 4,26 -> 28 -> 9 -> 7
+r22-776,22,routine,125.000,,125.530,,dropped,link 6->0 failed after 4,22 -> 6
+r3-750,3,routine,125.000,,125.640,,dropped,link 6->0 failed after 4,3 -> 6
+r13-753,13,routine,125.000,,125.720,125.720,delivered,,13 -> 6 -> 0
+r2-763,2,routine,125.000,,125.830,,dropped,link 6->0 failed after 4,2 -> 6
+r12-771,12,routine,125.000,,125.850,125.850,delivered,,12 -> 6 -> 0
+r8-762,8,routine,125.000,,125.870,125.870,delivered,,8 -> 21 -> 6 -> 0
+r25-766,25,routine,125.000,,125.980,125.980,delivered,,25 -> 22 -> 6 -> 0
+r18-767,18,routine,125.000,,126.030,126.030,delivered,,18 -> 21 -> 6 -> 0
+r19-758,19,routine,125.000,,126.050,126.050,delivered,,19 -> 5 -> 6 -> 0
+r16-772,16,routine,125.000,,126.100,126.100,delivered,,16 -> 12 -> 6 -> 0
+r17-777,17,routine,125.000,,126.180,126.180,delivered,,17 -> 6 -> 0
+r20-765,20,routine,125.000,,126.200,126.200,delivered,,20 -> 18 -> 21 -> 6 -> 0
+r30-773,30,routine,125.000,,126.310,,dropped,link 6->0 failed after 4,30 -> 18 -> 21 -> 6
+r1-768,1,routine,125.000,,126.360,126.360,delivered,,1 -> 5 -> 6 -> 0
+r24-756,24,routine,125.000,,126.380,126.380,delivered,,24 -> 13 -> 6 -> 0
+r23-755,23,routine,125.000,,126.490,,dropped,link 6->0 failed after 4,23 -> 2 -> 6
+r11-769,11,routine,125.000,,126.600,126.600,delivered,,11 -> 13 -> 6 -> 0
+r7-759,7,routine,125.000,,126.710,126.710,delivered,,7 -> 2 -> 6 -> 0
+r10-779,10,routine,125.000,,126.760,126.760,delivered,,10 -> 5 -> 6 -> 0
+r27-760,27,routine,125.000,,126.840,126.840,delivered,,27 -> 20 -> 18 -> 21 -> 6 -> 0
+r9-775,9,routine,125.000,,126.860,126.860,delivered,,9 -> 7 -> 2 -> 6 -> 0
+r28-770,28,routine,125.000,,126.880,126.880,delivered,,28 -> 9 -> 7 -> 2 -> 6 -> 0
+r6-791,6,routine,130.000,,130.020,130.020,delivered,,6 -> 0
+r18-797,18,routine,130.000,,130.110,,dropped,link 18->21 failed after 4,18
+r3-780,3,routine,130.000,,130.130,130.130,delivered,,3 -> 6 -> 0
+r11-799,11,routine,130.000,,130.180,,dropped,link 13->6 failed after 4,11 -> 13
+r4-781,4,routine,130.000,,130.240,,dropped,link 6->0 failed after 4,4 -> 6
+r5-782,5,routine,130.000,,130.350,,dropped,link 6->0 failed after 4,5 -> 6
+r15-784,15,routine,130.000,,130.460,130.460,delivered,,15 -> 6 -> 0
+r21-794,21,routine,130.000,,130.480,130.480,delivered,,21 -> 6 -> 0
+r12-801,12,routine,130.000,,130.500,130.500,delivered,,12 -> 6 -> 0
+r14-804,14,routine,130.000,,130.550,130.550,delivered,,14 -> 6 -> 0
+r22-806,22,routine,130.000,,130.570,130.570,delivered,,22 -> 6 -> 0
+r19-788,19,routine,130.000,,130.590,130.590,delivered,,19 -> 5 -> 6 -> 0
+r13-783,13,routine,130.000,,130.640,130.640,delivered,,13 -> 6 -> 0
+r2-793,2,routine,130.000,,130.720,130.720,delivered,,2 -> 6 -> 0
+r1-798,1,routine,130.000,,130.830,130.830,delivered,,1 -> 5 -> 6 -> 0
+r16-802,16,routine,130.000,,130.850,130.850,delivered,,16 -> 12 -> 6 -> 0
+r24-786,24,routine,130.000,,130.960,,dropped,link 6->0 failed after 4,24 -> 13 -> 6
+r23-785,23,routine,130.000,,131.070,131.070,delivered,,23 -> 2 -> 6 -> 0
+r25-796,25,routine,130.000,,131.150,131.150,delivered,,25 -> 22 -> 6 -> 0
+r17-807,17,routine,130.000,,131.230,131.230,delivered,,17 -> 6 -> 0
+r10-809,10,routine,130.000,,131.340,,dropped,link 6->0 failed after 4,10 -> 5 -> 6
+r7-789,7,routine,130.000,,131.450,131.450,delivered,,7 -> 2 -> 6 -> 0
+r8-792,8,routine,130.000,,131.500,131.500,delivered,,8 -> 21 -> 6 -> 0
+r9-805,9,routine,130.000,,131.550,131.550,delivered,,9 -> 7 -> 2 -> 6 -> 0
+r20-795,20,routine,130.000,,131.570,131.570,delivered,,20 -> 18 -> 21 -> 6 -> 0
+r28-800,28,routine,130.000,,131.590,131.590,delivered,,28 -> 9 -> 7 -> 2 -> 6 -> 0
+r30-803,30,routine,130.000,,131.700,,dropped,link 6->0 failed after 4,30 -> 18 -> 21 -> 6
+r29-787,29,routine,130.000,,131.750,131.750,delivered,,29 -> 7 -> 2 -> 6 -> 0
+r27-790,27,routine,130.000,,131.860,,dropped,link 6->0 failed after 4,27 -> 20 -> 18 -> 21 -> 6
+r26-808,26,routine,130.000,,131.940,131.940,delivered,,26 -> 28 -> 9 -> 7 -> 2 -> 6 -> 0
+a30-54,30,alarm,131.000,133.000,132.050,,lost,link 6->0 failed after 4,30 -> 18 -> 21 -> 6
+a21-55,21,alarm,132.000,134.000,132.160,132.160,on_time,,21 -> 6 -> 0
+a1-56,1,alarm,132.000,134.000,132.180,132.180,on_time,,1 -> 5 -> 6 -> 0
+r6-821,6,routine,135.000,,135.080,135.080,delivered,,6 -> 0
+r3-810,3,routine,135.000,,135.100,135.100,delivered,,3 -> 6 -> 0
+r7-819,7,routine,135.000,,135.110,,dropped,link 7->2 failed after 4,7
+r14-831,14,routine,135.000,,135.110,,dropped,link 14->6 failed after 4,14
+r17-834,17,routine,135.000,,135.110,,dropped,link 17->6 failed after 4,17
+r24-816,24,routine,135.000,,135.190,,dropped,link 13->6 failed after 4,24 -> 13
+r4-811,4,routine,135.000,,135.210,,dropped,link 6->0 failed after 4,4 -> 6
+r28-828,28,routine,135.000,,135.300,,dropped,link 7->2 failed after 4,28 -> 9 -> 7
+r15-814,15,routine,135.000,,135.320,135.320,delivered,,15 -> 6 -> 0
+r12-829,12,routine,135.000,,135.340,135.340,delivered,,12 -> 6 -> 0
+r29-817,29,routine,135.000,,135.430,,dropped,link 7->2 failed after 4,29 -> 7
+r22-833,22,routine,135.000,,135.450,,dropped,link 6->0 failed after 4,22 -> 6
+r21-838,21,routine,135.000,,135.530,135.530,delivered,,21 -> 6 -> 0
+r25-825,25,routine,135.000,,135.550,135.550,delivered,,25 -> 22 -> 6 -> 0
+r13-813,13,routine,135.000,,135.570,135.570,delivered,,13 -> 6 -> 0
+r8-822,8,routine,135.000,,135.650,135.650,delivered,,8 -> 21 -> 6 -> 0
+r5-812,5,routine,135.000,,135.670,135.670,delivered,,5 -> 6 -> 0
+r2-823,2,routine,135.000,,135.780,,dropped,link 6->0 failed after 4,2 -> 6
+r19-818,19,routine,135.000,,135.830,135.830,delivered,,19 -> 5 -> 6 -> 0
+r10-836,10,routine,135.000,,135.940,,dropped,link 6->0 failed after 4,10 -> 5 -> 6
+r16-830,16,routine,135.000,,135.960,135.960,delivered,,16 -> 12 -> 6 -> 0
+r23-815,23,routine,135.000,,136.010,136.010,delivered,,23 -> 2 -> 6 -> 0
+r1-839,1,routine,135.000,,136.090,136.090,delivered,,1 -> 5 -> 6 -> 0
+r18-826,18,routine,135.000,,136.200,136.200,delivered,,18 -> 21 -> 6 -> 0
+r30-837,30,routine,135.000,,136.220,136.220,delivered,,30 -> 18 -> 21 -> 6 -> 0
+r20-824,20,routine,135.000,,136.240,136.240,delivered,,20 -> 18 -> 21 -> 6 -> 0
+r11-827,11,routine,135.000,,136.290,136.290,delivered,,11 -> 13 -> 6 -> 0
+r9-832,9,routine,135.000,,136.400,,dropped,link 6->0 failed after 4,9 -> 7 -> 2 -> 6
+r27-820,27,routine,135.000,,136.450,136.450,delivered,,27 -> 20 -> 18 -> 21 -> 6 -> 0
+r26-835,26,routine,135.000,,136.470,136.470,delivered,,26 -> 28 -> 9 -> 7 -> 2 -> 6 -> 0
+a6-57,6,alarm,139.000,141.000,139.050,139.050,on_time,,6 -> 0
+r6-869,6,routine,140.000,,140.080,140.080,delivered,,6 -> 0
+r3-840,3,routine,140.000,,140.100,140.100,delivered,,3 -> 6 -> 0
+r8-851,8,routine,140.000,,140.110,,dropped,link 8->21 failed after 4,8
+r13-843,13,routine,140.000,,140.180,140.180,delivered,,13 -> 6 -> 0
+r23-845,23,routine,140.000,,140.190,,dropped,link 2->6 failed after 4,23 -> 2
+r20-853,20,routine,140.000,,140.210,,dropped,link 18->21 failed after 4,20 -> 18
+r2-852,2,routine,140.000,,140.260,140.260,delivered,,2 -> 6 -> 0
+r9-861,9,routine,140.000,,140.320,,dropped,link 18->21 failed after 4,9 -> 7 -> 18
+r12-858,12,routine,140.000,,140.370,,dropped,link 6->0 failed after 4,12 -> 6
+r22-862,22,routine,140.000,,140.390,140.390,delivered,,22 -> 6 -> 0
+r17-863,17,routine,140.000,,140.410,140.410,delivered,,17 -> 6 -> 0
+r24-846,24,routine,140.000,,140.520,,dropped,link 6->0 failed after 4,24 -> 13 -> 6
+r16-859,16,routine,140.000,,140.630,,dropped,link 6->0 failed after 4,16 -> 12 -> 6
+r4-841,4,routine,140.000,,140.740,,dropped,link 6->0 failed after 4,4 -> 6
+r5-842,5,routine,140.000,,140.790,140.790,delivered,,5 -> 6 -> 0
+r15-844,15,routine,140.000,,140.900,,dropped,link 6->0 failed after 4,15 -> 6
+r14-860,14,routine,140.000,,140.920,140.920,delivered,,14 -> 6 -> 0
+r21-867,21,routine,140.000,,141.000,141.000,delivered,,21 -> 6 -> 0
+r25-854,25,routine,140.000,,141.050,141.050,delivered,,25 -> 22 -> 6 -> 0
+r19-848,19,routine,140.000,,141.160,,dropped,link 6->0 failed after 4,19 -> 5 -> 6
+r18-855,18,routine,140.000,,141.270,141.270,delivered,,18 -> 21 -> 6 -> 0
+r11-856,11,routine,140.000,,141.290,141.290,delivered,,11 -> 13 -> 6 -> 0
+r7-849,7,routine,140.000,,141.310,141.310,delivered,,7 -> 18 -> 21 -> 6 -> 0
+r10-865,10,routine,140.000,,141.360,141.360,delivered,,10 -> 5 -> 6 -> 0
+r1-868,1,routine,140.000,,141.380,141.380,delivered,,1 -> 5 -> 6 -> 0
+a1-58,1,alarm,140.000,142.000,141.400,141.400,on_time,,1 -> 5 -> 6 -> 0
+r28-857,28,routine,140.000,,141.510,,dropped,link 6->0 failed after 4,28 -> 9 -> 7 -> 18 -> 21 -> 6
+r27-850,27,routine,140.000,,141.530,141.530,delivered,,27 -> 20 -> 18 -> 21 -> 6 -> 0
+r30-866,30,routine,140.000,,141.580,141.580,delivered,,30 -> 18 -> 21 -> 6 -> 0
+r26-864,26,routine,140.000,,141.690,141.690,delivered,,26 -> 28 -> 9 -> 7 -> 18 -> 21 -> 6 -> 0
+r29-847,29,routine,140.000,,141.710,141.710,delivered,,29 -> 7 -> 18 -> 21 -> 6 -> 0
+a16-59,16,alarm,141.000,143.000,141.820,,lost,link 6->0 failed after 4,16 -> 12 -> 6
+a2-60,2,alarm,142.000,144.000,142.190,142.190,on_time,,2 -> 6 -> 0
+a15-61,15,alarm,144.000,146.000,144.100,144.100,on_time,,15 -> 6 -> 0
+r6-895,6,routine,145.000,,145.020,145.020,delivered,,6 -> 0
+r3-870,3,routine,145.000,,145.040,145.040,delivered,,3 -> 6 -> 0
+r4-871,4,routine,145.000,,145.090,145.090,delivered,,4 -> 6 -> 0
+r8-880,8,routine,145.000,,145.110,,dropped,link 8->21 failed after 4,8
+r18-883,18,routine,145.000,,145.110,,dropped,link 18->21 failed after 4,18
+r30-893,30,routine,145.000,,145.110,,dropped,link 30->18 failed after 4,30
+r1-896,1,routine,145.000,,145.110,,dropped,link 1->5 failed after 4,1
+r5-872,5,routine,145.000,,145.110,145.110,delivered,,5 -> 6 -> 0
+r23-874,23,routine,145.000,,145.220,,dropped,link 2->6 failed after 4,23 -> 2
+r13-873,13,routine,145.000,,145.220,,dropped,link 6->0 failed after 4,13 -> 6
+r12-886,12,routine,145.000,,145.240,145.240,delivered,,12 -> 6 -> 0
+r14-887,14,routine,145.000,,145.320,145.320,delivered,,14 -> 6 -> 0
+r20-881,20,routine,145.000,,145.370,,dropped,link 18->21 failed after 4,20 -> 18
+r22-889,22,routine,145.000,,145.430,,dropped,link 6->0 failed after 4,22 -> 6
+r28-885,28,routine,145.000,,145.480,,dropped,link 18->21 failed after 4,28 -> 9 -> 7 -> 18
+r17-890,17,routine,145.000,,145.540,145.540,delivered,,17 -> 6 -> 0
+r19-877,19,routine,145.000,,145.590,145.590,delivered,,19 -> 5 -> 6 -> 0
+r16-897,16,routine,145.000,,145.610,145.610,delivered,,16 -> 12 -> 6 -> 0
+r15-899,15,routine,145.000,,145.630,145.630,delivered,,15 -> 6 -> 0
+r25-882,25,routine,145.000,,145.740,,dropped,link 6->0 failed after 4,25 -> 22 -> 6
+r21-894,21,routine,145.000,,145.790,145.790,delivered,,21 -> 6 -> 0
+r10-892,10,routine,145.000,,145.810,145.810,delivered,,10 -> 5 -> 6 -> 0
+r24-875,24,routine,145.000,,145.830,145.830,delivered,,24 -> 13 -> 6 -> 0
+r2-898,2,routine,145.000,,145.850,145.850,delivered,,2 -> 6 -> 0
+r11-884,11,routine,145.000,,145.960,145.960,delivered,,11 -> 13 -> 6 -> 0
+r7-878,7,routine,145.000,,146.070,146.070,delivered,,7 -> 18 -> 21 -> 6 -> 0
+r29-876,29,routine,145.000,,146.090,146.090,delivered,,29 -> 7 -> 18 -> 21 -> 6 -> 0
+r9-888,9,routine,145.000,,146.140,146.140,delivered,,9 -> 7 -> 18 -> 21 -> 6 -> 0
+r27-879,27,routine,145.000,,146.190,146.190,delivered,,27 -> 20 -> 18 -> 21 -> 6 -> 0
+r26-891,26,routine,145.000,,146.210,146.210,delivered,,26 -> 28 -> 9 -> 7 -> 18 -> 21 -> 6 -> 0
+a28-62,28,alarm,147.000,149.000,147.200,,lost,link 18->21 failed after 4,28 -> 9 -> 7 -> 18
+a20-63,20,alarm,149.000,151.000,149.260,149.260,on_time,,20 -> 18 -> 21 -> 6 -> 0
+r6-923,6,routine,150.000,,150.020,150.020,delivered,,6 -> 0
+r3-900,3,routine,150.000,,150.130,150.130,delivered,,3 -> 6 -> 0
+r4-901,4,routine,150.000,,150.150,150.150,delivered,,4 -> 6 -> 0
+r5-902,5,routine,150.000,,150.200,150.200,delivered,,5 -> 6 -> 0
+r29-906,29,routine,150.000,,150.240,,dropped,link 18->15 failed after 4,29 -> 7 -> 18
+r12-914,12,routine,150.000,,150.310,,dropped,link 6->0 failed after 4,12 -> 6
+r14-915,14,routine,150.000,,150.330,150.330,delivered,,14 -> 6 -> 0
+r17-918,17,routine,150.000,,150.380,150.380,delivered,,17 -> 6 -> 0
+r21-922,21,routine,150.000,,150.430,150.430,delivered,,21 -> 6 -> 0
+r15-927,15,routine,150.000,,150.450,150.450,delivered,,15 -> 6 -> 0
+r18-912,18,routine,150.000,,150.500,150.500,delivered,,18 -> 15 -> 6 -> 0
+r13-903,13,routine,150.000,,150.610,,dropped,link 6->0 failed after 4,13 -> 6
+r7-908,7,routine,150.000,,150.660,150.660,delivered,,7 -> 18 -> 15 -> 6 -> 0
+r19-907,19,routine,150.000,,150.710,150.710,delivered,,19 -> 5 -> 6 -> 0
+r22-917,22,routine,150.000,,150.820,150.820,delivered,,22 -> 6 -> 0
+r10-920,10,routine,150.000,,150.840,150.840,delivered,,10 -> 5 -> 6 -> 0
+r16-925,16,routine,150.000,,150.890,150.890,delivered,,16 -> 12 -> 6 -> 0
+r23-904,23,routine,150.000,,150.910,150.910,delivered,,23 -> 13 -> 6 -> 0
+r8-910,8,routine,150.000,,151.020,,dropped,link 6->0 failed after 4,8 -> 22 -> 6
+r25-911,25,routine,150.000,,151.040,151.040,delivered,,25 -> 22 -> 6 -> 0
+r30-921,30,routine,150.000,,151.120,151.120,delivered,,30 -> 18 -> 15 -> 6 -> 0
+r1-924,1,routine,150.000,,151.140,151.140,delivered,,1 -> 5 -> 6 -> 0
+r2-926,2,routine,150.000,,151.190,151.190,delivered,,2 -> 12 -> 6 -> 0
+r20-929,20,routine,150.000,,151.240,151.240,delivered,,20 -> 18 -> 15 -> 6 -> 0
+r24-905,24,routine,150.000,,151.290,151.290,delivered,,24 -> 13 -> 6 -> 0
+r27-909,27,routine,150.000,,151.370,151.370,delivered,,27 -> 20 -> 18 -> 15 -> 6 -> 0
+r11-913,11,routine,150.000,,151.420,151.420,delivered,,11 -> 13 -> 6 -> 0
+r9-916,9,routine,150.000,,151.500,151.500,delivered,,9 -> 7 -> 18 -> 15 -> 6 -> 0
+r28-928,28,routine,150.000,,151.610,151.610,delivered,,28 -> 9 -> 7 -> 18 -> 15 -> 6 -> 0
+r26-919,26,routine,150.000,,151.720,,dropped,link 6->0 failed after 4,26 -> 28 -> 9 -> 7 -> 18 -> 15 -> 6
+a18-64,18,alarm,154.000,156.000,154.120,154.120,on_time,,18 -> 15 -> 6 -> 0
+r6-952,6,routine,155.000,,155.020,155.020,delivered,,6 -> 0
+r13-933,13,routine,155.000,,155.040,155.040,delivered,,13 -> 6 -> 0
+r12-943,12,routine,155.000,,155.090,155.090,delivered,,12 -> 6 -> 0
+r5-932,5,routine,155.000,,155.110,,dropped,link 5->6 failed after 4,5
+r17-947,17,routine,155.000,,155.110,,dropped,link 17->6 failed after 4,17
+r16-954,16,routine,155.000,,155.110,,dropped,link 16->12 failed after 4,16
+r14-944,14,routine,155.000,,155.140,155.140,delivered,,14 -> 6 -> 0
+r22-946,22,routine,155.000,,155.250,,dropped,link 6->0 failed after 4,22 -> 6
+r11-942,11,routine,155.000,,155.290,,dropped,link 13->6 failed after 4,11 -> 13
+r21-951,21,routine,155.000,,155.360,155.360,delivered,,21 -> 6 -> 0
+r15-956,15,routine,155.000,,155.380,155.380,delivered,,15 -> 6 -> 0
+r23-934,23,routine,155.000,,155.430,155.430,delivered,,23 -> 13 -> 6 -> 0
+r18-959,18,routine,155.000,,155.450,155.450,delivered,,18 -> 15 -> 6 -> 0
+r3-930,3,routine,155.000,,155.500,155.500,delivered,,3 -> 6 -> 0
+r4-931,4,routine,155.000,,155.580,155.580,delivered,,4 -> 6 -> 0
+r2-955,2,routine,155.000,,155.600,155.600,delivered,,2 -> 12 -> 6 -> 0
+r7-938,7,routine,155.000,,155.680,155.680,delivered,,7 -> 18 -> 15 -> 6 -> 0
+r25-941,25,routine,155.000,,155.730,155.730,delivered,,25 -> 22 -> 6 -> 0
+r10-949,10,routine,155.000,,155.780,155.780,delivered,,10 -> 5 -> 6 -> 0
+r1-953,1,routine,155.000,,155.890,155.890,delivered,,1 -> 5 -> 6 -> 0
+r19-937,19,routine,155.000,,155.940,155.940,delivered,,19 -> 5 -> 6 -> 0
+r24-935,24,routine,155.000,,155.990,155.990,delivered,,24 -> 13 -> 6 -> 0
+r8-940,8,routine,155.000,,156.070,156.070,delivered,,8 -> 22 -> 6 -> 0
+r20-958,20,routine,155.000,,156.180,156.180,delivered,,20 -> 18 -> 15 -> 6 -> 0
+r29-936,29,routine,155.000,,156.260,156.260,delivered,,29 -> 7 -> 18 -> 15 -> 6 -> 0
+r9-945,9,routine,155.000,,156.280,156.280,delivered,,9 -> 7 -> 18 -> 15 -> 6 -> 0
+r27-939,27,routine,155.000,,156.330,156.330,delivered,,27 -> 20 -> 18 -> 15 -> 6 -> 0
+r30-950,30,routine,155.000,,156.440,,dropped,link 6->0 failed after 4,30 -> 18 -> 15 -> 6
+r28-957,28,routine,155.000,,156.520,156.520,delivered,,28 -> 9 -> 7 -> 18 -> 15 -> 6 -> 0
+r26-948,26,routine,155.000,,156.540,156.540,delivered,,26 -> 28 -> 9 -> 7 -> 18 -> 15 -> 6 -> 0
+a15-66,15,alarm,156.000,158.000,156.650,,lost,link 6->0 failed after 4,15 -> 6
+a25-65,25,alarm,156.000,158.000,156.670,156.670,on_time,,25 -> 22 -> 6 -> 0
+r6-981,6,routine,160.000,,160.080,160.080,delivered,,6 -> 0
+r10-978,10,routine,160.000,,160.110,,dropped,link 10->5 failed after 4,10
+r3-960,3,routine,160.000,,160.130,160.130,delivered,,3 -> 6 -> 0
+r4-961,4,routine,160.000,,160.150,160.150,delivered,,4 -> 6 -> 0
+r23-964,23,routine,160.000,,160.160,,dropped,link 13->6 failed after 4,23 -> 13
+r18-987,18,routine,160.000,,160.190,,dropped,link 15->6 failed after 4,18 -> 15
+r7-968,7,routine,160.000,,160.190,,dropped,link 18->15 failed after 4,7 -> 18
+r22-975,22,routine,160.000,,160.200,160.200,delivered,,22 -> 6 -> 0
+r15-989,15,routine,160.000,,160.220,160.220,delivered,,15 -> 6 -> 0
+r24-965,24,routine,160.000,,160.270,,dropped,link 13->6 failed after 4,24 -> 13
+r8-970,8,routine,160.000,,160.270,160.270,delivered,,8 -> 22 -> 6 -> 0
+r13-963,13,routine,160.000,,160.320,160.320,delivered,,13 -> 6 -> 0
+r12-972,12,routine,160.000,,160.370,160.370,delivered,,12 -> 6 -> 0
+r14-973,14,routine,160.000,,160.390,160.390,delivered,,14 -> 6 -> 0
+r20-986,20,routine,160.000,,160.400,,dropped,link 15->6 failed after 4,20 -> 18 -> 15
+r21-980,21,routine,160.000,,160.410,160.410,delivered,,21 -> 6 -> 0
+r16-983,16,routine,160.000,,160.520,160.520,delivered,,16 -> 12 -> 6 -> 0
+r25-988,25,routine,160.000,,160.600,160.600,delivered,,25 -> 22 -> 6 -> 0
+r17-976,17,routine,160.000,,160.620,160.620,delivered,,17 -> 6 -> 0
+r27-969,27,routine,160.000,,160.630,,dropped,link 15->6 failed after 4,27 -> 20 -> 18 -> 15
+r5-962,5,routine,160.000,,160.700,160.700,delivered,,5 -> 6 -> 0
+r2-984,2,routine,160.000,,160.750,160.750,delivered,,2 -> 12 -> 6 -> 0
+r1-982,1,routine,160.000,,160.830,160.830,delivered,,1 -> 5 -> 6 -> 0
+r19-967,19,routine,160.000,,160.940,160.940,delivered,,19 -> 5 -> 6 -> 0
+r30-979,30,routine,160.000,,160.960,160.960,delivered,,30 -> 18 -> 15 -> 6 -> 0
+r11-971,11,routine,160.000,,161.010,161.010,delivered,,11 -> 13 -> 6 -> 0
+r29-966,29,routine,160.000,,161.060,161.060,delivered,,29 -> 7 -> 18 -> 15 -> 6 -> 0
+r9-974,9,routine,160.000,,161.110,161.110,delivered,,9 -> 7 -> 18 -> 15 -> 6 -> 0
+r28-985,28,routine,160.000,,161.130,161.130,delivered,,28 -> 9 -> 7 -> 18 -> 15 -> 6 -> 0
+r26-977,26,routine,160.000,,161.210,161.210,delivered,,26 -> 28 -> 9 -> 7 -> 18 -> 15 -> 6 -> 0
+a18-68,18,alarm,163.000,165.000,163.110,,lost,link 18->15 failed after 4,18
+a14-67,14,alarm,163.000,165.000,163.130,,lost,link 6->0 failed after 4,14 -> 6
+a17-69,17,alarm,164.000,166.000,164.130,164.130,on_time,,17 -> 6 -> 0
+r6-1009,6,routine,165.000,,165.080,165.080,delivered,,6 -> 0
+r22-1004,22,routine,165.000,,165.110,,dropped,link 22->6 failed after 4,22
+r23-994,23,routine,165.000,,165.130,,dropped,link 13->6 failed after 4,23 -> 13
+r3-990,3,routine,165.000,,165.130,165.130,delivered,,3 -> 6 -> 0
+r10-1006,10,routine,165.000,,165.190,,dropped,link 5->6 failed after 4,10 -> 5
+r4-991,4,routine,165.000,,165.240,,dropped,link 6->0 failed after 4,4 -> 6
+r13-993,13,routine,165.000,,165.260,165.260,delivered,,13 -> 6 -> 0
+r12-1002,12,routine,165.000,,165.310,165.310,delivered,,12 -> 6 -> 0
+r21-1008,21,routine,165.000,,165.360,165.360,delivered,,21 -> 6 -> 0
+r14-1017,14,routine,165.000,,165.410,165.410,delivered,,14 -> 6 -> 0
+r2-1012,2,routine,165.000,,165.520,,dropped,link 6->0 failed after 4,2 -> 12 -> 6
+a28-70,28,alarm,165.000,167.000,165.620,,lost,link 15->6 failed after 4,28 -> 9 -> 7 -> 18 -> 15
+r15-1016,15,routine,165.000,,165.630,,dropped,link 6->0 failed after 4,15 -> 6
+r5-992,5,routine,165.000,,165.710,165.710,delivered,,5 -> 6 -> 0
+r17-1019,17,routine,165.000,,165.820,,dropped,link 6->0 failed after 4,17 -> 6
+r18-1018,18,routine,165.000,,165.840,165.840,delivered,,18 -> 15 -> 6 -> 0
+r16-1011,16,routine,165.000,,165.890,165.890,delivered,,16 -> 12 -> 6 -> 0
+r25-1015,25,routine,165.000,,165.970,165.970,delivered,,25 -> 22 -> 6 -> 0
+r24-995,24,routine,165.000,,165.990,165.990,delivered,,24 -> 13 -> 6 -> 0
+r8-1000,8,routine,165.000,,166.040,166.040,delivered,,8 -> 22 -> 6 -> 0
+r11-1001,11,routine,165.000,,166.060,166.060,delivered,,11 -> 13 -> 6 -> 0
+r7-998,7,routine,165.000,,166.080,166.080,delivered,,7 -> 18 -> 15 -> 6 -> 0
+r19-997,19,routine,165.000,,166.130,166.130,delivered,,19 -> 5 -> 6 -> 0
+r20-1014,20,routine,165.000,,166.150,166.150,delivered,,20 -> 18 -> 15 -> 6 -> 0
+r1-1010,1,routine,165.000,,166.200,166.200,delivered,,1 -> 5 -> 6 -> 0
+r30-1007,30,routine,165.000,,166.220,166.220,delivered,,30 -> 18 -> 15 -> 6 -> 0
+r9-1003,9,routine,165.000,,166.240,166.240,delivered,,9 -> 7 -> 18 -> 15 -> 6 -> 0
+r28-1013,28,routine,165.000,,166.260,166.260,delivered,,28 -> 9 -> 7 -> 18 -> 15 -> 6 -> 0
+r27-999,27,routine,165.000,,166.370,166.370,delivered,,27 -> 20 -> 18 -> 15 -> 6 -> 0
+r29-996,29,routine,165.000,,166.390,166.390,delivered,,29 -> 7 -> 18 -> 15 -> 6 -> 0
+r26-1005,26,routine,165.000,,166.440,166.440,delivered,,26 -> 28 -> 9 -> 7 -> 18 -> 15 -> 6 -> 0
+a11-71,11,alarm,168.000,170.000,168.090,168.090,on_time,,11 -> 13 -> 6 -> 0
+a12-72,12,alarm,169.000,171.000,169.070,169.070,on_time,,12 -> 6 -> 0
+r6-1037,6,routine,170.000,,170.020,170.020,delivered,,6 -> 0
+r3-1020,3,routine,170.000,,170.040,170.040,delivered,,3 -> 6 -> 0
+r4-1021,4,routine,170.000,,170.060,170.060,delivered,,4 -> 6 -> 0
+r27-1029,27,routine,170.000,,170.110,,dropped,link 27->20 failed after 4,27
+r30-1035,30,routine,170.000,,170.110,,dropped,link 30->18 failed after 4,30
+r17-1046,17,routine,170.000,,170.110,,dropped,link 17->6 failed after 4,17
+r5-1022,5,routine,170.000,,170.110,170.110,delivered,,5 -> 6 -> 0
+r22-1032,22,routine,170.000,,170.130,170.130,delivered,,22 -> 6 -> 0
+r21-1036,21,routine,170.000,,170.150,170.150,delivered,,21 -> 6 -> 0
+r10-1034,10,routine,170.000,,170.170,,dropped,link 5->6 failed after 4,10 -> 5
+r15-1043,15,routine,170.000,,170.200,170.200,delivered,,15 -> 6 -> 0
+r19-1027,19,routine,170.000,,170.250,170.250,delivered,,19 -> 5 -> 6 -> 0
+r25-1042,25,routine,170.000,,170.270,170.270,delivered,,25 -> 22 -> 6 -> 0
+r13-1023,13,routine,170.000,,170.320,170.320,delivered,,13 -> 6 -> 0
+r9-1031,9,routine,170.000,,170.330,,dropped,link 13->6 failed after 4,9 -> 11 -> 13
+r1-1038,1,routine,170.000,,170.370,170.370,delivered,,1 -> 5 -> 6 -> 0
+r23-1024,23,routine,170.000,,170.480,170.480,delivered,,23 -> 13 -> 6 -> 0
+r26-1033,26,routine,170.000,,170.490,,dropped,link 13->6 failed after 4,26 -> 28 -> 9 -> 11 -> 13
+r12-1049,12,routine,170.000,,170.530,170.530,delivered,,12 -> 6 -> 0
+r8-1030,8,routine,170.000,,170.550,170.550,delivered,,8 -> 22 -> 6 -> 0
+r16-1039,16,routine,170.000,,170.630,170.630,delivered,,16 -> 12 -> 6 -> 0
+r14-1044,14,routine,170.000,,170.740,,dropped,link 6->0 failed after 4,14 -> 6
+r18-1045,18,routine,170.000,,170.850,170.850,delivered,,18 -> 15 -> 6 -> 0
+r2-1040,2,routine,170.000,,170.870,170.870,delivered,,2 -> 12 -> 6 -> 0
+r7-1028,7,routine,170.000,,170.980,,dropped,link 6->0 failed after 4,7 -> 18 -> 15 -> 6
+r20-1041,20,routine,170.000,,171.090,171.090,delivered,,20 -> 18 -> 15 -> 6 -> 0
+r24-1025,24,routine,170.000,,171.110,171.110,delivered,,24 -> 13 -> 6 -> 0
+r11-1048,11,routine,170.000,,171.220,171.220,delivered,,11 -> 13 -> 6 -> 0
+r29-1026,29,routine,170.000,,171.240,171.240,delivered,,29 -> 11 -> 13 -> 6 -> 0
+r28-1047,28,routine,170.000,,171.290,171.290,delivered,,28 -> 9 -> 11 -> 13 -> 6 -> 0
+a3-73,3,alarm,171.000,173.000,171.370,171.370,on_time,,3 -> 6 -> 0
+a2-74,2,alarm,171.000,173.000,171.390,171.390,on_time,,2 -> 12 -> 6 -> 0
+a6-75,6,alarm,174.000,176.000,174.050,174.050,on_time,,6 -> 0
+r6-1079,6,routine,175.000,,175.110,,dropped,link 6->0 failed after 4,6
+r4-1050,4,routine,175.000,,175.130,175.130,delivered,,4 -> 6 -> 0
+r2-1078,2,routine,175.000,,175.150,,dropped,link 12->6 failed after 4,2 -> 12
+r23-1053,23,routine,175.000,,175.160,,dropped,link 13->6 failed after 4,23 -> 13
+r22-1061,22,routine,175.000,,175.240,,dropped,link 6->0 failed after 4,22 -> 6
+r21-1065,21,routine,175.000,,175.260,175.260,delivered,,21 -> 6 -> 0
+r12-1076,12,routine,175.000,,175.310,175.310,delivered,,12 -> 6 -> 0
+r3-1077,3,routine,175.000,,175.360,175.360,delivered,,3 -> 6 -> 0
+r25-1069,25,routine,175.000,,175.410,175.410,delivered,,25 -> 22 -> 6 -> 0
+r16-1067,16,routine,175.000,,175.490,175.490,delivered,,16 -> 12 -> 6 -> 0
+r5-1051,5,routine,175.000,,175.510,175.510,delivered,,5 -> 6 -> 0
+r13-1052,13,routine,175.000,,175.530,175.530,delivered,,13 -> 6 -> 0
+r15-1070,15,routine,175.000,,175.610,175.610,delivered,,15 -> 6 -> 0
+r14-1071,14,routine,175.000,,175.690,175.690,delivered,,14 -> 6 -> 0
+r19-1056,19,routine,175.000,,175.710,175.710,delivered,,19 -> 5 -> 6 -> 0
+r8-1059,8,routine,175.000,,175.730,175.730,delivered,,8 -> 22 -> 6 -> 0
+r18-1072,18,routine,175.000,,175.840,,dropped,link 6->0 failed after 4,18 -> 15 -> 6
+r17-1073,17,routine,175.000,,175.950,175.950,delivered,,17 -> 6 -> 0
+r10-1063,10,routine,175.000,,176.030,176.030,delivered,,10 -> 5 -> 6 -> 0
+a25-76,25,alarm,175.000,177.000,176.050,176.050,on_time,,25 -> 22 -> 6 -> 0
+r7-1057,7,routine,175.000,,176.070,176.070,delivered,,7 -> 18 -> 15 -> 6 -> 0
+a17-77,17,alarm,176.000,178.000,176.110,,lost,link 17->6 failed after 4,17
+r1-1066,1,routine,175.000,,176.120,176.120,delivered,,1 -> 5 -> 6 -> 0
+r24-1054,24,routine,175.000,,176.140,176.140,delivered,,24 -> 13 -> 6 -> 0
+r20-1068,20,routine,175.000,,176.190,176.190,delivered,,20 -> 18 -> 15 -> 6 -> 0
+r11-1075,11,routine,175.000,,176.210,176.210,delivered,,11 -> 13 -> 6 -> 0
+r30-1064,30,routine,175.000,,176.290,176.290,delivered,,30 -> 18 -> 15 -> 6 -> 0
+r27-1058,27,routine,175.000,,176.370,176.370,delivered,,27 -> 20 -> 18 -> 15 -> 6 -> 0
+r29-1055,29,routine,175.000,,176.450,176.450,delivered,,29 -> 11 -> 13 -> 6 -> 0
+r9-1060,9,routine,175.000,,176.530,176.530,delivered,,9 -> 11 -> 13 -> 6 -> 0
+r28-1074,28,routine,175.000,,176.550,176.550,delivered,,28 -> 9 -> 11 -> 13 -> 6 -> 0
+r26-1062,26,routine,175.000,,176.570,176.570,delivered,,26 -> 28 -> 9 -> 11 -> 13 -> 6 -> 0
+a17-78,17,alarm,177.000,179.000,177.110,,lost,link 17->6 failed after 4,17
+a8-79,8,alarm,179.000,181.000,179.180,179.180,on_time,,8 -> 22 -> 6 -> 0
+r6-1106,6,routine,180.000,,180.020,180.020,delivered,,6 -> 0
+r4-1080,4,routine,180.000,,180.100,180.100,delivered,,4 -> 6 -> 0
+r29-1085,29,routine,180.000,,180.110,,dropped,link 29->11 failed after 4,29
+r17-1108,17,routine,180.000,,180.110,,dropped,link 17->3 failed after 4,17
+r22-1090,22,routine,180.000,,180.120,180.120,delivered,,22 -> 6 -> 0
+r1-1095,1,routine,180.000,,180.160,,dropped,link 5->6 failed after 4,1 -> 5
+r15-1098,15,routine,180.000,,180.200,180.200,delivered,,15 -> 6 -> 0
+r14-1099,14,routine,180.000,,180.310,180.310,delivered,,14 -> 6 -> 0
+r5-1081,5,routine,180.000,,180.390,180.390,delivered,,5 -> 6 -> 0
+r13-1082,13,routine,180.000,,180.410,180.410,delivered,,13 -> 6 -> 0
+r21-1094,21,routine,180.000,,180.460,180.460,delivered,,21 -> 6 -> 0
+r12-1103,12,routine,180.000,,180.540,180.540,delivered,,12 -> 6 -> 0
+r3-1104,3,routine,180.000,,180.620,180.620,delivered,,3 -> 6 -> 0
+r25-1107,25,routine,180.000,,180.730,,dropped,link 6->0 failed after 4,25 -> 22 -> 6
+r23-1083,23,routine,180.000,,180.750,180.750,delivered,,23 -> 13 -> 6 -> 0
+r18-1100,18,routine,180.000,,180.860,,dropped,link 6->0 failed after 4,18 -> 15 -> 6
+r2-1105,2,routine,180.000,,180.880,180.880,delivered,,2 -> 12 -> 6 -> 0
+r8-1109,8,routine,180.000,,180.960,180.960,delivered,,8 -> 22 -> 6 -> 0
+r24-1084,24,routine,180.000,,180.980,180.980,delivered,,24 -> 13 -> 6 -> 0
+r16-1096,16,routine,180.000,,181.000,181.000,delivered,,16 -> 12 -> 6 -> 0
+r7-1087,7,routine,180.000,,181.080,181.080,delivered,,7 -> 18 -> 15 -> 6 -> 0
+r10-1092,10,routine,180.000,,181.190,,dropped,link 6->0 failed after 4,10 -> 22 -> 6
+r20-1097,20,routine,180.000,,181.300,181.300,delivered,,20 -> 18 -> 15 -> 6 -> 0
+r27-1088,27,routine,180.000,,181.350,181.350,delivered,,27 -> 20 -> 18 -> 15 -> 6 -> 0
+r11-1102,11,routine,180.000,,181.400,181.400,delivered,,11 -> 13 -> 6 -> 0
+r19-1086,19,routine,180.000,,181.450,181.450,delivered,,19 -> 5 -> 6 -> 0
+r30-1093,30,routine,180.000,,181.500,181.500,delivered,,30 -> 18 -> 15 -> 6 -> 0
+r9-1089,9,routine,180.000,,181.520,181.520,delivered,,9 -> 11 -> 13 -> 6 -> 0
+r28-1101,28,routine,180.000,,181.540,181.540,delivered,,28 -> 9 -> 11 -> 13 -> 6 -> 0
+r26-1091,26,routine,180.000,,181.620,181.620,delivered,,26 -> 28 -> 9 -> 11 -> 13 -> 6 -> 0
+a29-80,29,alarm,181.000,183.000,181.640,181.640,on_time,,29 -> 11 -> 13 -> 6 -> 0
+a2-81,2,alarm,183.000,185.000,183.150,183.150,on_time,,2 -> 12 -> 6 -> 0
+r6-1134,6,routine,185.000,,185.050,185.050,delivered,,6 -> 0
+r11-1131,11,routine,185.000,,185.110,,dropped,link 11->13 failed after 4,11
+r25-1135,25,routine,185.000,,185.110,,dropped,link 25->22 failed after 4,25
+r4-1110,4,routine,185.000,,185.160,,dropped,link 6->0 failed after 4,4 -> 6
+r13-1112,13,routine,185.000,,185.270,,dropped,link 6->0 failed after 4,13 -> 6
+r21-1123,21,routine,185.000,,185.350,185.350,delivered,,21 -> 6 -> 0
+r15-1127,15,routine,185.000,,185.400,185.400,delivered,,15 -> 6 -> 0
+r28-1130,28,routine,185.000,,185.410,,dropped,link 11->13 failed after 4,28 -> 9 -> 11
+r12-1132,12,routine,185.000,,185.480,185.480,delivered,,12 -> 6 -> 0
+r5-1111,5,routine,185.000,,185.500,185.500,delivered,,5 -> 6 -> 0
+r22-1119,22,routine,185.000,,185.520,185.520,delivered,,22 -> 6 -> 0
+r26-1120,26,routine,185.000,,185.540,,dropped,link 13->6 failed after 4,26 -> 28 -> 9 -> 11 -> 13
+r14-1128,14,routine,185.000,,185.630,,dropped,link 6->0 failed after 4,14 -> 6
+r3-1133,3,routine,185.000,,185.650,185.650,delivered,,3 -> 6 -> 0
+r16-1125,16,routine,185.000,,185.760,,dropped,link 6->0 failed after 4,16 -> 12 -> 6
+r18-1129,18,routine,185.000,,185.870,,dropped,link 6->0 failed after 4,18 -> 15 -> 6
+r7-1116,7,routine,185.000,,185.980,185.980,delivered,,7 -> 18 -> 15 -> 6 -> 0
+r10-1121,10,routine,185.000,,186.000,186.000,delivered,,10 -> 22 -> 6 -> 0
+r17-1136,17,routine,185.000,,186.050,186.050,delivered,,17 -> 3 -> 6 -> 0
+r20-1126,20,routine,185.000,,186.070,186.070,delivered,,20 -> 18 -> 15 -> 6 -> 0
+r23-1113,23,routine,185.000,,186.120,186.120,delivered,,23 -> 13 -> 6 -> 0
+r19-1115,19,routine,185.000,,186.170,186.170,delivered,,19 -> 5 -> 6 -> 0
+a20-82,20,alarm,185.000,187.000,186.190,186.190,on_time,,20 -> 18 -> 15 -> 6 -> 0
+r2-1139,2,routine,185.000,,186.210,186.210,delivered,,2 -> 12 -> 6 -> 0
+r8-1137,8,routine,185.000,,186.230,186.230,delivered,,8 -> 22 -> 6 -> 0
+r1-1124,1,routine,185.000,,186.310,186.310,delivered,,1 -> 5 -> 6 -> 0
+r30-1122,30,routine,185.000,,186.360,186.360,delivered,,30 -> 18 -> 15 -> 6 -> 0
+r27-1117,27,routine,185.000,,186.440,186.440,delivered,,27 -> 20 -> 18 -> 15 -> 6 -> 0
+r24-1114,24,routine,185.000,,186.460,186.460,delivered,,24 -> 13 -> 6 -> 0
+r9-1118,9,routine,185.000,,186.480,186.480,delivered,,9 -> 11 -> 13 -> 6 -> 0
+r29-1138,29,routine,185.000,,186.590,,dropped,link 6->0 failed after 4,29 -> 11 -> 13 -> 6
+r6-1163,6,routine,190.000,,190.050,190.050,delivered,,6 -> 0
+r4-1140,4,routine,190.000,,190.100,190.100,delivered,,4 -> 6 -> 0
+r28-1159,28,routine,190.000,,190.170,,dropped,link 11->18 failed after 4,28 -> 9 -> 11
+r27-1147,27,routine,190.000,,190.190,,dropped,link 20->18 failed after 4,27 -> 20
+r5-1141,5,routine,190.000,,190.210,,dropped,link 6->0 failed after 4,5 -> 6
+r14-1157,14,routine,190.000,,190.260,190.260,delivered,,14 -> 6 -> 0
+r12-1161,12,routine,190.000,,190.370,190.370,delivered,,12 -> 6 -> 0
+r3-1162,3,routine,190.000,,190.390,190.390,delivered,,3 -> 6 -> 0
+r19-1145,19,routine,190.000,,190.410,190.410,delivered,,19 -> 5 -> 6 -> 0
+r16-1155,16,routine,190.000,,190.490,190.490,delivered,,16 -> 12 -> 6 -> 0
+r22-1149,22,routine,190.000,,190.600,,dropped,link 6->0 failed after 4,22 -> 6
+r21-1153,21,routine,190.000,,190.680,190.680,delivered,,21 -> 6 -> 0
+r1-1154,1,routine,190.000,,190.700,190.700,delivered,,1 -> 5 -> 6 -> 0
+r13-1142,13,routine,190.000,,190.720,190.720,delivered,,13 -> 6 -> 0
+r15-1156,15,routine,190.000,,190.740,190.740,delivered,,15 -> 6 -> 0
+r17-1165,17,routine,190.000,,190.790,190.790,delivered,,17 -> 3 -> 6 -> 0
+r2-1168,2,routine,190.000,,190.900,190.900,delivered,,2 -> 12 -> 6 -> 0
+r23-1143,23,routine,190.000,,191.010,,dropped,link 6->0 failed after 4,23 -> 13 -> 6
+r18-1158,18,routine,190.000,,191.060,191.060,delivered,,18 -> 15 -> 6 -> 0
+r25-1164,25,routine,190.000,,191.170,,dropped,link 6->0 failed after 4,25 -> 15 -> 6
+r8-1166,8,routine,190.000,,191.280,191.280,delivered,,8 -> 22 -> 6 -> 0
+r7-1146,7,routine,190.000,,191.300,191.300,delivered,,7 -> 18 -> 15 -> 6 -> 0
+r10-1151,10,routine,190.000,,191.380,191.380,delivered,,10 -> 22 -> 6 -> 0
+r30-1152,30,routine,190.000,,191.400,191.400,delivered,,30 -> 18 -> 15 -> 6 -> 0
+a23-83,23,alarm,190.000,192.000,191.450,191.450,on_time,,23 -> 13 -> 6 -> 0
+r11-1160,11,routine,190.000,,191.500,191.500,delivered,,11 -> 18 -> 15 -> 6 -> 0
+r24-1144,24,routine,190.000,,191.610,191.610,delivered,,24 -> 13 -> 6 -> 0
+r20-1169,20,routine,190.000,,191.630,191.630,delivered,,20 -> 18 -> 15 -> 6 -> 0
+r9-1148,9,routine,190.000,,191.710,191.710,delivered,,9 -> 11 -> 18 -> 15 -> 6 -> 0
+r29-1167,29,routine,190.000,,191.820,191.820,delivered,,29 -> 11 -> 18 -> 15 -> 6 -> 0
+r26-1150,26,routine,190.000,,191.900,191.900,delivered,,26 -> 28 -> 9 -> 11 -> 18 -> 15 -> 6 -> 0
+r6-1192,6,routine,195.000,,195.080,195.080,delivered,,6 -> 0
+r4-1170,4,routine,195.000,,195.100,195.100,delivered,,4 -> 6 -> 0
+r3-1191,3,routine,195.000,,195.110,,dropped,link 3->6 failed after 4,3
+r5-1171,5,routine,195.000,,195.150,195.150,delivered,,5 -> 6 -> 0
+r24-1173,24,routine,195.000,,195.160,,dropped,link 13->6 failed after 4,24 -> 13
+r21-1182,21,routine,195.000,,195.170,195.170,delivered,,21 -> 6 -> 0
+r12-1190,12,routine,195.000,,195.280,,dropped,link 6->0 failed after 4,12 -> 6
+r1-1183,1,routine,195.000,,195.330,195.330,delivered,,1 -> 5 -> 6 -> 0
+r13-1172,13,routine,195.000,,195.440,,dropped,link 6->0 failed after 4,13 -> 6
+r22-1178,22,routine,195.000,,195.490,195.490,delivered,,22 -> 6 -> 0
+r8-1195,8,routine,195.000,,195.510,195.510,delivered,,8 -> 22 -> 6 -> 0
+r15-1185,15,routine,195.000,,195.560,195.560,delivered,,15 -> 6 -> 0
+r18-1187,18,routine,195.000,,195.670,,dropped,link 6->0 failed after 4,18 -> 15 -> 6
+r14-1186,14,routine,195.000,,195.720,195.720,delivered,,14 -> 6 -> 0
+r25-1193,25,routine,195.000,,195.800,195.800,delivered,,25 -> 15 -> 6 -> 0
+r2-1197,2,routine,195.000,,195.880,195.880,delivered,,2 -> 12 -> 6 -> 0
+r10-1180,10,routine,195.000,,195.930,195.930,delivered,,10 -> 22 -> 6 -> 0
+r17-1194,17,routine,195.000,,196.040,196.040,delivered,,17 -> 3 -> 6 -> 0
+r19-1174,19,routine,195.000,,196.090,196.090,delivered,,19 -> 5 -> 6 -> 0
+r16-1184,16,routine,195.000,,196.110,196.110,delivered,,16 -> 12 -> 6 -> 0
+r7-1175,7,routine,195.000,,196.130,196.130,delivered,,7 -> 18 -> 15 -> 6 -> 0
+r23-1199,23,routine,195.000,,196.180,196.180,delivered,,23 -> 13 -> 6 -> 0
+r11-1189,11,routine,195.000,,196.200,196.200,delivered,,11 -> 18 -> 15 -> 6 -> 0
+r20-1198,20,routine,195.000,,196.280,196.280,delivered,,20 -> 18 -> 15 -> 6 -> 0
+r27-1176,27,routine,195.000,,196.300,196.300,delivered,,27 -> 20 -> 18 -> 15 -> 6 -> 0
+r9-1177,9,routine,195.000,,196.320,196.320,delivered,,9 -> 11 -> 18 -> 15 -> 6 -> 0
+r30-1181,30,routine,195.000,,196.340,196.340,delivered,,30 -> 18 -> 15 -> 6 -> 0
+r29-1196,29,routine,195.000,,196.390,196.390,delivered,,29 -> 11 -> 18 -> 15 -> 6 -> 0
+r28-1188,28,routine,195.000,,196.410,196.410,delivered,,28 -> 9 -> 11 -> 18 -> 15 -> 6 -> 0
+r26-1179,26,routine,195.000,,196.490,196.490,delivered,,26 -> 28 -> 9 -> 11 -> 18 -> 15 -> 6 -> 0
+a29-84,29,alarm,196.000,198.000,196.540,196.540,on_time,,29 -> 11 -> 18 -> 15 -> 6 -> 0
+r6-1222,6,routine,200.000,,200.080,200.080,delivered,,6 -> 0
+r30-1211,30,routine,200.000,,200.110,,dropped,link 30->18 failed after 4,30
+r8-1225,8,routine,200.000,,200.110,,dropped,link 8->22 failed after 4,8
+r4-1200,4,routine,200.000,,200.160,200.160,delivered,,4 -> 6 -> 0
+r22-1208,22,routine,200.000,,200.270,,dropped,link 6->0 failed after 4,22 -> 6
+r21-1212,21,routine,200.000,,200.290,200.290,delivered,,21 -> 6 -> 0
+r14-1216,14,routine,200.000,,200.400,,dropped,link 6->0 failed after 4,14 -> 6
+r12-1220,12,routine,200.000,,200.420,200.420,delivered,,12 -> 6 -> 0
+r3-1221,3,routine,200.000,,200.440,200.440,delivered,,3 -> 6 -> 0
+r17-1224,17,routine,200.000,,200.460,200.460,delivered,,17 -> 4 -> 6 -> 0
+r5-1201,5,routine,200.000,,200.570,200.570,delivered,,5 -> 6 -> 0
+r16-1214,16,routine,200.000,,200.680,,dropped,link 6->0 failed after 4,16 -> 12 -> 6
+r19-1204,19,routine,200.000,,200.700,200.700,delivered,,19 -> 5 -> 6 -> 0
+r1-1213,1,routine,200.000,,200.750,200.750,delivered,,1 -> 5 -> 6 -> 0
+r13-1202,13,routine,200.000,,200.800,200.800,delivered,,13 -> 6 -> 0
+r15-1215,15,routine,200.000,,200.910,,dropped,link 6->0 failed after 4,15 -> 6
+r10-1210,10,routine,200.000,,200.990,200.990,delivered,,10 -> 22 -> 6 -> 0
+r24-1203,24,routine,200.000,,201.040,201.040,delivered,,24 -> 13 -> 6 -> 0
+r25-1223,25,routine,200.000,,201.090,201.090,delivered,,25 -> 15 -> 6 -> 0
+r2-1226,2,routine,200.000,,201.200,,dropped,link 6->0 failed after 4,2 -> 12 -> 6
+r18-1217,18,routine,200.000,,201.310,,dropped,link 6->0 failed after 4,18 -> 15 -> 6
+r7-1205,7,routine,200.000,,201.330,201.330,delivered,,7 -> 18 -> 15 -> 6 -> 0
+r23-1228,23,routine,200.000,,201.380,201.380,delivered,,23 -> 13 -> 6 -> 0
+r11-1219,11,routine,200.000,,201.430,201.430,delivered,,11 -> 18 -> 15 -> 6 -> 0
+r20-1227,20,routine,200.000,,201.510,201.510,delivered,,20 -> 18 -> 15 -> 6 -> 0
+r9-1207,9,routine,200.000,,201.560,201.560,delivered,,9 -> 11 -> 18 -> 15 -> 6 -> 0
+r27-1206,27,routine,200.000,,201.580,201.580,delivered,,27 -> 20 -> 18 -> 15 -> 6 -> 0
+r29-1229,29,routine,200.000,,201.660,201.660,delivered,,29 -> 11 -> 18 -> 15 -> 6 -> 0
+r28-1218,28,routine,200.000,,201.740,201.740,delivered,,28 -> 9 -> 11 -> 18 -> 15 -> 6 -> 0
+r26-1209,26,routine,200.000,,201.820,201.820,delivered,,26 -> 28 -> 9 -> 11 -> 18 -> 15 -> 6 -> 0
+r6-1252,6,routine,205.000,,205.050,205.050,delivered,,6 -> 0
+r17-1254,17,routine,205.000,,205.110,,dropped,link 17->4 failed after 4,17
+r4-1230,4,routine,205.000,,205.130,205.130,delivered,,4 -> 6 -> 0
+r22-1238,22,routine,205.000,,205.150,205.150,delivered,,22 -> 6 -> 0
+r1-1243,1,routine,205.000,,205.220,,dropped,link 5->6 failed after 4,1 -> 5
+r29-1259,29,routine,205.000,,205.240,,dropped,link 11->18 failed after 4,29 -> 11
+r21-1242,21,routine,205.000,,205.260,205.260,delivered,,21 -> 6 -> 0
+r14-1246,14,routine,205.000,,205.310,205.310,delivered,,14 -> 6 -> 0
+r3-1251,3,routine,205.000,,205.420,205.420,delivered,,3 -> 6 -> 0
+r8-1255,8,routine,205.000,,205.440,205.440,delivered,,8 -> 22 -> 6 -> 0
+r5-1231,5,routine,205.000,,205.460,205.460,delivered,,5 -> 6 -> 0
+r19-1234,19,routine,205.000,,205.510,205.510,delivered,,19 -> 5 -> 6 -> 0
+r13-1232,13,routine,205.000,,205.620,205.620,delivered,,13 -> 6 -> 0
+r10-1240,10,routine,205.000,,205.730,,dropped,link 6->0 failed after 4,10 -> 22 -> 6
+r24-1233,24,routine,205.000,,205.750,205.750,delivered,,24 -> 13 -> 6 -> 0
+r15-1245,15,routine,205.000,,205.860,205.860,delivered,,15 -> 6 -> 0
+r12-1250,12,routine,205.000,,205.880,205.880,delivered,,12 -> 6 -> 0
+r23-1258,23,routine,205.000,,205.990,,dropped,link 6->0 failed after 4,23 -> 13 -> 6
+r18-1247,18,routine,205.000,,206.100,,dropped,link 6->0 failed after 4,18 -> 15 -> 6
+r2-1256,2,routine,205.000,,206.120,206.120,delivered,,2 -> 12 -> 6 -> 0
+r16-1244,16,routine,205.000,,206.140,206.140,delivered,,16 -> 12 -> 6 -> 0
+r30-1241,30,routine,205.000,,206.220,206.220,delivered,,30 -> 18 -> 15 -> 6 -> 0
+r7-1235,7,routine,205.000,,206.240,206.240,delivered,,7 -> 18 -> 15 -> 6 -> 0
+r25-1253,25,routine,205.000,,206.260,206.260,delivered,,25 -> 15 -> 6 -> 0
+r20-1257,20,routine,205.000,,206.370,206.370,delivered,,20 -> 18 -> 15 -> 6 -> 0
+r11-1249,11,routine,205.000,,206.420,206.420,delivered,,11 -> 18 -> 15 -> 6 -> 0
+r27-1236,27,routine,205.000,,206.440,206.440,delivered,,27 -> 20 -> 18 -> 15 -> 6 -> 0
+r9-1237,9,routine,205.000,,206.550,,dropped,link 6->0 failed after 4,9 -> 11 -> 18 -> 15 -> 6
+r28-1248,28,routine,205.000,,206.570,206.570,delivered,,28 -> 9 -> 11 -> 18 -> 15 -> 6 -> 0
+r26-1239,26,routine,205.000,,206.680,,dropped,link 6->0 failed after 4,26 -> 28 -> 9 -> 11 -> 18 -> 15 -> 6
+a20-85,20,alarm,209.000,211.000,209.170,209.170,on_time,,20 -> 18 -> 15 -> 6 -> 0
+r6-1282,6,routine,210.000,,210.050,210.050,delivered,,6 -> 0
+r4-1260,4,routine,210.000,,210.070,210.070,delivered,,4 -> 6 -> 0
+r9-1267,9,routine,210.000,,210.110,,dropped,link 9->18 failed after 4,9
+r12-1280,12,routine,210.000,,210.110,,dropped,link 12->6 failed after 4,12
+r5-1261,5,routine,210.000,,210.120,210.120,delivered,,5 -> 6 -> 0
+r7-1265,7,routine,210.000,,210.130,,dropped,link 18->15 failed after 4,7 -> 18
+r22-1268,22,routine,210.000,,210.170,210.170,delivered,,22 -> 6 -> 0
+r21-1272,21,routine,210.000,,210.190,210.190,delivered,,21 -> 6 -> 0
+r17-1284,17,routine,210.000,,210.240,210.240,delivered,,17 -> 4 -> 6 -> 0
+r19-1264,19,routine,210.000,,210.260,210.260,delivered,,19 -> 5 -> 6 -> 0
+r27-1266,27,routine,210.000,,210.290,,dropped,link 18->15 failed after 4,27 -> 20 -> 18
+r8-1285,8,routine,210.000,,210.340,210.340,delivered,,8 -> 22 -> 6 -> 0
+r15-1275,15,routine,210.000,,210.450,,dropped,link 6->0 failed after 4,15 -> 6
+r3-1281,3,routine,210.000,,210.560,,dropped,link 6->0 failed after 4,3 -> 6
+r10-1270,10,routine,210.000,,210.610,210.610,delivered,,10 -> 22 -> 6 -> 0
+r1-1273,1,routine,210.000,,210.630,210.630,delivered,,1 -> 15 -> 6 -> 0
+r13-1262,13,routine,210.000,,210.650,210.650,delivered,,13 -> 6 -> 0
+r14-1276,14,routine,210.000,,210.760,,dropped,link 6->0 failed after 4,14 -> 6
+r18-1277,18,routine,210.000,,210.810,210.810,delivered,,18 -> 15 -> 6 -> 0
+r25-1283,25,routine,210.000,,210.920,210.920,delivered,,25 -> 15 -> 6 -> 0
+r24-1263,24,routine,210.000,,211.030,,dropped,link 6->0 failed after 4,24 -> 13 -> 6
+r20-1289,20,routine,210.000,,211.140,211.140,delivered,,20 -> 18 -> 15 -> 6 -> 0
+r23-1287,23,routine,210.000,,211.190,211.190,delivered,,23 -> 13 -> 6 -> 0
+r16-1274,16,routine,210.000,,211.240,211.240,delivered,,16 -> 12 -> 6 -> 0
+r2-1286,2,routine,210.000,,211.320,211.320,delivered,,2 -> 12 -> 6 -> 0
+r30-1271,30,routine,210.000,,211.340,211.340,delivered,,30 -> 18 -> 15 -> 6 -> 0
+r11-1279,11,routine,210.000,,211.360,211.360,delivered,,11 -> 18 -> 15 -> 6 -> 0
+r29-1288,29,routine,210.000,,211.380,211.380,delivered,,29 -> 11 -> 18 -> 15 -> 6 -> 0
+r28-1278,28,routine,210.000,,211.490,,dropped,link 6->0 failed after 4,28 -> 9 -> 18 -> 15 -> 6
+r26-1269,26,routine,210.000,,211.570,211.570,delivered,,26 -> 28 -> 9 -> 18 -> 15 -> 6 -> 0
+a10-86,10,alarm,211.000,213.000,211.590,211.590,on_time,,10 -> 22 -> 6 -> 0
+a7-87,7,alarm,212.000,214.000,212.170,212.170,on_time,,7 -> 18 -> 15 -> 6 -> 0
+r6-1310,6,routine,215.000,,215.020,215.020,delivered,,6 -> 0
+r4-1290,4,routine,215.000,,215.040,215.040,delivered,,4 -> 6 -> 0
+r22-1297,22,routine,215.000,,215.090,215.090,delivered,,22 -> 6 -> 0
+r13-1292,13,routine,215.000,,215.110,,dropped,link 13->6 failed after 4,13
+r10-1318,10,routine,215.000,,215.110,,dropped,link 10->22 failed after 4,10
+r14-1304,14,routine,215.000,,215.110,215.110,delivered,,14 -> 6 -> 0
+r24-1293,24,routine,215.000,,215.220,,dropped,link 13->6 failed after 4,24 -> 13
+r12-1308,12,routine,215.000,,215.220,,dropped,link 6->0 failed after 4,12 -> 6
+r17-1312,17,routine,215.000,,215.240,215.240,delivered,,17 -> 4 -> 6 -> 0
+r16-1302,16,routine,215.000,,215.290,215.290,delivered,,16 -> 12 -> 6 -> 0
+r5-1291,5,routine,215.000,,215.400,,dropped,link 6->0 failed after 4,5 -> 6
+r21-1300,21,routine,215.000,,215.420,215.420,delivered,,21 -> 6 -> 0
+r15-1303,15,routine,215.000,,215.440,215.440,delivered,,15 -> 6 -> 0
+r8-1313,8,routine,215.000,,215.460,215.460,delivered,,8 -> 22 -> 6 -> 0
+r19-1294,19,routine,215.000,,215.570,,dropped,link 6->0 failed after 4,19 -> 5 -> 6
+r1-1301,1,routine,215.000,,215.590,215.590,delivered,,1 -> 15 -> 6 -> 0
+r3-1309,3,routine,215.000,,215.670,215.670,delivered,,3 -> 6 -> 0
+r2-1314,2,routine,215.000,,215.750,215.750,delivered,,2 -> 12 -> 6 -> 0
+r18-1305,18,routine,215.000,,215.770,215.770,delivered,,18 -> 15 -> 6 -> 0
+r25-1311,25,routine,215.000,,215.790,215.790,delivered,,25 -> 15 -> 6 -> 0
+r9-1296,9,routine,215.000,,215.900,,dropped,link 6->0 failed after 4,9 -> 18 -> 15 -> 6
+r23-1315,23,routine,215.000,,215.920,215.920,delivered,,23 -> 13 -> 6 -> 0
+r11-1307,11,routine,215.000,,216.030,,dropped,link 6->0 failed after 4,11 -> 18 -> 15 -> 6
+r20-1317,20,routine,215.000,,216.050,216.050,delivered,,20 -> 18 -> 15 -> 6 -> 0
+r7-1319,7,routine,215.000,,216.070,216.070,delivered,,7 -> 18 -> 15 -> 6 -> 0
+r28-1306,28,routine,215.000,,216.090,216.090,delivered,,28 -> 9 -> 18 -> 15 -> 6 -> 0
+r30-1299,30,routine,215.000,,216.200,,dropped,link 6->0 failed after 4,30 -> 18 -> 15 -> 6
+r26-1298,26,routine,215.000,,216.280,216.280,delivered,,26 -> 28 -> 9 -> 18 -> 15 -> 6 -> 0
+r29-1316,29,routine,215.000,,216.360,216.360,delivered,,29 -> 11 -> 18 -> 15 -> 6 -> 0
+r27-1295,27,routine,215.000,,216.380,216.380,delivered,,27 -> 20 -> 18 -> 15 -> 6 -> 0
+a24-88,24,alarm,216.000,218.000,216.460,216.460,on_time,,24 -> 13 -> 6 -> 0
+a30-89,30,alarm,219.000,221.000,219.160,,lost,link 18->15 failed after 4,30 -> 18
+a25-90,25,alarm,219.000,221.000,219.210,219.210,on_time,,25 -> 15 -> 6 -> 0
+r6-1338,6,routine,220.000,,220.050,220.050,delivered,,6 -> 0
+r9-1325,9,routine,220.000,,220.110,,dropped,link 9->18 failed after 4,9
+r30-1348,30,routine,220.000,,220.110,,dropped,link 30->18 failed after 4,30
+r4-1320,4,routine,220.000,,220.130,220.130,delivered,,4 -> 6 -> 0
+r19-1323,19,routine,220.000,,220.160,,dropped,link 5->6 failed after 4,19 -> 5
+r5-1321,5,routine,220.000,,220.210,220.210,delivered,,5 -> 6 -> 0
+r20-1344,20,routine,220.000,,220.240,,dropped,link 18->15 failed after 4,20 -> 18
+r22-1326,22,routine,220.000,,220.320,,dropped,link 6->0 failed after 4,22 -> 6
+r23-1342,23,routine,220.000,,220.330,,dropped,link 13->6 failed after 4,23 -> 13
+r21-1328,21,routine,220.000,,220.340,220.340,delivered,,21 -> 6 -> 0
+r14-1332,14,routine,220.000,,220.450,,dropped,link 6->0 failed after 4,14 -> 6
+r3-1337,3,routine,220.000,,220.560,220.560,delivered,,3 -> 6 -> 0
+r10-1345,10,routine,220.000,,220.640,220.640,delivered,,10 -> 22 -> 6 -> 0
+r15-1331,15,routine,220.000,,220.720,220.720,delivered,,15 -> 6 -> 0
+r12-1336,12,routine,220.000,,220.800,220.800,delivered,,12 -> 6 -> 0
+r18-1333,18,routine,220.000,,220.850,220.850,delivered,,18 -> 15 -> 6 -> 0
+r17-1339,17,routine,220.000,,220.870,220.870,delivered,,17 -> 4 -> 6 -> 0
+r13-1322,13,routine,220.000,,220.890,220.890,delivered,,13 -> 6 -> 0
+r25-1349,25,routine,220.000,,220.940,220.940,delivered,,25 -> 15 -> 6 -> 0
+r16-1330,16,routine,220.000,,220.960,220.960,delivered,,16 -> 12 -> 6 -> 0
+r7-1346,7,routine,220.000,,221.070,,dropped,link 6->0 failed after 4,7 -> 18 -> 15 -> 6
+r2-1341,2,routine,220.000,,221.120,221.120,delivered,,2 -> 12 -> 6 -> 0
+r8-1340,8,routine,220.000,,221.140,221.140,delivered,,8 -> 22 -> 6 -> 0
+r1-1329,1,routine,220.000,,221.250,,dropped,link 6->0 failed after 4,1 -> 15 -> 6
+r24-1347,24,routine,220.000,,221.270,221.270,delivered,,24 -> 13 -> 6 -> 0
+r11-1335,11,routine,220.000,,221.380,,dropped,link 6->0 failed after 4,11 -> 18 -> 15 -> 6
+r29-1343,29,routine,220.000,,221.490,,dropped,link 6->0 failed after 4,29 -> 11 -> 18 -> 15 -> 6
+r27-1324,27,routine,220.000,,221.600,,dropped,link 6->0 failed after 4,27 -> 20 -> 18 -> 15 -> 6
+r28-1334,28,routine,220.000,,221.680,221.680,delivered,,28 -> 9 -> 18 -> 15 -> 6 -> 0
+r26-1327,26,routine,220.000,,221.790,,dropped,link 6->0 failed after 4,26 -> 28 -> 9 -> 18 -> 15 -> 6
+a4-91,4,alarm,221.000,223.000,221.840,221.840,on_time,,4 -> 6 -> 0
+a6-94,6,alarm,222.000,224.000,222.080,222.080,on_time,,6 -> 0
+a12-93,12,alarm,222.000,224.000,222.100,222.100,on_time,,12 -> 6 -> 0
+a1-92,1,alarm,222.000,224.000,222.240,222.240,on_time,,1 -> 15 -> 6 -> 0
+r6-1379,6,routine,225.000,,225.020,225.020,delivered,,6 -> 0
+r5-1350,5,routine,225.000,,225.110,,dropped,link 5->6 failed after 4,5
+r18-1361,18,routine,225.000,,225.110,,dropped,link 18->15 failed after 4,18
+r29-1369,29,routine,225.000,,225.110,,dropped,link 29->11 failed after 4,29
+r12-1378,12,routine,225.000,,225.110,,dropped,link 12->6 failed after 4,12
+r27-1353,27,routine,225.000,,225.130,,dropped,link 20->18 failed after 4,27 -> 20
+r22-1355,22,routine,225.000,,225.130,,dropped,link 6->0 failed after 4,22 -> 6
+r24-1373,24,routine,225.000,,225.190,,dropped,link 13->6 failed after 4,24 -> 13
+r21-1357,21,routine,225.000,,225.210,225.210,delivered,,21 -> 6 -> 0
+r14-1360,14,routine,225.000,,225.230,225.230,delivered,,14 -> 6 -> 0
+r4-1376,4,routine,225.000,,225.340,225.340,delivered,,4 -> 6 -> 0
+r10-1371,10,routine,225.000,,225.390,225.390,delivered,,10 -> 22 -> 6 -> 0
+r17-1365,17,routine,225.000,,225.410,225.410,delivered,,17 -> 4 -> 6 -> 0
+r15-1359,15,routine,225.000,,225.430,225.430,delivered,,15 -> 6 -> 0
+r3-1364,3,routine,225.000,,225.450,225.450,delivered,,3 -> 6 -> 0
+r25-1375,25,routine,225.000,,225.560,,dropped,link 6->0 failed after 4,25 -> 15 -> 6
+r13-1351,13,routine,225.000,,225.580,225.580,delivered,,13 -> 6 -> 0
+r8-1366,8,routine,225.000,,225.600,225.600,delivered,,8 -> 22 -> 6 -> 0
+r1-1377,1,routine,225.000,,225.620,225.620,delivered,,1 -> 15 -> 6 -> 0
+r19-1352,19,routine,225.000,,225.730,,dropped,link 6->0 failed after 4,19 -> 5 -> 6
+r16-1358,16,routine,225.000,,225.780,225.780,delivered,,16 -> 12 -> 6 -> 0
+r20-1370,20,routine,225.000,,225.800,225.800,delivered,,20 -> 18 -> 15 -> 6 -> 0
+r23-1368,23,routine,225.000,,225.820,225.820,delivered,,23 -> 13 -> 6 -> 0
+r2-1367,2,routine,225.000,,225.930,,dropped,link 6->0 failed after 4,2 -> 12 -> 6
+r7-1372,7,routine,225.000,,225.980,225.980,delivered,,7 -> 18 -> 15 -> 6 -> 0
+r11-1363,11,routine,225.000,,226.060,226.060,delivered,,11 -> 18 -> 15 -> 6 -> 0
+r9-1354,9,routine,225.000,,226.110,226.110,delivered,,9 -> 18 -> 15 -> 6 -> 0
+r28-1362,28,routine,225.000,,226.190,226.190,delivered,,28 -> 9 -> 18 -> 15 -> 6 -> 0
+r30-1374,30,routine,225.000,,226.300,226.300,delivered,,30 -> 18 -> 15 -> 6 -> 0
+r26-1356,26,routine,225.000,,226.410,,dropped,link 6->0 failed after 4,26 -> 28 -> 9 -> 18 -> 15 -> 6
+a6-95,6,alarm,226.000,228.000,226.490,226.490,on_time,,6 -> 0
+a25-96,25,alarm,229.000,231.000,229.110,,lost,link 25->15 failed after 4,25
+r6-1408,6,routine,230.000,,230.020,230.020,delivered,,6 -> 0
+r5-1380,5,routine,230.000,,230.040,230.040,delivered,,5 -> 6 -> 0
+r13-1381,13,routine,230.000,,230.060,230.060,delivered,,13 -> 6 -> 0
+r23-1398,23,routine,230.000,,230.130,,dropped,link 13->6 failed after 4,23 -> 13
+r21-1387,21,routine,230.000,,230.170,230.170,delivered,,21 -> 6 -> 0
+r15-1389,15,routine,230.000,,230.250,230.250,delivered,,15 -> 6 -> 0
+r4-1405,4,routine,230.000,,230.330,230.330,delivered,,4 -> 6 -> 0
+r12-1407,12,routine,230.000,,230.440,,dropped,link 6->0 failed after 4,12 -> 6
+r16-1388,16,routine,230.000,,230.550,,dropped,link 6->0 failed after 4,16 -> 12 -> 6
+r22-1385,22,routine,230.000,,230.660,,dropped,link 6->0 failed after 4,22 -> 6
+r3-1394,3,routine,230.000,,230.770,,dropped,link 6->0 failed after 4,3 -> 6
+r8-1396,8,routine,230.000,,230.790,230.790,delivered,,8 -> 22 -> 6 -> 0
+r18-1391,18,routine,230.000,,230.810,230.810,delivered,,18 -> 15 -> 6 -> 0
+r2-1397,2,routine,230.000,,230.920,230.920,delivered,,2 -> 12 -> 6 -> 0
+r17-1395,17,routine,230.000,,231.030,,dropped,link 6->0 failed after 4,17 -> 4 -> 6
+r14-1390,14,routine,230.000,,231.050,231.050,delivered,,14 -> 6 -> 0
+r7-1402,7,routine,230.000,,231.100,231.100,delivered,,7 -> 18 -> 15 -> 6 -> 0
+r10-1401,10,routine,230.000,,231.180,231.180,delivered,,10 -> 22 -> 6 -> 0
+r1-1406,1,routine,230.000,,231.290,231.290,delivered,,1 -> 15 -> 6 -> 0
+r19-1382,19,routine,230.000,,231.400,,dropped,link 6->0 failed after 4,19 -> 14 -> 6
+r25-1409,25,routine,230.000,,231.450,231.450,delivered,,25 -> 14 -> 6 -> 0
+r24-1403,24,routine,230.000,,231.500,231.500,delivered,,24 -> 13 -> 6 -> 0
+r30-1404,30,routine,230.000,,231.610,,dropped,link 6->0 failed after 4,30 -> 18 -> 15 -> 6
+r11-1393,11,routine,230.000,,231.660,231.660,delivered,,11 -> 18 -> 15 -> 6 -> 0
+r29-1399,29,routine,230.000,,231.740,231.740,delivered,,29 -> 7 -> 18 -> 15 -> 6 -> 0
+r20-1400,20,routine,230.000,,231.850,231.850,delivered,,20 -> 18 -> 15 -> 6 -> 0
+r27-1383,27,routine,230.000,,231.900,231.900,delivered,,27 -> 20 -> 18 -> 15 -> 6 -> 0
+r9-1384,9,routine,230.000,,231.980,231.980,delivered,,9 -> 18 -> 15 -> 6 -> 0
+r28-1392,28,routine,230.000,,232.000,232.000,delivered,,28 -> 9 -> 18 -> 15 -> 6 -> 0
+r26-1386,26,routine,230.000,,232.020,232.020,delivered,,26 -> 28 -> 9 -> 18 -> 15 -> 6 -> 0
+a9-97,9,alarm,231.000,233.000,232.130,232.130,on_time,,9 -> 18 -> 15 -> 6 -> 0
+r18-1420,18,routine,235.000,,235.110,,dropped,link 18->15 failed after 4,18
+r10-1430,10,routine,235.000,,235.110,,dropped,link 10->22 failed after 4,10
+r9-1439,9,routine,235.000,,235.110,,dropped,link 9->18 failed after 4,9
+r6-1437,6,routine,235.000,,235.110,235.110,delivered,,6 -> 0
+r23-1427,23,routine,235.000,,235.160,,dropped,link 13->6 failed after 4,23 -> 13
+r5-1410,5,routine,235.000,,235.160,235.160,delivered,,5 -> 6 -> 0
+r16-1417,16,routine,235.000,,235.220,,dropped,link 12->6 failed after 4,16 -> 12
+r13-1411,13,routine,235.000,,235.240,235.240,delivered,,13 -> 6 -> 0
+r22-1414,22,routine,235.000,,235.290,235.290,delivered,,22 -> 6 -> 0
+r27-1413,27,routine,235.000,,235.390,,dropped,link 18->15 failed after 4,27 -> 20 -> 18
+r15-1418,15,routine,235.000,,235.400,235.400,delivered,,15 -> 6 -> 0
+r14-1419,14,routine,235.000,,235.510,,dropped,link 6->0 failed after 4,14 -> 6
+r3-1423,3,routine,235.000,,235.530,235.530,delivered,,3 -> 6 -> 0
+r4-1434,4,routine,235.000,,235.550,235.550,delivered,,4 -> 6 -> 0
+r28-1421,28,routine,235.000,,235.600,,dropped,link 15->6 failed after 4,28 -> 9 -> 18 -> 15
+r19-1412,19,routine,235.000,,235.600,235.600,delivered,,19 -> 14 -> 6 -> 0
+r21-1416,21,routine,235.000,,235.620,235.620,delivered,,21 -> 6 -> 0
+r25-1438,25,routine,235.000,,235.730,,dropped,link 6->0 failed after 4,25 -> 14 -> 6
+r17-1424,17,routine,235.000,,235.840,,dropped,link 6->0 failed after 4,17 -> 4 -> 6
+r1-1435,1,routine,235.000,,235.860,235.860,delivered,,1 -> 15 -> 6 -> 0
+r8-1425,8,routine,235.000,,235.880,235.880,delivered,,8 -> 22 -> 6 -> 0
+r12-1436,12,routine,235.000,,235.900,235.900,delivered,,12 -> 6 -> 0
+r11-1422,11,routine,235.000,,235.920,235.920,delivered,,11 -> 18 -> 15 -> 6 -> 0
+r20-1429,20,routine,235.000,,235.970,235.970,delivered,,20 -> 18 -> 15 -> 6 -> 0
+r7-1431,7,routine,235.000,,235.990,235.990,delivered,,7 -> 18 -> 15 -> 6 -> 0
+r24-1432,24,routine,235.000,,236.100,,dropped,link 6->0 failed after 4,24 -> 13 -> 6
+r2-1426,2,routine,235.000,,236.120,236.120,delivered,,2 -> 12 -> 6 -> 0
+r30-1433,30,routine,235.000,,236.230,236.230,delivered,,30 -> 18 -> 15 -> 6 -> 0
+r29-1428,29,routine,235.000,,236.250,236.250,delivered,,29 -> 7 -> 18 -> 15 -> 6 -> 0
+r26-1415,26,routine,235.000,,236.270,236.270,delivered,,26 -> 28 -> 9 -> 18 -> 15 -> 6 -> 0
+a2-98,2,alarm,236.000,238.000,236.320,236.320,on_time,,2 -> 12 -> 6 -> 0
+r14-1449,14,routine,240.000,,240.110,,dropped,link 14->6 failed after 4,14
+r8-1455,8,routine,240.000,,240.110,,dropped,link 8->22 failed after 4,8
+r6-1466,6,routine,240.000,,240.110,240.110,delivered,,6 -> 0
+r23-1456,23,routine,240.000,,240.160,,dropped,link 13->6 failed after 4,23 -> 13
+r22-1444,22,routine,240.000,,240.220,,dropped,link 6->0 failed after 4,22 -> 6
+a24-99,24,alarm,240.000,242.000,240.290,,lost,link 13->6 failed after 4,24 -> 13
+r21-1446,21,routine,240.000,,240.330,240.330,delivered,,21 -> 6 -> 0
+r20-1458,20,routine,240.000,,240.390,,dropped,link 18->15 failed after 4,20 -> 18
+r15-1448,15,routine,240.000,,240.440,,dropped,link 6->0 failed after 4,15 -> 6
+r3-1453,3,routine,240.000,,240.550,,dropped,link 6->0 failed after 4,3 -> 6
+r4-1463,4,routine,240.000,,240.600,240.600,delivered,,4 -> 6 -> 0
+r12-1465,12,routine,240.000,,240.650,240.650,delivered,,12 -> 6 -> 0
+r18-1450,18,routine,240.000,,240.730,240.730,delivered,,18 -> 15 -> 6 -> 0
+r17-1454,17,routine,240.000,,240.750,240.750,delivered,,17 -> 4 -> 6 -> 0
+r13-1441,13,routine,240.000,,240.800,240.800,delivered,,13 -> 6 -> 0
+r16-1447,16,routine,240.000,,240.880,240.880,delivered,,16 -> 12 -> 6 -> 0
+r10-1459,10,routine,240.000,,240.900,240.900,delivered,,10 -> 21 -> 6 -> 0
+r11-1452,11,routine,240.000,,240.950,240.950,delivered,,11 -> 18 -> 15 -> 6 -> 0
+r5-1440,5,routine,240.000,,241.060,,dropped,link 6->0 failed after 4,5 -> 6
+r1-1464,1,routine,240.000,,241.080,241.080,delivered,,1 -> 15 -> 6 -> 0
+r2-1469,2,routine,240.000,,241.190,,dropped,link 6->0 failed after 4,2 -> 12 -> 6
+r19-1442,19,routine,240.000,,241.240,241.240,delivered,,19 -> 14 -> 6 -> 0
+r24-1461,24,routine,240.000,,241.350,,dropped,link 6->0 failed after 4,24 -> 13 -> 6
+r7-1460,7,routine,240.000,,241.460,,dropped,link 6->0 failed after 4,7 -> 18 -> 15 -> 6
+r25-1467,25,routine,240.000,,241.480,241.480,delivered,,25 -> 14 -> 6 -> 0
+r9-1468,9,routine,240.000,,241.590,,dropped,link 6->0 failed after 4,9 -> 18 -> 15 -> 6
+r29-1457,29,routine,240.000,,241.610,241.610,delivered,,29 -> 7 -> 18 -> 15 -> 6 -> 0
+r30-1462,30,routine,240.000,,241.630,241.630,delivered,,30 -> 18 -> 15 -> 6 -> 0
+r28-1451,28,routine,240.000,,241.650,241.650,delivered,,28 -> 9 -> 18 -> 15 -> 6 -> 0
+r27-1443,27,routine,240.000,,241.670,241.670,delivered,,27 -> 20 -> 18 -> 15 -> 6 -> 0
+r26-1445,26,routine,240.000,,241.720,241.720,delivered,,26 -> 28 -> 9 -> 18 -> 15 -> 6 -> 0
+a25-100,25,alarm,243.000,245.000,243.060,243.060,on_time,,25 -> 14 -> 6 -> 0
+r27-1473,27,routine,245.000,,245.110,,dropped,link 27->20 failed after 4,27
+r6-1495,6,routine,245.000,,245.110,245.110,delivered,,6 -> 0
+r5-1470,5,routine,245.000,,245.190,245.190,delivered,,5 -> 6 -> 0
+r13-1471,13,routine,245.000,,245.210,245.210,delivered,,13 -> 6 -> 0
+r22-1474,22,routine,245.000,,245.230,245.230,delivered,,22 -> 6 -> 0
+r21-1476,21,routine,245.000,,245.250,245.250,delivered,,21 -> 6 -> 0
+r14-1479,14,routine,245.000,,245.270,245.270,delivered,,14 -> 6 -> 0
+r3-1483,3,routine,245.000,,245.290,245.290,delivered,,3 -> 6 -> 0
+r4-1492,4,routine,245.000,,245.340,245.340,delivered,,4 -> 6 -> 0
+r12-1494,12,routine,245.000,,245.420,245.420,delivered,,12 -> 6 -> 0
+r23-1486,23,routine,245.000,,245.440,245.440,delivered,,23 -> 13 -> 6 -> 0
+r10-1489,10,routine,245.000,,245.490,245.490,delivered,,10 -> 21 -> 6 -> 0
+r2-1497,2,routine,245.000,,245.600,,dropped,link 6->0 failed after 4,2 -> 12 -> 6
+r19-1472,19,routine,245.000,,245.650,245.650,delivered,,19 -> 14 -> 6 -> 0
+r24-1498,24,routine,245.000,,245.670,245.670,delivered,,24 -> 13 -> 6 -> 0
+r17-1484,17,routine,245.000,,245.780,,dropped,link 6->0 failed after 4,17 -> 4 -> 6
+r8-1485,8,routine,245.000,,245.830,245.830,delivered,,8 -> 22 -> 6 -> 0
+r25-1499,25,routine,245.000,,245.850,245.850,delivered,,25 -> 14 -> 6 -> 0
+r15-1478,15,routine,245.000,,245.960,245.960,delivered,,15 -> 6 -> 0
+r16-1477,16,routine,245.000,,246.040,246.040,delivered,,16 -> 12 -> 6 -> 0
+r18-1480,18,routine,245.000,,246.150,246.150,delivered,,18 -> 15 -> 6 -> 0
+r11-1482,11,routine,245.000,,246.170,246.170,delivered,,11 -> 18 -> 15 -> 6 -> 0
+r1-1493,1,routine,245.000,,246.190,246.190,delivered,,1 -> 15 -> 6 -> 0
+r7-1490,7,routine,245.000,,246.270,246.270,delivered,,7 -> 18 -> 15 -> 6 -> 0
+r9-1496,9,routine,245.000,,246.350,246.350,delivered,,9 -> 18 -> 15 -> 6 -> 0
+r29-1487,29,routine,245.000,,246.460,246.460,delivered,,29 -> 7 -> 18 -> 15 -> 6 -> 0
+r30-1491,30,routine,245.000,,246.510,246.510,delivered,,30 -> 18 -> 15 -> 6 -> 0
+r20-1488,20,routine,245.000,,246.530,246.530,delivered,,20 -> 18 -> 15 -> 6 -> 0
+r28-1481,28,routine,245.000,,246.550,246.550,delivered,,28 -> 9 -> 18 -> 15 -> 6 -> 0
+r26-1475,26,routine,245.000,,246.660,,dropped,link 6->0 failed after 4,26 -> 28 -> 9 -> 18 -> 15 -> 6
+r6-1525,6,routine,250.000,,250.080,250.080,delivered,,6 -> 0
+r13-1501,13,routine,250.000,,250.130,250.130,delivered,,13 -> 6 -> 0
+r21-1506,21,routine,250.000,,250.240,250.240,delivered,,21 -> 6 -> 0
+r15-1508,15,routine,250.000,,250.260,250.260,delivered,,15 -> 6 -> 0
+r14-1509,14,routine,250.000,,250.370,250.370,delivered,,14 -> 6 -> 0
+r26-1505,26,routine,250.000,,250.440,,dropped,link 15->6 failed after 4,26 -> 28 -> 9 -> 18 -> 15
+r3-1513,3,routine,250.000,,250.480,250.480,delivered,,3 -> 6 -> 0
+r27-1503,27,routine,250.000,,250.550,,dropped,link 15->6 failed after 4,27 -> 20 -> 18 -> 15
+r4-1522,4,routine,250.000,,250.590,250.590,delivered,,4 -> 6 -> 0
+r12-1524,12,routine,250.000,,250.670,250.670,delivered,,12 -> 6 -> 0
+r23-1516,23,routine,250.000,,250.720,250.720,delivered,,23 -> 13 -> 6 -> 0
+r18-1510,18,routine,250.000,,250.740,250.740,delivered,,18 -> 15 -> 6 -> 0
+r19-1502,19,routine,250.000,,250.760,250.760,delivered,,19 -> 14 -> 6 -> 0
+r17-1514,17,routine,250.000,,250.810,250.810,delivered,,17 -> 4 -> 6 -> 0
+r16-1507,16,routine,250.000,,250.860,250.860,delivered,,16 -> 12 -> 6 -> 0
+r22-1504,22,routine,250.000,,250.940,250.940,delivered,,22 -> 6 -> 0
+r1-1523,1,routine,250.000,,251.050,,dropped,link 6->0 failed after 4,1 -> 15 -> 6
+r2-1527,2,routine,250.000,,251.100,251.100,delivered,,2 -> 12 -> 6 -> 0
+r8-1515,8,routine,250.000,,251.210,,dropped,link 6->0 failed after 4,8 -> 22 -> 6
+r25-1529,25,routine,250.000,,251.320,,dropped,link 6->0 failed after 4,25 -> 14 -> 6
+r5-1500,5,routine,250.000,,251.400,251.400,delivered,,5 -> 6 -> 0
+r24-1528,24,routine,250.000,,251.420,251.420,delivered,,24 -> 13 -> 6 -> 0
+r11-1512,11,routine,250.000,,251.530,,dropped,link 6->0 failed after 4,11 -> 18 -> 15 -> 6
+r10-1519,10,routine,250.000,,251.640,,dropped,link 6->0 failed after 4,10 -> 21 -> 6
+r7-1520,7,routine,250.000,,251.750,,dropped,link 6->0 failed after 4,7 -> 18 -> 15 -> 6
+r30-1521,30,routine,250.000,,251.860,,dropped,link 6->0 failed after 4,30 -> 18 -> 15 -> 6
+r9-1526,9,routine,250.000,,251.940,251.940,delivered,,9 -> 18 -> 15 -> 6 -> 0
+r20-1518,20,routine,250.000,,251.990,251.990,delivered,,20 -> 18 -> 15 -> 6 -> 0
+r28-1511,28,routine,250.000,,252.100,,dropped,link 6->0 failed after 4,28 -> 9 -> 18 -> 15 -> 6
+r29-1517,29,routine,250.000,,252.180,252.180,delivered,,29 -> 7 -> 18 -> 15 -> 6 -> 0
+r6-1555,6,routine,255.000,,255.020,255.020,delivered,,6 -> 0
+r13-1531,13,routine,255.000,,255.040,255.040,delivered,,13 -> 6 -> 0
+r3-1543,3,routine,255.000,,255.060,255.060,delivered,,3 -> 6 -> 0
+r4-1552,4,routine,255.000,,255.140,255.140,delivered,,4 -> 6 -> 0
+r12-1554,12,routine,255.000,,255.220,255.220,delivered,,12 -> 6 -> 0
+r24-1558,24,routine,255.000,,255.300,255.300,delivered,,24 -> 13 -> 6 -> 0
+r16-1537,16,routine,255.000,,255.410,,dropped,link 6->0 failed after 4,16 -> 12 -> 6
+r5-1530,5,routine,255.000,,255.520,,dropped,link 6->0 failed after 4,5 -> 6
+r21-1536,21,routine,255.000,,255.600,255.600,delivered,,21 -> 6 -> 0
+r14-1539,14,routine,255.000,,255.620,255.620,delivered,,14 -> 6 -> 0
+r10-1549,10,routine,255.000,,255.730,255.730,delivered,,10 -> 21 -> 6 -> 0
+r17-1544,17,routine,255.000,,255.750,255.750,delivered,,17 -> 4 -> 6 -> 0
+r23-1546,23,routine,255.000,,255.770,255.770,delivered,,23 -> 13 -> 6 -> 0
+r2-1557,2,routine,255.000,,255.880,255.880,delivered,,2 -> 12 -> 6 -> 0
+r22-1534,22,routine,255.000,,255.900,255.900,delivered,,22 -> 6 -> 0
+r15-1538,15,routine,255.000,,255.920,255.920,delivered,,15 -> 6 -> 0
+r19-1532,19,routine,255.000,,255.940,255.940,delivered,,19 -> 14 -> 6 -> 0
+r8-1545,8,routine,255.000,,256.020,256.020,delivered,,8 -> 22 -> 6 -> 0
+r18-1540,18,routine,255.000,,256.100,256.100,delivered,,18 -> 15 -> 6 -> 0
+r25-1559,25,routine,255.000,,256.120,256.120,delivered,,25 -> 14 -> 6 -> 0
+r1-1553,1,routine,255.000,,256.230,,dropped,link 6->0 failed after 4,1 -> 15 -> 6
+r7-1550,7,routine,255.000,,256.340,256.340,delivered,,7 -> 18 -> 15 -> 6 -> 0
+r30-1551,30,routine,255.000,,256.360,256.360,delivered,,30 -> 18 -> 15 -> 6 -> 0
+r9-1556,9,routine,255.000,,256.440,256.440,delivered,,9 -> 18 -> 15 -> 6 -> 0
+r20-1548,20,routine,255.000,,256.490,256.490,delivered,,20 -> 18 -> 15 -> 6 -> 0
+r29-1547,29,routine,255.000,,256.540,256.540,delivered,,29 -> 7 -> 18 -> 15 -> 6 -> 0
+r27-1533,27,routine,255.000,,256.650,,dropped,link 6->0 failed after 4,27 -> 20 -> 18 -> 15 -> 6
+r28-1541,28,routine,255.000,,256.670,256.670,delivered,,28 -> 9 -> 18 -> 15 -> 6 -> 0
+r11-1542,11,routine,255.000,,256.780,,dropped,link 6->0 failed after 4,11 -> 18 -> 15 -> 6
+r26-1535,26,routine,255.000,,256.830,256.830,delivered,,26 -> 28 -> 9 -> 18 -> 15 -> 6 -> 0
+a23-102,23,alarm,256.000,258.000,256.910,256.910,on_time,,23 -> 13 -> 6 -> 0
+a26-101,26,alarm,256.000,258.000,256.960,256.960,on_time,,26 -> 28 -> 9 -> 18 -> 15 -> 6 -> 0
+r6-1583,6,routine,260.000,,260.080,260.080,delivered,,6 -> 0
+r1-1581,1,routine,260.000,,260.110,,dropped,link 1->15 failed after 4,1
+r11-1571,11,routine,260.000,,260.130,,dropped,link 18->15 failed after 4,11 -> 18
+r22-1564,22,routine,260.000,,260.130,260.130,delivered,,22 -> 6 -> 0
+r21-1565,21,routine,260.000,,260.240,,dropped,link 6->0 failed after 4,21 -> 6
+r4-1580,4,routine,260.000,,260.350,260.350,delivered,,4 -> 6 -> 0
+r17-1573,17,routine,260.000,,260.370,260.370,delivered,,17 -> 4 -> 6 -> 0
+r13-1561,13,routine,260.000,,260.420,260.420,delivered,,13 -> 6 -> 0
+r15-1567,15,routine,260.000,,260.440,260.440,delivered,,15 -> 6 -> 0
+r3-1572,3,routine,260.000,,260.550,260.550,delivered,,3 -> 6 -> 0
+r25-1587,25,routine,260.000,,260.600,260.600,delivered,,25 -> 4 -> 6 -> 0
+r24-1586,24,routine,260.000,,260.620,260.620,delivered,,24 -> 13 -> 6 -> 0
+r18-1569,18,routine,260.000,,260.640,260.640,delivered,,18 -> 15 -> 6 -> 0
+r8-1574,8,routine,260.000,,260.720,260.720,delivered,,8 -> 22 -> 6 -> 0
+r5-1560,5,routine,260.000,,260.770,260.770,delivered,,5 -> 6 -> 0
+r14-1568,14,routine,260.000,,260.880,260.880,delivered,,14 -> 6 -> 0
+r12-1582,12,routine,260.000,,260.900,260.900,delivered,,12 -> 6 -> 0
+r16-1566,16,routine,260.000,,260.950,260.950,delivered,,16 -> 12 -> 6 -> 0
+r23-1589,23,routine,260.000,,261.000,261.000,delivered,,23 -> 13 -> 6 -> 0
+r2-1585,2,routine,260.000,,261.020,261.020,delivered,,2 -> 12 -> 6 -> 0
+r19-1562,19,routine,260.000,,261.040,261.040,delivered,,19 -> 14 -> 6 -> 0
+r10-1577,10,routine,260.000,,261.150,,dropped,link 6->0 failed after 4,10 -> 21 -> 6
+r20-1576,20,routine,260.000,,261.170,261.170,delivered,,20 -> 18 -> 15 -> 6 -> 0
+r7-1578,7,routine,260.000,,261.280,261.280,delivered,,7 -> 18 -> 15 -> 6 -> 0
+r9-1584,9,routine,260.000,,261.330,261.330,delivered,,9 -> 18 -> 15 -> 6 -> 0
+r30-1579,30,routine,260.000,,261.410,261.410,delivered,,30 -> 18 -> 15 -> 6 -> 0
+r28-1570,28,routine,260.000,,261.520,,dropped,link 6->0 failed after 4,28 -> 9 -> 18 -> 15 -> 6
+r29-1575,29,routine,260.000,,261.600,261.600,delivered,,29 -> 7 -> 18 -> 15 -> 6 -> 0
+r27-1563,27,routine,260.000,,261.650,261.650,delivered,,27 -> 20 -> 18 -> 15 -> 6 -> 0
+r26-1588,26,routine,260.000,,261.760,261.760,delivered,,26 -> 28 -> 9 -> 18 -> 15 -> 6 -> 0
+a3-103,3,alarm,262.000,264.000,262.070,262.070,on_time,,3 -> 6 -> 0
+a12-104,12,alarm,264.000,266.000,264.070,264.070,on_time,,12 -> 6 -> 0
+r6-1611,6,routine,265.000,,265.020,265.020,delivered,,6 -> 0
+r13-1591,13,routine,265.000,,265.040,265.040,delivered,,13 -> 6 -> 0
+r1-1610,1,routine,265.000,,265.110,,dropped,link 1->15 failed after 4,1
+r22-1594,22,routine,265.000,,265.120,265.120,delivered,,22 -> 6 -> 0
+r21-1595,21,routine,265.000,,265.140,265.140,delivered,,21 -> 6 -> 0
+r14-1598,14,routine,265.000,,265.160,265.160,delivered,,14 -> 6 -> 0
+r27-1593,27,routine,265.000,,265.160,,dropped,link 20->18 failed after 4,27 -> 20
+r4-1609,4,routine,265.000,,265.180,265.180,delivered,,4 -> 6 -> 0
+r12-1619,12,routine,265.000,,265.290,,dropped,link 6->0 failed after 4,12 -> 6
+a13-105,13,alarm,265.000,267.000,265.370,265.370,on_time,,13 -> 6 -> 0
+r8-1603,8,routine,265.000,,265.480,,dropped,link 6->0 failed after 4,8 -> 22 -> 6
+r25-1615,25,routine,265.000,,265.530,265.530,delivered,,25 -> 4 -> 6 -> 0
+r16-1596,16,routine,265.000,,265.580,265.580,delivered,,16 -> 12 -> 6 -> 0
+r5-1590,5,routine,265.000,,265.690,265.690,delivered,,5 -> 6 -> 0
+r3-1618,3,routine,265.000,,265.800,265.800,delivered,,3 -> 6 -> 0
+r10-1606,10,routine,265.000,,265.880,265.880,delivered,,10 -> 21 -> 6 -> 0
+r2-1613,2,routine,265.000,,265.930,265.930,delivered,,2 -> 12 -> 6 -> 0
+r15-1597,15,routine,265.000,,266.010,266.010,delivered,,15 -> 6 -> 0
+r18-1599,18,routine,265.000,,266.120,,dropped,link 6->0 failed after 4,18 -> 15 -> 6
+r17-1602,17,routine,265.000,,266.140,266.140,delivered,,17 -> 4 -> 6 -> 0
+r24-1614,24,routine,265.000,,266.190,266.190,delivered,,24 -> 13 -> 6 -> 0
+r11-1601,11,routine,265.000,,266.210,266.210,delivered,,11 -> 18 -> 15 -> 6 -> 0
+r19-1592,19,routine,265.000,,266.260,266.260,delivered,,19 -> 14 -> 6 -> 0
+r23-1617,23,routine,265.000,,266.370,266.370,delivered,,23 -> 13 -> 6 -> 0
+r7-1607,7,routine,265.000,,266.450,266.450,delivered,,7 -> 18 -> 15 -> 6 -> 0
+r30-1608,30,routine,265.000,,266.500,266.500,delivered,,30 -> 18 -> 15 -> 6 -> 0
+r9-1612,9,routine,265.000,,266.580,266.580,delivered,,9 -> 18 -> 15 -> 6 -> 0
+r28-1600,28,routine,265.000,,266.630,266.630,delivered,,28 -> 9 -> 18 -> 15 -> 6 -> 0
+r20-1605,20,routine,265.000,,266.680,266.680,delivered,,20 -> 18 -> 15 -> 6 -> 0
+r26-1616,26,routine,265.000,,266.730,266.730,delivered,,26 -> 28 -> 9 -> 18 -> 15 -> 6 -> 0
+r29-1604,29,routine,265.000,,266.840,,dropped,link 6->0 failed after 4,29 -> 7 -> 18 -> 15 -> 6
+a2-106,2,alarm,266.000,268.000,266.950,266.950,on_time,,2 -> 12 -> 6 -> 0
+r6-1640,6,routine,270.000,,270.020,270.020,delivered,,6 -> 0
+r5-1620,5,routine,270.000,,270.110,,dropped,link 5->6 failed after 4,5
+r13-1648,13,routine,270.000,,270.110,,dropped,link 13->6 failed after 4,13
+r22-1623,22,routine,270.000,,270.130,,dropped,link 6->0 failed after 4,22 -> 6
+r15-1626,15,routine,270.000,,270.240,,dropped,link 6->0 failed after 4,15 -> 6
+r30-1637,30,routine,270.000,,270.280,,dropped,link 18->15 failed after 4,30 -> 18
+r14-1627,14,routine,270.000,,270.350,270.350,delivered,,14 -> 6 -> 0
+r4-1638,4,routine,270.000,,270.460,,dropped,link 6->0 failed after 4,4 -> 6
+r12-1647,12,routine,270.000,,270.540,270.540,delivered,,12 -> 6 -> 0
+r8-1632,8,routine,270.000,,270.560,270.560,delivered,,8 -> 22 -> 6 -> 0
+r18-1628,18,routine,270.000,,270.580,270.580,delivered,,18 -> 15 -> 6 -> 0
+r17-1631,17,routine,270.000,,270.660,270.660,delivered,,17 -> 4 -> 6 -> 0
+r3-1646,3,routine,270.000,,270.680,270.680,delivered,,3 -> 6 -> 0
+r11-1630,11,routine,270.000,,270.730,270.730,delivered,,11 -> 18 -> 15 -> 6 -> 0
+r21-1624,21,routine,270.000,,270.780,270.780,delivered,,21 -> 6 -> 0
+r25-1643,25,routine,270.000,,270.830,270.830,delivered,,25 -> 4 -> 6 -> 0
+r20-1634,20,routine,270.000,,270.850,270.850,delivered,,20 -> 18 -> 15 -> 6 -> 0
+r1-1639,1,routine,270.000,,270.930,270.930,delivered,,1 -> 25 -> 4 -> 6 -> 0
+r16-1625,16,routine,270.000,,270.980,270.980,delivered,,16 -> 12 -> 6 -> 0
+r10-1635,10,routine,270.000,,271.090,,dropped,link 6->0 failed after 4,10 -> 21 -> 6
+r24-1642,24,routine,270.000,,271.110,271.110,delivered,,24 -> 13 -> 6 -> 0
+r2-1649,2,routine,270.000,,271.160,271.160,delivered,,2 -> 12 -> 6 -> 0
+r19-1621,19,routine,270.000,,271.240,271.240,delivered,,19 -> 14 -> 6 -> 0
+r23-1645,23,routine,270.000,,271.260,271.260,delivered,,23 -> 13 -> 6 -> 0
+r7-1636,7,routine,270.000,,271.310,271.310,delivered,,7 -> 18 -> 15 -> 6 -> 0
+r29-1633,29,routine,270.000,,271.420,,dropped,link 6->0 failed after 4,29 -> 7 -> 18 -> 15 -> 6
+r9-1641,9,routine,270.000,,271.470,271.470,delivered,,9 -> 18 -> 15 -> 6 -> 0
+r28-1629,28,routine,270.000,,271.490,271.490,delivered,,28 -> 9 -> 18 -> 15 -> 6 -> 0
+r26-1644,26,routine,270.000,,271.510,271.510,delivered,,26 -> 28 -> 9 -> 18 -> 15 -> 6 -> 0
+r27-1622,27,routine,270.000,,271.620,,dropped,link 6->0 failed after 4,27 -> 28 -> 9 -> 18 -> 15 -> 6
+r6-1670,6,routine,275.000,,275.020,275.020,delivered,,6 -> 0
+r22-1653,22,routine,275.000,,275.070,275.070,delivered,,22 -> 6 -> 0
+r25-1673,25,routine,275.000,,275.110,,dropped,link 25->4 failed after 4,25
+r14-1657,14,routine,275.000,,275.180,275.180,delivered,,14 -> 6 -> 0
+r27-1652,27,routine,275.000,,275.210,,dropped,link 9->18 failed after 4,27 -> 28 -> 9
+r1-1669,1,routine,275.000,,275.220,,dropped,link 25->4 failed after 4,1 -> 25
+r4-1668,4,routine,275.000,,275.230,275.230,delivered,,4 -> 6 -> 0
+a22-107,22,alarm,275.000,277.000,275.280,275.280,on_time,,22 -> 6 -> 0
+r19-1651,19,routine,275.000,,275.300,275.300,delivered,,19 -> 14 -> 6 -> 0
+r5-1650,5,routine,275.000,,275.350,275.350,delivered,,5 -> 6 -> 0
+r8-1662,8,routine,275.000,,275.400,275.400,delivered,,8 -> 22 -> 6 -> 0
+r17-1661,17,routine,275.000,,275.450,275.450,delivered,,17 -> 4 -> 6 -> 0
+r21-1654,21,routine,275.000,,275.530,275.530,delivered,,21 -> 6 -> 0
+r12-1677,12,routine,275.000,,275.580,275.580,delivered,,12 -> 6 -> 0
+r13-1678,13,routine,275.000,,275.600,275.600,delivered,,13 -> 6 -> 0
+r15-1656,15,routine,275.000,,275.680,275.680,delivered,,15 -> 6 -> 0
+r3-1676,3,routine,275.000,,275.730,275.730,delivered,,3 -> 6 -> 0
+r10-1665,10,routine,275.000,,275.780,275.780,delivered,,10 -> 21 -> 6 -> 0
+r16-1655,16,routine,275.000,,275.800,275.800,delivered,,16 -> 12 -> 6 -> 0
+r24-1672,24,routine,275.000,,275.910,,dropped,link 6->0 failed after 4,24 -> 13 -> 6
+r18-1658,18,routine,275.000,,275.990,275.990,delivered,,18 -> 15 -> 6 -> 0
+r2-1679,2,routine,275.000,,276.100,,dropped,link 6->0 failed after 4,2 -> 12 -> 6
+r20-1664,20,routine,275.000,,276.210,276.210,delivered,,20 -> 18 -> 15 -> 6 -> 0
+r23-1675,23,routine,275.000,,276.230,276.230,delivered,,23 -> 13 -> 6 -> 0
+r30-1667,30,routine,275.000,,276.280,276.280,delivered,,30 -> 18 -> 15 -> 6 -> 0
+r9-1671,9,routine,275.000,,276.330,276.330,delivered,,9 -> 18 -> 15 -> 6 -> 0
+r28-1659,28,routine,275.000,,276.350,276.350,delivered,,28 -> 9 -> 18 -> 15 -> 6 -> 0
+r11-1660,11,routine,275.000,,276.370,276.370,delivered,,11 -> 18 -> 15 -> 6 -> 0
+r7-1666,7,routine,275.000,,276.480,,dropped,link 6->0 failed after 4,7 -> 18 -> 15 -> 6
+r26-1674,26,routine,275.000,,276.500,276.500,delivered,,26 -> 28 -> 9 -> 18 -> 15 -> 6 -> 0
+r29-1663,29,routine,275.000,,276.550,276.550,delivered,,29 -> 7 -> 18 -> 15 -> 6 -> 0
+a28-108,28,alarm,278.000,280.000,278.130,278.130,on_time,,28 -> 9 -> 18 -> 15 -> 6 -> 0
+r6-1698,6,routine,280.000,,280.020,280.020,delivered,,6 -> 0
+r5-1680,5,routine,280.000,,280.040,280.040,delivered,,5 -> 6 -> 0
+r21-1683,21,routine,280.000,,280.060,280.060,delivered,,21 -> 6 -> 0
+r19-1681,19,routine,280.000,,280.110,,dropped,link 19->14 failed after 4,19
+r14-1686,14,routine,280.000,,280.170,280.170,delivered,,14 -> 6 -> 0
+r4-1696,4,routine,280.000,,280.190,280.190,delivered,,4 -> 6 -> 0
+r13-1706,13,routine,280.000,,280.300,,dropped,link 6->0 failed after 4,13 -> 6
+r25-1701,25,routine,280.000,,280.320,280.320,delivered,,25 -> 4 -> 6 -> 0
+r24-1700,24,routine,280.000,,280.400,280.400,delivered,,24 -> 13 -> 6 -> 0
+r15-1685,15,routine,280.000,,280.510,,dropped,link 6->0 failed after 4,15 -> 6
+r3-1704,3,routine,280.000,,280.590,280.590,delivered,,3 -> 6 -> 0
+r17-1689,17,routine,280.000,,280.670,280.670,delivered,,17 -> 4 -> 6 -> 0
+r12-1705,12,routine,280.000,,280.750,280.750,delivered,,12 -> 6 -> 0
+r22-1708,22,routine,280.000,,280.770,280.770,delivered,,22 -> 6 -> 0
+r16-1684,16,routine,280.000,,280.790,280.790,delivered,,16 -> 12 -> 6 -> 0
+r8-1690,8,routine,280.000,,280.870,280.870,delivered,,8 -> 22 -> 6 -> 0
+r2-1707,2,routine,280.000,,280.980,,dropped,link 6->0 failed after 4,2 -> 12 -> 6
+r10-1693,10,routine,280.000,,281.090,,dropped,link 6->0 failed after 4,10 -> 21 -> 6
+r1-1697,1,routine,280.000,,281.110,281.110,delivered,,1 -> 14 -> 6 -> 0
+r23-1703,23,routine,280.000,,281.160,281.160,delivered,,23 -> 13 -> 6 -> 0
+r18-1687,18,routine,280.000,,281.270,281.270,delivered,,18 -> 15 -> 6 -> 0
+r11-1688,11,routine,280.000,,281.290,281.290,delivered,,11 -> 18 -> 15 -> 6 -> 0
+r7-1694,7,routine,280.000,,281.310,281.310,delivered,,7 -> 18 -> 15 -> 6 -> 0
+a10-109,10,alarm,280.000,282.000,281.330,281.330,on_time,,10 -> 21 -> 6 -> 0
+r30-1695,30,routine,280.000,,281.350,281.350,delivered,,30 -> 18 -> 15 -> 6 -> 0
+r20-1692,20,routine,280.000,,281.460,,dropped,link 6->0 failed after 4,20 -> 18 -> 15 -> 6
+r9-1699,9,routine,280.000,,281.510,281.510,delivered,,9 -> 18 -> 15 -> 6 -> 0
+r27-1682,27,routine,280.000,,281.620,,dropped,link 6->0 failed after 4,27 -> 30 -> 18 -> 15 -> 6
+r28-1709,28,routine,280.000,,281.700,281.700,delivered,,28 -> 9 -> 18 -> 15 -> 6 -> 0
+r26-1702,26,routine,280.000,,281.780,281.780,delivered,,26 -> 28 -> 9 -> 18 -> 15 -> 6 -> 0
+r29-1691,29,routine,280.000,,281.830,281.830,delivered,,29 -> 7 -> 18 -> 15 -> 6 -> 0
+a28-110,28,alarm,282.000,284.000,282.100,282.100,on_time,,28 -> 9 -> 18 -> 15 -> 6 -> 0
+r6-1727,6,routine,285.000,,285.080,285.080,delivered,,6 -> 0
+r13-1735,13,routine,285.000,,285.110,,dropped,link 13->6 failed after 4,13
+r21-1713,21,routine,285.000,,285.190,,dropped,link 6->0 failed after 4,21 -> 6
+r15-1715,15,routine,285.000,,285.240,285.240,delivered,,15 -> 6 -> 0
+r4-1725,4,routine,285.000,,285.320,285.320,delivered,,4 -> 6 -> 0
+r12-1734,12,routine,285.000,,285.400,285.400,delivered,,12 -> 6 -> 0
+r22-1737,22,routine,285.000,,285.420,285.420,delivered,,22 -> 6 -> 0
+r10-1738,10,routine,285.000,,285.530,,dropped,link 6->0 failed after 4,10 -> 21 -> 6
+r17-1719,17,routine,285.000,,285.580,285.580,delivered,,17 -> 4 -> 6 -> 0
+r2-1736,2,routine,285.000,,285.600,285.600,delivered,,2 -> 12 -> 6 -> 0
+r8-1720,8,routine,285.000,,285.680,285.680,delivered,,8 -> 22 -> 6 -> 0
+r14-1716,14,routine,285.000,,285.790,,dropped,link 6->0 failed after 4,14 -> 6
+r3-1733,3,routine,285.000,,285.840,285.840,delivered,,3 -> 6 -> 0
+r1-1726,1,routine,285.000,,285.860,285.860,delivered,,1 -> 14 -> 6 -> 0
+r25-1730,25,routine,285.000,,285.940,285.940,delivered,,25 -> 4 -> 6 -> 0
+r5-1710,5,routine,285.000,,285.960,285.960,delivered,,5 -> 6 -> 0
+r16-1714,16,routine,285.000,,286.010,286.010,delivered,,16 -> 12 -> 6 -> 0
+r18-1717,18,routine,285.000,,286.030,286.030,delivered,,18 -> 15 -> 6 -> 0
+r9-1728,9,routine,285.000,,286.110,286.110,delivered,,9 -> 18 -> 15 -> 6 -> 0
+r19-1711,19,routine,285.000,,286.130,286.130,delivered,,19 -> 14 -> 6 -> 0
+r24-1729,24,routine,285.000,,286.240,,dropped,link 6->0 failed after 4,24 -> 13 -> 6
+r23-1732,23,routine,285.000,,286.260,286.260,delivered,,23 -> 13 -> 6 -> 0
+r28-1739,28,routine,285.000,,286.370,286.370,delivered,,28 -> 9 -> 18 -> 15 -> 6 -> 0
+r20-1722,20,routine,285.000,,286.480,286.480,delivered,,20 -> 18 -> 15 -> 6 -> 0
+r30-1724,30,routine,285.000,,286.500,286.500,delivered,,30 -> 18 -> 15 -> 6 -> 0
+r27-1712,27,routine,285.000,,286.520,286.520,delivered,,27 -> 30 -> 18 -> 15 -> 6 -> 0
+r11-1718,11,routine,285.000,,286.570,286.570,delivered,,11 -> 18 -> 15 -> 6 -> 0
+r7-1723,7,routine,285.000,,286.650,286.650,delivered,,7 -> 18 -> 15 -> 6 -> 0
+r29-1721,29,routine,285.000,,286.730,286.730,delivered,,29 -> 7 -> 18 -> 15 -> 6 -> 0
+r26-1731,26,routine,285.000,,286.840,286.840,delivered,,26 -> 28 -> 9 -> 18 -> 15 -> 6 -> 0
+r6-1757,6,routine,290.000,,290.080,290.080,delivered,,6 -> 0
+r5-1740,5,routine,290.000,,290.100,290.100,delivered,,5 -> 6 -> 0
+r16-1744,16,routine,290.000,,290.110,,dropped,link 16->12 failed after 4,16
+r8-1750,8,routine,290.000,,290.110,,dropped,link 8->22 failed after 4,8
+r9-1758,9,routine,290.000,,290.110,,dropped,link 9->18 failed after 4,9
+r11-1748,11,routine,290.000,,290.130,,dropped,link 18->15 failed after 4,11 -> 18
+r15-1745,15,routine,290.000,,290.210,,dropped,link 6->0 failed after 4,15 -> 6
+r14-1746,14,routine,290.000,,290.230,290.230,delivered,,14 -> 6 -> 0
+r20-1752,20,routine,290.000,,290.240,,dropped,link 18->15 failed after 4,20 -> 18
+r12-1764,12,routine,290.000,,290.340,,dropped,link 6->0 failed after 4,12 -> 6
+r30-1754,30,routine,290.000,,290.370,,dropped,link 18->15 failed after 4,30 -> 18
+r18-1747,18,routine,290.000,,290.450,290.450,delivered,,18 -> 15 -> 6 -> 0
+r27-1742,27,routine,290.000,,290.480,,dropped,link 18->15 failed after 4,27 -> 30 -> 18
+r2-1766,2,routine,290.000,,290.530,290.530,delivered,,2 -> 12 -> 6 -> 0
+r21-1743,21,routine,290.000,,290.640,290.640,delivered,,21 -> 6 -> 0
+r4-1755,4,routine,290.000,,290.660,290.660,delivered,,4 -> 6 -> 0
+r13-1765,13,routine,290.000,,290.680,290.680,delivered,,13 -> 6 -> 0
+r22-1767,22,routine,290.000,,290.790,,dropped,link 6->0 failed after 4,22 -> 6
+r10-1768,10,routine,290.000,,290.810,290.810,delivered,,10 -> 21 -> 6 -> 0
+r25-1760,25,routine,290.000,,290.890,290.890,delivered,,25 -> 4 -> 6 -> 0
+r24-1759,24,routine,290.000,,290.910,290.910,delivered,,24 -> 13 -> 6 -> 0
+r3-1763,3,routine,290.000,,290.930,290.930,delivered,,3 -> 6 -> 0
+r17-1749,17,routine,290.000,,291.040,,dropped,link 6->0 failed after 4,17 -> 4 -> 6
+r19-1741,19,routine,290.000,,291.090,291.090,delivered,,19 -> 14 -> 6 -> 0
+r23-1762,23,routine,290.000,,291.200,,dropped,link 6->0 failed after 4,23 -> 13 -> 6
+r1-1756,1,routine,290.000,,291.250,291.250,delivered,,1 -> 14 -> 6 -> 0
+r7-1753,7,routine,290.000,,291.300,291.300,delivered,,7 -> 18 -> 15 -> 6 -> 0
+r29-1751,29,routine,290.000,,291.320,291.320,delivered,,29 -> 9 -> 18 -> 15 -> 6 -> 0
+r28-1769,28,routine,290.000,,291.430,,dropped,link 6->0 failed after 4,28 -> 9 -> 18 -> 15 -> 6
+r26-1761,26,routine,290.000,,291.480,291.480,delivered,,26 -> 28 -> 9 -> 18 -> 15 -> 6 -> 0
+a6-111,6,alarm,293.000,295.000,293.110,,lost,link 6->0 failed after 4,6
+a4-112,4,alarm,294.000,296.000,294.040,294.040,on_time,,4 -> 6 -> 0
+r6-1798,6,routine,295.000,,295.050,295.050,delivered,,6 -> 0
+r21-1773,21,routine,295.000,,295.100,295.100,delivered,,21 -> 6 -> 0
+r10-1796,10,routine,295.000,,295.110,,dropped,link 10->21 failed after 4,10
+r15-1775,15,routine,295.000,,295.120,295.120,delivered,,15 -> 6 -> 0
+r27-1772,27,routine,295.000,,295.130,,dropped,link 30->18 failed after 4,27 -> 30
+r20-1782,20,routine,295.000,,295.150,,dropped,link 18->15 failed after 4,20 -> 18
+a13-114,13,alarm,295.000,297.000,295.160,,lost,link 13->6 failed after 4,13
+r3-1791,3,routine,295.000,,295.170,295.170,delivered,,3 -> 6 -> 0
+r12-1792,12,routine,295.000,,295.280,,dropped,link 6->0 failed after 4,12 -> 6
+r22-1795,22,routine,295.000,,295.330,295.330,delivered,,22 -> 6 -> 0
+r4-1799,4,routine,295.000,,295.410,295.410,delivered,,4 -> 6 -> 0
+r18-1777,18,routine,295.000,,295.490,295.490,delivered,,18 -> 15 -> 6 -> 0
+r26-1789,26,routine,295.000,,295.520,,dropped,link 15->6 failed after 4,26 -> 28 -> 9 -> 18 -> 15
+r16-1774,16,routine,295.000,,295.540,295.540,delivered,,16 -> 12 -> 6 -> 0
+r17-1779,17,routine,295.000,,295.560,295.560,delivered,,17 -> 4 -> 6 -> 0
+r13-1793,13,routine,295.000,,295.580,295.580,delivered,,13 -> 6 -> 0
+r25-1788,25,routine,295.000,,295.600,295.600,delivered,,25 -> 4 -> 6 -> 0
+r2-1794,2,routine,295.000,,295.650,295.650,delivered,,2 -> 12 -> 6 -> 0
+r14-1776,14,routine,295.000,,295.670,295.670,delivered,,14 -> 6 -> 0
+r5-1770,5,routine,295.000,,295.720,295.720,delivered,,5 -> 6 -> 0
+r11-1778,11,routine,295.000,,295.830,,dropped,link 6->0 failed after 4,11 -> 18 -> 15 -> 6
+r19-1771,19,routine,295.000,,295.940,,dropped,link 6->0 failed after 4,19 -> 14 -> 6
+r8-1780,8,routine,295.000,,295.990,295.990,delivered,,8 -> 22 -> 6 -> 0
+a2-115,2,alarm,295.000,297.000,296.010,296.010,on_time,,2 -> 12 -> 6 -> 0
+r1-1785,1,routine,295.000,,296.060,296.060,delivered,,1 -> 14 -> 6 -> 0
+r24-1787,24,routine,295.000,,296.080,296.080,delivered,,24 -> 13 -> 6 -> 0
+r7-1783,7,routine,295.000,,296.130,296.130,delivered,,7 -> 18 -> 15 -> 6 -> 0
+r30-1784,30,routine,295.000,,296.150,296.150,delivered,,30 -> 18 -> 15 -> 6 -> 0
+r23-1790,23,routine,295.000,,296.170,296.170,delivered,,23 -> 13 -> 6 -> 0
+r9-1786,9,routine,295.000,,296.250,296.250,delivered,,9 -> 18 -> 15 -> 6 -> 0
+a7-113,7,alarm,295.000,297.000,296.270,296.270,on_time,,7 -> 18 -> 15 -> 6 -> 0
+r29-1781,29,routine,295.000,,296.320,296.320,delivered,,29 -> 9 -> 18 -> 15 -> 6 -> 0
+r28-1797,28,routine,295.000,,296.340,296.340,delivered,,28 -> 9 -> 18 -> 15 -> 6 -> 0
