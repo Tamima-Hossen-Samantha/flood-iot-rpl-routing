@@ -1,0 +1,5 @@
+family,scenario,cohort,routine_s,method,baseline,n_seeds_with_alarms,eligible_alarms,baseline_miss_pct,method_miss_pct,diff_pp,ci95_low_pp,ci95_high_pp,t,p_raw,pooled_diff_pp,pooled_boot_low_pp,pooled_boot_high_pp,method_better_seeds,ties,baseline_better_seeds,baseline_switches_per_run,method_switches_per_run,baseline_energy_per_run,method_energy_per_run,p_holm,significant_holm_0.05
+confirmatory,single-link,subtree,60.0,predictive,mrhof,30,299,29.635,27.702,-1.933,-8.828,4.962,-0.573,0.57085,-2.676,-7.167,1.562,11,13,6,28.9,36.2,2527.3,2583.7,1.0,no
+confirmatory,single-link,subtree,60.0,predictive,mrhof_tuned,30,299,24.394,27.702,3.308,-4.818,11.434,0.832,0.41194,2.007,-3.876,8.8,11,7,12,83.8,36.2,2720.9,2583.7,1.0,no
+confirmatory,single-link,subtree,60.0,predictive,reactive,30,299,26.164,27.702,1.538,-3.187,6.264,0.666,0.51084,1.338,-1.929,4.87,7,16,7,16.2,36.2,2580.7,2583.7,1.0,no
+confirmatory,single-link,subtree,60.0,predictive,trend,30,299,26.027,27.702,1.675,-3.536,6.887,0.657,0.51609,0.669,-3.03,4.545,7,16,7,31.5,36.2,2566.6,2583.7,1.0,no

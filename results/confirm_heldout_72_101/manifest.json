@@ -1,0 +1,126 @@
+{
+  "label": "confirm_heldout_72_101",
+  "seeds": [
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101
+  ],
+  "dry_run": false,
+  "git": {
+    "commit": "ae34e047561975673eca813a0555e4b8f6287bb1",
+    "dirty": false
+  },
+  "primary": {
+    "scenario": "single-link",
+    "routine": 60.0,
+    "cohort": "subtree",
+    "target": 17
+  },
+  "confirmatory_baselines": [
+    "mrhof",
+    "mrhof_tuned",
+    "reactive",
+    "trend"
+  ],
+  "multiplicity": "Holm over the 4 confirmatory comparisons, alpha 0.05",
+  "topology_hashes": {
+    "72": "dc04a117399d",
+    "73": "7f6501fff928",
+    "74": "cb7099d89d9d",
+    "75": "8cacce14bdc4",
+    "76": "c3e5f50d76f3",
+    "77": "0913eb1166b2",
+    "78": "75dcc99df2d0",
+    "79": "2c1c540174ee",
+    "80": "c4ce3ccc58f4",
+    "81": "7f6f1a38ae77",
+    "82": "f1ffa9905cea",
+    "83": "9fb80671dc74",
+    "84": "5e603472a691",
+    "85": "3b17061c4f55",
+    "86": "b11e78e58862",
+    "87": "c1d23de23747",
+    "88": "8618c4e71955",
+    "89": "84967676a316",
+    "90": "3ebab73a3e02",
+    "91": "12c60dbf9931",
+    "92": "01eb2610ce8d",
+    "93": "24e13237c36a",
+    "94": "bd8e0f0d6379",
+    "95": "bb3cf4d4e6f9",
+    "96": "16226038aca7",
+    "97": "b4c4ee16c600",
+    "98": "54f7457258ec",
+    "99": "9ea9ca4b768c",
+    "100": "b1feff6153c4",
+    "101": "44f52c5d75d6"
+  },
+  "frozen_settings": {
+    "routine_interval_primary_s": 60.0,
+    "routine_interval_high_load_s": 5.0,
+    "mrhof_hysteresis_default": 1.5,
+    "mrhof_tuned_hysteresis": 0.5,
+    "mrhof_tuning_grid": [
+      0.5,
+      1.0,
+      1.5
+    ],
+    "ewma_alpha": 0.3,
+    "mrhof_check_interval_s": 10.0,
+    "probe_interval_s": 15.0,
+    "max_attempts": 4,
+    "alarm_deadline_s": 2.0,
+    "predictive": {
+      "horizon_s": 30.0,
+      "slope_window_s": 45.0,
+      "min_slope_samples": 3,
+      "min_span_s": 20.0,
+      "switch_benefit_threshold": 1.0,
+      "traffic_rate_per_s": 0.2,
+      "overhead_weight": 0.5,
+      "urgency": [
+        0.0,
+        0.5,
+        0.9
+      ]
+    },
+    "reactive": {
+      "loss_threshold": 0.2,
+      "min_dwell_s": 30.0
+    },
+    "trend": {
+      "slope_threshold": 0.02
+    },
+    "reliability_hysteresis": 0.05
+  },
+  "python": "3.14.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "runtime_s": 46.3
+}
