@@ -33,8 +33,10 @@ URGENCY_DANGER = 0.9
 
 
 class PredictiveRouter(Router):
-    def __init__(self, nodes, by_id, initial_dodag, rng_link, battery, traffic=None):
-        super().__init__(nodes, by_id, initial_dodag, rng_link, battery)
+    def __init__(self, nodes, by_id, initial_dodag, rng_link, battery, traffic=None,
+                 link_sampler=None):
+        super().__init__(nodes, by_id, initial_dodag, rng_link, battery,
+                         link_sampler=link_sampler)
 
         self.etx_history: dict[int, dict[int, list]] = {}
         for nid in self.measured_etx:

@@ -1,71 +1,140 @@
-"""Degradation scenarios: stable, single-link, all-links, sensor-death."""
+"""Degradation scenarios as explicit configuration objects.
+
+A scenario is a ScenarioConfig value passed into sim.run(). There is no
+module-level mutable state: two runs with different scenarios can happen in
+the same process (dashboard, experiments) without reloading modules.
+
+Actions:
+  none           no degradation (the "stable" preset)
+  weaken-parent  link target -> its INITIAL parent degrades linearly from
+                 1x at start_s to multiplier at end_s, then stays at multiplier
+  weaken-all     every outgoing link of target degrades the same way
+  kill           target stops working at start_s (its links become unusable,
+                 it generates nothing and drops whatever it holds)
+
+Presets reproduce the four original scenarios exactly (target 17, 60..180 s,
+x4.0, death at 150 s). The flood model (rising water + elevated alarm rate
+at the target) is active for the two weaken presets, as before.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, replace
 
 from dodag import link_etx
 
-SCENARIO = "sensor-death"              # change to: single-link | all-links | sensor-death
-DEGRADE_TARGET = 17
-DEGRADE_START_S = 60.0
-DEGRADE_END_S = 180.0
-DEGRADE_MULTIPLIER = 4.0
-DEATH_TIME_S = 150.0
+ACTIONS = ("none", "weaken-parent", "weaken-all", "kill")
+PRESETS = ("stable", "single-link", "all-links", "sensor-death")
+
+DEAD_LINK_ETX = 1000.0
 
 
-def _degradation_factor(now: float) -> float:
-    if now < DEGRADE_START_S:
+@dataclass(frozen=True)
+class ScenarioConfig:
+    name: str = "stable"
+    action: str = "none"
+    target: int = 17
+    start_s: float = 60.0
+    end_s: float = 180.0
+    multiplier: float = 4.0
+    flood: bool = False          # rising-water + elevated-alarm model at target
+
+    def __post_init__(self):
+        if self.action not in ACTIONS:
+            raise ValueError(f"unknown action {self.action!r}; expected one of {ACTIONS}")
+        if self.action in ("weaken-parent", "weaken-all"):
+            if self.end_s <= self.start_s:
+                raise ValueError("end_s must be greater than start_s for weaken actions")
+            if self.multiplier < 1.0:
+                raise ValueError("multiplier must be >= 1.0")
+
+
+def preset(name: str, target: int = 17) -> ScenarioConfig:
+    """The four original scenarios, parameterised only by target sensor."""
+    if name == "stable":
+        return ScenarioConfig(name="stable", action="none", target=target)
+    if name == "single-link":
+        return ScenarioConfig(name="single-link", action="weaken-parent", target=target,
+                              start_s=60.0, end_s=180.0, multiplier=4.0, flood=True)
+    if name == "all-links":
+        return ScenarioConfig(name="all-links", action="weaken-all", target=target,
+                              start_s=60.0, end_s=180.0, multiplier=4.0, flood=True)
+    if name == "sensor-death":
+        return ScenarioConfig(name="sensor-death", action="kill", target=target,
+                              start_s=150.0)
+    raise ValueError(f"unknown preset {name!r}; expected one of {PRESETS}")
+
+
+def custom(action: str, target: int, start_s: float, end_s: float = 180.0,
+           multiplier: float = 4.0, flood: bool | None = None) -> ScenarioConfig:
+    """User-defined scenario (dashboard Stage 2). Flood model defaults to on
+    for weaken actions, matching the presets."""
+    if flood is None:
+        flood = action in ("weaken-parent", "weaken-all")
+    return ScenarioConfig(name="custom", action=action, target=target,
+                          start_s=float(start_s), end_s=float(end_s),
+                          multiplier=float(multiplier), flood=flood)
+
+
+def degradation_factor(cfg: ScenarioConfig, now: float) -> float:
+    if now < cfg.start_s:
         return 1.0
-    if now >= DEGRADE_END_S:
-        return DEGRADE_MULTIPLIER
-    f = (now - DEGRADE_START_S) / (DEGRADE_END_S - DEGRADE_START_S)
-    return 1.0 + f * (DEGRADE_MULTIPLIER - 1.0)
+    if now >= cfg.end_s:
+        return cfg.multiplier
+    f = (now - cfg.start_s) / (cfg.end_s - cfg.start_s)
+    return 1.0 + f * (cfg.multiplier - 1.0)
 
 
-def make_effective_etx(env, initial_parent: dict):
-    """Returns a function that computes effective ETX given the current scenario."""
+def is_dead(cfg: ScenarioConfig, node_id: int, now: float) -> bool:
+    return cfg.action == "kill" and node_id == cfg.target and now >= cfg.start_s
+
+
+def make_effective_etx(env, cfg: ScenarioConfig, initial_parent: dict):
+    """Return f(from_node, to_node) -> true ETX at the current sim time."""
     def effective_etx(from_node, to_node) -> float:
         base = link_etx(from_node, to_node)
         now = env.now
+        a, b = from_node.node_id, to_node.node_id
 
-        if SCENARIO == "stable":
+        if cfg.action == "weaken-parent":
+            if a == cfg.target and b == initial_parent.get(cfg.target):
+                return base * degradation_factor(cfg, now)
             return base
-
-        if SCENARIO == "single-link":
-            if from_node.node_id == DEGRADE_TARGET:
-                ip = initial_parent.get(DEGRADE_TARGET)
-                if ip is not None and to_node.node_id == ip:
-                    return base * _degradation_factor(now)
+        if cfg.action == "weaken-all":
+            if a == cfg.target:
+                return base * degradation_factor(cfg, now)
             return base
-
-        if SCENARIO == "all-links":
-            if from_node.node_id == DEGRADE_TARGET:
-                return base * _degradation_factor(now)
+        if cfg.action == "kill":
+            if (a == cfg.target or b == cfg.target) and now >= cfg.start_s:
+                return DEAD_LINK_ETX
             return base
-
-        if SCENARIO == "sensor-death":
-            if (from_node.node_id == DEGRADE_TARGET or
-                to_node.node_id == DEGRADE_TARGET) and now >= DEATH_TIME_S:
-                return 1000.0
-            return base
-
         return base
 
     return effective_etx
 
 
-def is_dead_by_scenario(node_id: int, now: float) -> bool:
-    return (SCENARIO == "sensor-death"
-            and node_id == DEGRADE_TARGET
-            and now >= DEATH_TIME_S)
+def flood_window(cfg: ScenarioConfig, lead_time_s: float) -> tuple[float, float] | None:
+    """(start, end) of the flood event at the target, or None if no flood."""
+    if not cfg.flood:
+        return None
+    return (cfg.start_s - lead_time_s, cfg.end_s)
 
 
-def describe() -> str:
-    if SCENARIO == "stable":
-        return "stable (no degradation)"
-    if SCENARIO == "single-link":
-        return (f"single-link (sensor {DEGRADE_TARGET} -> its initial parent "
-                f"degrades {DEGRADE_START_S}-{DEGRADE_END_S}s x{DEGRADE_MULTIPLIER})")
-    if SCENARIO == "all-links":
-        return (f"all-links (all sensor {DEGRADE_TARGET} outgoing links degrade "
-                f"{DEGRADE_START_S}-{DEGRADE_END_S}s x{DEGRADE_MULTIPLIER})")
-    if SCENARIO == "sensor-death":
-        return f"sensor-death (sensor {DEGRADE_TARGET} dies at t={DEATH_TIME_S}s)"
-    return SCENARIO
+def describe(cfg: ScenarioConfig) -> str:
+    if cfg.action == "none":
+        return f"{cfg.name} (no degradation)"
+    if cfg.action == "weaken-parent":
+        return (f"{cfg.name}: sensor {cfg.target} -> its initial parent degrades "
+                f"{cfg.start_s:g}-{cfg.end_s:g}s to x{cfg.multiplier:g}"
+                f"{' + flood' if cfg.flood else ''}")
+    if cfg.action == "weaken-all":
+        return (f"{cfg.name}: all outgoing links of sensor {cfg.target} degrade "
+                f"{cfg.start_s:g}-{cfg.end_s:g}s to x{cfg.multiplier:g}"
+                f"{' + flood' if cfg.flood else ''}")
+    if cfg.action == "kill":
+        return f"{cfg.name}: sensor {cfg.target} dies at t={cfg.start_s:g}s"
+    return cfg.name
+
+
+def with_target(cfg: ScenarioConfig, target: int) -> ScenarioConfig:
+    return replace(cfg, target=target)

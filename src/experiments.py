@@ -1,299 +1,233 @@
-"""Step 10: multi-seed experiment runner.
+"""Multi-seed experiment runner.
 
-Runs every (scenario x method x seed) combination, aggregates results,
-computes paired statistics, saves CSVs, and generates a comparison chart.
+Runs every (scenario x method x seed) combination by calling sim.run()
+directly (no module reloading), then writes:
 
-Output:
-  data/experiments/raw_results.csv      — one row per run
-  data/experiments/summary.csv          — per (scenario, method) mean +/- 95% CI
-  data/experiments/paired_comparisons.csv  — paired t-test per scenario
-  data/experiments/alarm_miss_comparison.png  — bar chart with error bars
+  data/experiments/<label>/raw_results.csv        one row per run
+  data/experiments/<label>/summary.csv            per (scenario, method) mean, 95% CI
+  data/experiments/<label>/paired_comparisons.csv per scenario, each method vs mrhof
+  data/experiments/<label>/alarm_outcomes.csv     one row per alarm per method
+                                                  (input for per-alarm paired tests)
+  data/experiments/<label>/alarm_miss_comparison.png
+
+Usage:
+  python src/experiments.py                         # dev seeds 42..71
+  python src/experiments.py --start 72 --count 30 --label confirm_72_101
 """
 
+from __future__ import annotations
+
+import argparse
 import csv
-import importlib
-import io
-import contextlib
 import os
 import sys
 import time
 from collections import defaultdict
-from statistics import mean, stdev
-
-import networkx as _nx
-from network import make_network as _mk
-
-def _repair_needed(seed: int) -> bool:
-    """Was network repair needed for this seed? Check by rebuilding a fresh
-    network and seeing if the raw random placement produced an unconnected graph.
-    This is a diagnostic only — the real make_network() always returns connected."""
-    # Can't easily check without duplicating logic. Simpler: just note that
-    # ALL seeds go through the same rule; we don't need to track individual
-    # repairs for the paper. Document the policy, don't track per-seed.
-    return False
 
 SRC_DIR = os.path.dirname(os.path.abspath(__file__))
 if SRC_DIR not in sys.path:
     sys.path.insert(0, SRC_DIR)
 
 import config
-import scenarios
+import scenarios as scn
 import sim
-import matplotlib.pyplot as plt
-import numpy as np
+from logging_utils import DATA_DIR
+from stats_utils import mean_ci, paired_t
 
-PROJECT_ROOT = os.path.dirname(SRC_DIR)
-DATA_DIR = os.path.join(PROJECT_ROOT, "data")
-EXPERIMENTS_DIR = os.path.join(DATA_DIR, "experiments")
-os.makedirs(EXPERIMENTS_DIR, exist_ok=True)
-
-# Config
-SCENARIOS = ["stable", "single-link", "all-links", "sensor-death"]
-METHODS = ["mrhof", "predictive"]
-NUM_SEEDS = 30
-BASE_SEED = 42
-SEEDS = list(range(BASE_SEED, BASE_SEED + NUM_SEEDS))
-T_CRIT_95 = 2.045  # two-sided, df=29
+BASELINE = "mrhof"
 
 
-def run_one(scenario: str, method: str, seed: int) -> dict:
-    """Run one combo, read the generated CSVs, return a metrics dict."""
-    config.SEED = seed
-    scenarios.SCENARIO = scenario
-    importlib.reload(sim)
-
-    with contextlib.redirect_stdout(io.StringIO()):
-        sim.run(publish_to_mqtt=False, method=method)
-
-    tag = f"{scenario}_{method}_seed{seed}"
-    msg_path = os.path.join(DATA_DIR, f"{tag}_messages.csv")
-    switch_path = os.path.join(DATA_DIR, f"{tag}_switches.csv")
-    dec_path = os.path.join(DATA_DIR, f"{tag}_predictive_decisions.csv")
-
-    routine_gen = routine_del = 0
-    alarm_gen = alarm_on = alarm_late = alarm_lost = 0
-
-    with open(msg_path, newline="", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            if row["msg_type"] == "routine":
-                routine_gen += 1
-                if row["status"] == "delivered":
-                    routine_del += 1
-            else:
-                alarm_gen += 1
-                if row["status"] == "on_time":
-                    alarm_on += 1
-                elif row["status"] == "late":
-                    alarm_late += 1
-                else:
-                    alarm_lost += 1
-
-    with open(switch_path, newline="", encoding="utf-8") as f:
-        switches = sum(1 for _ in csv.DictReader(f))
-
-    # Clean up per-run files so we don't drown in output
-    for p in (msg_path, switch_path, dec_path):
-        if os.path.exists(p):
-            os.remove(p)
-
-    return {
-        "scenario": scenario,
+def run_one(scenario_name: str, method: str, seed: int, target: int,
+            routine_interval_s: float):
+    r = sim.run(seed=seed, scenario=scn.preset(scenario_name, target=target), method=method,
+                routine_interval_s=routine_interval_s)
+    s = r.stats
+    row = {
+        "scenario": scenario_name,
         "method": method,
         "seed": seed,
-        "alarm_generated": alarm_gen,
-        "alarm_on_time": alarm_on,
-        "alarm_late": alarm_late,
-        "alarm_lost": alarm_lost,
-        "alarm_miss_pct": (alarm_late + alarm_lost) / alarm_gen * 100 if alarm_gen else 0,
-        "routine_generated": routine_gen,
-        "routine_delivered": routine_del,
-        "routine_delivery_pct": routine_del / routine_gen * 100 if routine_gen else 0,
-        "parent_switches": switches,
+        "routine_interval_s": routine_interval_s,
+        "topology_hash": r.topology_hash,
+        "alarm_generated": s["alarms_generated"],
+        "alarm_on_time": s["alarms_on_time"],
+        "alarm_late": s["alarms_late"],
+        "alarm_lost": s["alarms_lost"],
+        "alarm_suppressed": s["alarms_suppressed"],
+        "alarm_miss_pct": round(100 * r.alarm_miss_rate, 4),
+        "offered_alarm_miss_pct": round(100 * r.offered_alarm_miss_rate, 4),
+        "routine_generated": s["routine_generated"],
+        "routine_delivered": s["routine_delivered"],
+        "routine_delivery_pct": round(100 * r.routine_delivery_rate, 4),
+        "routine_suppressed": s["routine_suppressed"],
+        "parent_switches": r.total_switches,
+        "dio_sent": r.dio_sent,
+        "probes_sent": r.probes["regular_sent"] + r.probes["recovery_sent"],
+        "energy_used": round(r.energy_used, 1),
+        "operational_sensors": r.operational_sensors,
+        "broken_chains": len(r.broken_chains),
     }
+    return row, r.alarm_outcomes()
 
 
-def summarize(results):
-    groups = defaultdict(list)
-    for r in results:
-        groups[(r["scenario"], r["method"])].append(r)
-
-    summary = []
-    for (scenario, method), rows in groups.items():
-        misses = [r["alarm_miss_pct"] for r in rows]
-        routines = [r["routine_delivery_pct"] for r in rows]
-        switches = [r["parent_switches"] for r in rows]
-        n = len(misses)
-        m_mean = mean(misses)
-        m_sd = stdev(misses) if n > 1 else 0
-        m_ci = T_CRIT_95 * m_sd / (n ** 0.5) if n > 1 else 0
-        summary.append({
-            "scenario": scenario, "method": method, "n": n,
-            "alarm_miss_mean": round(m_mean, 2),
-            "alarm_miss_sd": round(m_sd, 2),
-            "alarm_miss_ci95": round(m_ci, 2),
-            "routine_delivery_mean": round(mean(routines), 2),
-            "routine_delivery_sd": round(stdev(routines) if n > 1 else 0, 2),
-            "parent_switches_mean": round(mean(switches), 1),
-            "parent_switches_sd": round(stdev(switches) if n > 1 else 0, 1),
-        })
-    return summary
-
-
-def paired_test(results):
-    by_key = defaultdict(dict)
-    for r in results:
-        by_key[(r["scenario"], r["seed"])][r["method"]] = r["alarm_miss_pct"]
-
+def summarize(rows, scenarios_, methods):
     out = []
-    for scenario in SCENARIOS:
-        diffs = []
-        for seed in SEEDS:
-            pair = by_key.get((scenario, seed), {})
-            if "mrhof" in pair and "predictive" in pair:
-                diffs.append(pair["predictive"] - pair["mrhof"])
-        if not diffs:
-            continue
-        n = len(diffs)
-        d_mean = mean(diffs)
-        d_sd = stdev(diffs) if n > 1 else 0
-        se = d_sd / (n ** 0.5) if n > 0 else 0
-        t_stat = d_mean / se if se > 0 else 0
-        out.append({
-            "scenario": scenario,
-            "n_pairs": n,
-            "mean_diff_pct": round(d_mean, 2),
-            "ci95_half": round(T_CRIT_95 * se, 2),
-            "t_stat": round(t_stat, 2),
-            "significant_p05": "YES" if abs(t_stat) > T_CRIT_95 else "no",
-            "pred_wins": sum(1 for d in diffs if d < -0.01),
-            "ties": sum(1 for d in diffs if abs(d) <= 0.01),
-            "mrhof_wins": sum(1 for d in diffs if d > 0.01),
-        })
+    for scenario in scenarios_:
+        for method in methods:
+            g = [r for r in rows if r["scenario"] == scenario and r["method"] == method]
+            if not g:
+                continue
+            m, sd, ci = mean_ci([r["alarm_miss_pct"] for r in g])
+            rm, rsd, _ = mean_ci([r["routine_delivery_pct"] for r in g])
+            sm, ssd, _ = mean_ci([r["parent_switches"] for r in g])
+            om, _, oci = mean_ci([r["offered_alarm_miss_pct"] for r in g])
+            em, _, _ = mean_ci([r["energy_used"] for r in g])
+            opm, _, _ = mean_ci([r["operational_sensors"] for r in g])
+            out.append({
+                "scenario": scenario, "method": method, "n": len(g),
+                "alarm_miss_mean": round(m, 2), "alarm_miss_sd": round(sd, 2),
+                "alarm_miss_ci95": round(ci, 2),
+                "routine_delivery_mean": round(rm, 2), "routine_delivery_sd": round(rsd, 2),
+                "parent_switches_mean": round(sm, 1), "parent_switches_sd": round(ssd, 1),
+                "offered_miss_mean": round(om, 2), "offered_miss_ci95": round(oci, 2),
+                "energy_used_mean": round(em, 1), "operational_sensors_mean": round(opm, 2),
+                "alarms_suppressed_total": sum(r["alarm_suppressed"] for r in g),
+            })
     return out
 
 
-def plot_bars(summary, out_path):
+def paired(rows, scenarios_, methods, seeds):
+    by = {(r["scenario"], r["method"], r["seed"]): r for r in rows}
+    out = []
+    for scenario in scenarios_:
+        for method in methods:
+            if method == BASELINE:
+                continue
+            diffs = []
+            for seed in seeds:
+                a = by.get((scenario, BASELINE, seed))
+                b = by.get((scenario, method, seed))
+                if a and b:
+                    diffs.append(b["alarm_miss_pct"] - a["alarm_miss_pct"])
+            if not diffs:
+                continue
+            t = paired_t(diffs)
+            out.append({
+                "scenario": scenario, "method": method, "vs": BASELINE,
+                "n_pairs": t["n"],
+                "mean_diff_pct": round(t["mean"], 2),
+                "ci95_half": round(t["ci_half"], 2),
+                "t_stat": round(t["t"], 2),
+                "significant_p05": "YES" if t["significant"] else "no",
+                "method_wins": sum(1 for d in diffs if d < -0.01),
+                "ties": sum(1 for d in diffs if abs(d) <= 0.01),
+                "baseline_wins": sum(1 for d in diffs if d > 0.01),
+            })
+    return out
+
+
+def write_csv(path, rows):
+    if not rows:
+        return
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w.writeheader()
+        w.writerows(rows)
+
+
+def plot_bars(summary, scenarios_, methods, out_path, n_seeds):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import numpy as np
+
     fig, ax = plt.subplots(figsize=(11, 6))
-    mrhof_m, mrhof_ci, pred_m, pred_ci = [], [], [], []
-    for s in SCENARIOS:
-        for row in summary:
-            if row["scenario"] == s and row["method"] == "mrhof":
-                mrhof_m.append(row["alarm_miss_mean"])
-                mrhof_ci.append(row["alarm_miss_ci95"])
-            if row["scenario"] == s and row["method"] == "predictive":
-                pred_m.append(row["alarm_miss_mean"])
-                pred_ci.append(row["alarm_miss_ci95"])
-
-    x = np.arange(len(SCENARIOS))
-    width = 0.35
-    b1 = ax.bar(x - width/2, mrhof_m, width, yerr=mrhof_ci,
-                label="MRHOF (baseline)", color="#888888", capsize=5)
-    b2 = ax.bar(x + width/2, pred_m, width, yerr=pred_ci,
-                label="Predictive (ours)", color="#2b7cf4", capsize=5)
-
+    x = np.arange(len(scenarios_))
+    width = 0.8 / len(methods)
+    for i, method in enumerate(methods):
+        means, cis = [], []
+        for s in scenarios_:
+            row = next((r for r in summary if r["scenario"] == s and r["method"] == method), None)
+            means.append(row["alarm_miss_mean"] if row else 0)
+            cis.append(row["alarm_miss_ci95"] if row else 0)
+        bars = ax.bar(x - 0.4 + width * (i + 0.5), means, width, yerr=cis,
+                      label=method, capsize=4)
+        for bar, v in zip(bars, means):
+            ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.5,
+                    f"{v:.1f}", ha="center", fontsize=8)
     ax.set_ylabel("Alarm deadline-miss ratio (%)")
-    ax.set_title(f"Alarm Miss Ratio by Scenario\n"
-                 f"{NUM_SEEDS} seeds per bar, 95% confidence intervals")
+    ax.set_title(f"Alarm miss ratio by scenario ({n_seeds} seeds, 95% CI)")
     ax.set_xticks(x)
-    ax.set_xticklabels(SCENARIOS)
+    ax.set_xticklabels(scenarios_)
     ax.legend(loc="upper left")
     ax.grid(True, axis="y", alpha=0.3)
-
-    for bar, v in zip(b1, mrhof_m):
-        ax.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.5,
-                f"{v:.1f}%", ha="center", fontsize=9)
-    for bar, v in zip(b2, pred_m):
-        ax.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.5,
-                f"{v:.1f}%", ha="center", fontsize=9)
-
     plt.tight_layout()
     plt.savefig(out_path, dpi=150)
-    print(f"Saved chart: {out_path}")
+    plt.close(fig)
 
 
 def main():
-    total = len(SCENARIOS) * len(METHODS) * len(SEEDS)
-    print(f"Running {total} experiments "
-          f"({len(SEEDS)} seeds x {len(SCENARIOS)} scenarios x {len(METHODS)} methods)")
-    print(f"Estimated 10-20 minutes.\n")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--start", type=int, default=42, help="first seed")
+    ap.add_argument("--count", type=int, default=30, help="number of seeds")
+    ap.add_argument("--label", default=None, help="output folder name")
+    ap.add_argument("--scenarios", nargs="+", default=list(scn.PRESETS))
+    ap.add_argument("--methods", nargs="+", default=list(sim.METHODS))
+    ap.add_argument("--target", type=int, default=17)
+    ap.add_argument("--routine", type=float, default=config.ROUTINE_INTERVAL_S,
+                    help="seconds between routine readings (60 primary, 5 high load)")
+    args = ap.parse_args()
 
-    results = []
-    start = time.time()
+    seeds = list(range(args.start, args.start + args.count))
+    label = args.label or f"seeds_{seeds[0]}_{seeds[-1]}_routine{args.routine:g}"
+    out_dir = os.path.join(DATA_DIR, "experiments", label)
+    os.makedirs(out_dir, exist_ok=True)
+
+    total = len(args.scenarios) * len(args.methods) * len(seeds)
+    print(f"Running {total} runs -> {out_dir}")
+    rows, alarm_rows = [], []
+    t0 = time.time()
     done = 0
-
-    for scenario in SCENARIOS:
-        for method in METHODS:
-            for seed in SEEDS:
-                r = run_one(scenario, method, seed)
-                results.append(r)
+    for scenario in args.scenarios:
+        for seed in seeds:
+            for method in args.methods:
+                row, outcomes = run_one(scenario, method, seed, args.target, args.routine)
+                rows.append(row)
+                for (sensor, gen), status in outcomes.items():
+                    alarm_rows.append({"scenario": scenario, "seed": seed, "method": method,
+                                       "sensor_id": sensor, "generated_at_s": gen,
+                                       "status": status})
                 done += 1
-                elapsed = time.time() - start
-                eta = elapsed / done * (total - done)
-                print(f"  [{done:3d}/{total}] {scenario:13s} {method:10s} "
-                      f"seed={seed}  miss={r['alarm_miss_pct']:5.1f}%  "
-                      f"(elapsed {elapsed:.0f}s, ETA {eta:.0f}s)")
+                if done % 20 == 0 or done == total:
+                    el = time.time() - t0
+                    print(f"  [{done:4d}/{total}] elapsed {el:5.0f}s, "
+                          f"ETA {el / done * (total - done):5.0f}s")
 
-    # Save raw
-    raw_csv = os.path.join(EXPERIMENTS_DIR, "raw_results.csv")
-    with open(raw_csv, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(results[0].keys()))
-        w.writeheader()
-        w.writerows(results)
+    summary = summarize(rows, args.scenarios, args.methods)
+    comps = paired(rows, args.scenarios, args.methods, seeds)
+    write_csv(os.path.join(out_dir, "raw_results.csv"), rows)
+    write_csv(os.path.join(out_dir, "summary.csv"), summary)
+    write_csv(os.path.join(out_dir, "paired_comparisons.csv"), comps)
+    write_csv(os.path.join(out_dir, "alarm_outcomes.csv"), alarm_rows)
+    plot_bars(summary, args.scenarios, args.methods,
+              os.path.join(out_dir, "alarm_miss_comparison.png"), len(seeds))
 
-    # Summarize
-    summary = summarize(results)
-    summary_csv = os.path.join(EXPERIMENTS_DIR, "summary.csv")
-    with open(summary_csv, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(summary[0].keys()))
-        w.writeheader()
-        w.writerows(summary)
-
-    print("\n" + "=" * 92)
-    print(f"SUMMARY  —  across {NUM_SEEDS} seeds (same seed range used for both methods)")
-    print("Alarm miss: mean +/- 95% CI (t-dist, df=29). Others: mean +/- SD.")
-    print("Topology rule: every seed produces a gateway-connected network")
-    print("(repair applied if initial random placement was disconnected).")
-    print("=" * 92)
-    print(f"{'Scenario':<15} {'Method':<12} {'Alarm miss %':>20} "
-          f"{'Routine deliv %':>20} {'Switches':>16}")
-    print("-" * 92)
-    for s in sorted(summary, key=lambda x: (SCENARIOS.index(x["scenario"]), x["method"])):
-        print(f"{s['scenario']:<15} {s['method']:<12} "
-              f"{s['alarm_miss_mean']:>10.1f} +/- {s['alarm_miss_ci95']:>5.1f}   "
-              f"{s['routine_delivery_mean']:>10.1f} +/- {s['routine_delivery_sd']:>5.1f}   "
-              f"{s['parent_switches_mean']:>8.1f} +/- {s['parent_switches_sd']:>4.1f}")
-
-    # Paired comparison
-    comparisons = paired_test(results)
-    comp_csv = os.path.join(EXPERIMENTS_DIR, "paired_comparisons.csv")
-    with open(comp_csv, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(comparisons[0].keys()))
-        w.writeheader()
-        w.writerows(comparisons)
-
-    print("\n" + "=" * 92)
-    print("PAIRED COMPARISON  —  predictive vs mrhof (same seed each row)")
-    print("negative mean_diff = predictive has fewer misses = predictive wins")
-    print("=" * 92)
-    print(f"{'Scenario':<15} {'Mean diff pp':>14} {'95% CI pp':>12} "
-          f"{'t-stat':>8} {'Significant?':>14} {'Pred wins':>10} {'Ties':>6} {'MRHOF wins':>12}")
-    print("-" * 92)
-    for c in sorted(comparisons, key=lambda x: SCENARIOS.index(x["scenario"])):
-        print(f"{c['scenario']:<15} {c['mean_diff_pct']:>+12.2f}%  "
-              f"+/-{c['ci95_half']:>5.2f}%   "
-              f"{c['t_stat']:>+7.2f}   {c['significant_p05']:>14}  "
-              f"{c['pred_wins']:>9}  {c['ties']:>5}  {c['mrhof_wins']:>11}")
-    print("=" * 92)
-
-    # Plot
-    plot_path = os.path.join(EXPERIMENTS_DIR, "alarm_miss_comparison.png")
-    plot_bars(summary, plot_path)
-
-    print(f"\nTotal time: {(time.time()-start)/60:.1f} minutes")
-    print(f"\nRaw data:       {raw_csv}")
-    print(f"Summary:        {summary_csv}")
-    print(f"Paired tests:   {comp_csv}")
-    print(f"Chart:          {plot_path}")
+    print(f"\nSUMMARY  routine interval {args.routine:g} s  (alarm miss %: mean +/- 95% CI)")
+    print(f"{'Scenario':<14}{'Method':<13}{'Alarm miss %':>17}{'Offered %':>10}{'Routine %':>10}"
+          f"{'Switches':>9}{'Energy':>8}{'Alive':>6}{'Suppr':>6}")
+    for s in summary:
+        print(f"{s['scenario']:<14}{s['method']:<13}"
+              f"{s['alarm_miss_mean']:>8.2f} +/- {s['alarm_miss_ci95']:<4.2f}"
+              f"{s['offered_miss_mean']:>10.2f}{s['routine_delivery_mean']:>10.2f}"
+              f"{s['parent_switches_mean']:>9.1f}{s['energy_used_mean']:>8.0f}"
+              f"{s['operational_sensors_mean']:>6.1f}{s['alarms_suppressed_total']:>6}")
+    print(f"\nPAIRED vs {BASELINE} (negative = fewer misses than {BASELINE})")
+    print(f"{'Scenario':<14}{'Method':<14}{'diff pp':>9}{'95% CI':>10}{'t':>7}{'sig':>5}"
+          f"{'W/T/L':>12}")
+    for c in comps:
+        print(f"{c['scenario']:<14}{c['method']:<14}{c['mean_diff_pct']:>+9.2f}"
+              f"{c['ci95_half']:>10.2f}{c['t_stat']:>7.2f}{c['significant_p05']:>5}"
+              f"{c['method_wins']:>5}/{c['ties']}/{c['baseline_wins']}")
+    print(f"\nDone in {(time.time() - t0) / 60:.1f} min. Files in {out_dir}")
 
 
 if __name__ == "__main__":

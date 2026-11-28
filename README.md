@@ -64,31 +64,67 @@ All four support both MRHOF and the predictive method:
 
 ## Running
 
-Requires Python 3.10+, Mosquitto broker on `localhost:1883` for the MQTT path.
+Requires Python 3.11+, and a Mosquitto broker on `localhost:1883` for the MQTT path.
 
 ```powershell
 python -m venv flood-iot
 .\flood-iot\Scripts\Activate.ps1
 pip install -r requirements.txt
 
-# Single run
-python src\sim.py predictive
-python src\sim.py mrhof
+# Tests (~5 s)
+python -m pytest -q
 
-# Full 240-run paired experiment (~1 min)
-python src\experiments.py
+# Single run: method, scenario, options
+python src\sim.py predictive single-link --seed 42
+python src\sim.py mrhof sensor-death --seed 50 --save      # write CSVs to data/
+python src\sim.py predictive single-link --mqtt            # publish to the broker
 
-# Diagnostics
-python src\diagnose_forecast.py
+# Full paired experiment, all methods (development seeds)
+python src\experiments.py --start 42 --count 30 --routine 60 --label dev_42_71_routine60
+
+# Tuned-MRHOF threshold sweep (development seeds only; already done, value frozen)
+python src\tune_mrhof.py
+
+# Locked confirmatory evaluation (see docs\evaluation_plan.md)
+python src\confirm.py --dry-run     # pipeline check on development seeds
+python src\confirm.py               # held-out seeds 72-101, run ONCE after committing the plan
+
+# Event-window metric (per-seed t-test + per-alarm McNemar)
+python src\event_metric.py --start 42 --count 30 --methods predictive reactive --baseline mrhof_tuned
+
+# Mechanism diagnostics
 python src\controlled_mechanism_test.py
 python src\persistence_ablation.py
+python src\diagnose_forecast.py
 
 # Dashboard
 streamlit run dashboard\app.py
+
+# MQTT subscriber (another terminal)
+python src\subscriber.py            # or: python src\subscriber.py alarm
 ```
 
-Outputs land in `data/` for single runs and `data/experiments/` for the
-batch runner.
+Everything under `data/` is generated output and is not committed.
+`results/` holds archived results that are referenced in the write-up.
+
+### Simulation API
+
+```python
+import sim, scenarios as scn
+r = sim.run(seed=42, scenario=scn.preset("single-link"), method="predictive")
+r.alarm_miss_rate, r.total_switches, r.alarm_outcomes()
+custom = scn.custom("weaken-all", target=9, start_s=40, end_s=140, multiplier=3.0)
+```
+
+`run()` reads no global state, so it can be called repeatedly in one process.
+
+### Common random numbers
+
+Every random draw is keyed by what is happening (message + hop + link +
+attempt for data, node + time for probes, node for traffic), not by event
+order. The same message on the same link gets the same outcome under both
+methods, so between-method differences come from routing decisions only.
+`tests/test_crn.py` enforces this.
 
 ## File layout
 
@@ -98,23 +134,30 @@ src/
   network.py                 node placement with deterministic rejection sampling
   dodag.py                   initial DODAG via Dijkstra
   routing.py                 base Router (dynamic MRHOF)
-  routing_predictive.py      PredictiveRouter with slope + urgency
+  routing_predictive.py      PredictiveRouter with slope + urgency (the proposed method)
+  routing_baselines.py       B2 tuned MRHOF, B3 reactive threshold, B4 ETX-trend trigger
+  routing_reliability.py     EXPLORATORY max delivery-probability router (not a contribution)
+  tune_mrhof.py              bounded MRHOF threshold sweep on development seeds
+  confirm.py                 locked held-out evaluation (implements docs/evaluation_plan.md)
   probing.py                 shared probing processes
   battery.py                 battery model, dead-sensor handling
-  scenarios.py               degradation schedules
+  scenarios.py               ScenarioConfig, presets, custom scenarios
   traffic.py                 routine + alarm generation, flood model
-  sensor_state.py            water level → NORMAL/WARNING/DANGER
-  sim.py                     orchestrator
-  logging_utils.py           CSV message and switch logging
+  sensor_state.py            water level -> NORMAL/WARNING/DANGER
+  crn.py                     common-random-number link sampler
+  sim.py                     run() -> RunResult, CLI, MQTT publisher
+  stats_utils.py             t critical values, paired t, exact McNemar
+  logging_utils.py           CSV headers and writers
   experiments.py             multi-seed paired batch
-  diagnose_*.py              targeted diagnostics
   event_metric.py            fixed-cohort event-window analyser
   controlled_mechanism_test.py  4-node mechanism verification
   persistence_ablation.py    isolates slope vs urgency contribution
-dashboard/
-  app.py                     Streamlit UI
-data/
-  single-run message and switch CSVs, experiment summary
+  diagnose_forecast.py       forecast skill vs persistence
+  subscriber.py              MQTT subscriber
+  legacy/                    v1 one-off diagnostics (do not run; see its README)
+tests/                       pytest suite
+dashboard/app.py             Streamlit UI
+results/                     archived results (v1 exploratory, figures)
 ```
 
 ## Honest limitations

@@ -11,10 +11,16 @@ from dodag import link_etx
 
 
 class Router:
-    def __init__(self, nodes, by_id, initial_dodag, rng_link, battery):
+    # MRHOF switch threshold (path-cost units). Subclasses may override; the
+    # predictive router keeps using config.HYSTERESIS directly (unchanged).
+    hysteresis = HYSTERESIS
+
+    def __init__(self, nodes, by_id, initial_dodag, rng_link, battery,
+                 link_sampler=None):
         self.nodes = nodes
         self.by_id = by_id
         self.rng_link = rng_link
+        self.link_sampler = link_sampler  # crn.LinkSampler or None
         self.battery = battery
         self.env = None  # set by sim
 
@@ -59,7 +65,15 @@ class Router:
     def bind_env(self, env):
         self.env = env
 
-    def simulate_attempts(self, etx_true: float) -> tuple[bool, int]:
+    def simulate_attempts(self, etx_true: float, key=None) -> tuple[bool, int]:
+        """Up to MAX_ATTEMPTS tries, each succeeding with prob 1/etx_true.
+
+        With a link_sampler and a key, the draws are common random numbers
+        (identical across methods for the same key). Without them, falls back
+        to the shared rng_link stream (used by the standalone mechanism tests).
+        """
+        if self.link_sampler is not None and key is not None:
+            return self.link_sampler.attempts(etx_true, MAX_ATTEMPTS, *key)
         if etx_true < 1:
             etx_true = 1.0
         for attempt in range(1, MAX_ATTEMPTS + 1):
@@ -114,7 +128,7 @@ class Router:
                         + self.rank.get(current_parent, math.inf))
         if best_id == current_parent:
             return current_parent
-        if current_cost - best_cost >= HYSTERESIS:
+        if current_cost - best_cost >= self.hysteresis:
             return best_id
         return current_parent
 
@@ -182,7 +196,7 @@ class Router:
                                 + self.rank.get(new_parent, math.inf)
                                 ) if new_parent is not None else math.inf
                     reason = ("hysteresis_pass"
-                              if math.isfinite(old_cost) and (old_cost - new_cost) >= HYSTERESIS
+                              if math.isfinite(old_cost) and (old_cost - new_cost) >= self.hysteresis
                               else "initial_or_forced")
                     self.log_switch(nid, old_parent, new_parent, old_cost, new_cost, reason)
                     self.parent[nid] = new_parent

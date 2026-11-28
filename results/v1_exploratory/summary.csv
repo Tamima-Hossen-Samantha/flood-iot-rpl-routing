@@ -1,0 +1,9 @@
+scenario,method,n,alarm_miss_mean,alarm_miss_sd,alarm_miss_ci95,routine_delivery_mean,routine_delivery_sd,parent_switches_mean,parent_switches_sd
+stable,mrhof,30,25.39,6.89,2.57,75.99,3.79,64.2,14.1
+stable,predictive,30,25.16,5.82,2.17,76.69,3.95,64.6,11.6
+single-link,mrhof,30,25.39,8.58,3.2,75.15,7.58,58.8,14.7
+single-link,predictive,30,24.81,9.18,3.43,75.35,7.47,65.4,13.8
+all-links,mrhof,30,26.11,9.21,3.44,74.26,7.46,64.2,12.8
+all-links,predictive,30,27.08,9.19,3.43,74.74,7.05,70.7,12.0
+sensor-death,mrhof,30,26.36,10.05,3.75,74.72,8.34,60.5,12.8
+sensor-death,predictive,30,26.38,10.07,3.76,74.73,8.21,65.5,13.4

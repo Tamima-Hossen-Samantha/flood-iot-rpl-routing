@@ -1,29 +1,40 @@
-"""Step 4: subscribes to all flood/* topics and prints what arrives."""
+"""Subscribe to every flood topic and print arrivals.
+
+Topic layout (set by sim.make_mqtt_publisher):
+    flood/<run_id>/<method>/sensor<id>/<routine|alarm>
+
+Usage:
+    python src/subscriber.py            # everything
+    python src/subscriber.py alarm      # alarms only
+"""
 
 import json
+import sys
+
 import paho.mqtt.client as mqtt
 
-BROKER = "localhost"
-PORT = 1883
+from config import BROKER, PORT
+
+ONLY_TYPE = sys.argv[1] if len(sys.argv) > 1 else None
 
 
 def on_connect(client, userdata, flags, rc, properties):
     if rc == 0:
-        print(f"Connected to broker at {BROKER}:{PORT}")
-        client.subscribe("flood/#")  # all flood topics
-        print("Subscribed to flood/#. Waiting for messages... (Ctrl+C to stop)")
+        topic = f"flood/+/+/+/{ONLY_TYPE}" if ONLY_TYPE else "flood/#"
+        client.subscribe(topic)
+        print(f"Connected to {BROKER}:{PORT}, subscribed to {topic} (Ctrl+C to stop)")
     else:
         print(f"Connection failed: rc={rc}")
 
 
 def on_message(client, userdata, msg):
     try:
-        data = json.loads(msg.payload.decode("utf-8"))
-        print(f"[{data['timestamp_s']:>6.1f}s] {msg.topic}  "
-              f"water={data['water_level_m']} m  "
-              f"hops={data['hops']}  path: {data['path']}")
+        d = json.loads(msg.payload.decode("utf-8"))
+        print(f"[{d['sim_time_s']:>7.2f}s] {d['method']:<11} sensor {d['sensor_id']:>2} "
+              f"{d['type']:<7} {d['status']:<9} water={d['water_level']:.2f} m  "
+              f"latency={d['latency_ms']:.0f} ms  hops={d['hops']}")
     except Exception:
-        print(f"[?] {msg.topic}  {msg.payload}")
+        print(f"[?] {msg.topic}  {msg.payload[:120]!r}")
 
 
 def main():

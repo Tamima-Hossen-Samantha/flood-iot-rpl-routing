@@ -1,169 +1,199 @@
 """Fixed-cohort, event-window alarm miss metric.
 
-For each seed/scenario, runs sim.run() for both methods, then reads the
-per-run messages CSVs written by sim.run() and computes:
-  - cohort: sensor DEGRADE_TARGET + its initial-DODAG descendants
-            (method-neutral: both methods share the same eligible set)
-  - window: water-rise onset to link-degradation end
-  - miss:   late OR lost
-  - test:   paired per-seed t-test, df=n-1
+Definitions (frozen in docs/evaluation_plan.md):
+  cohort   target sensor + its INITIAL-DODAG descendants. Computed from the
+           initial DODAG, which is identical for every method on a seed, so the
+           cohort is fixed before methods diverge.
+  window   flood window [start_s - 40, end_s) = [20, 180) s for the presets.
+  alarms   every scheduled alarm from a cohort sensor generated in the window,
+           matched across methods by identity (sensor, generation time).
+  miss     status is not "on_time": late, lost, or suppressed (sensor dead).
+  rate     misses / eligible alarms, per seed. Seeds with zero eligible alarms
+           have an undefined rate and are excluded (reported as "skip").
 
-Takes about 1 minute total.
+Analyses:
+  PRIMARY    per-seed paired difference (method - mrhof) in miss rate; mean,
+             95% t CI, two-sided t test. Each deployment weighs equally.
+  SECONDARY  pooled difference (all eligible alarms together) with a 95%
+             paired seed-cluster bootstrap CI (resample seeds, 5000 draws,
+             fixed RNG seed 20261128).
+  SUPPLEMENT exact McNemar on discordant alarm pairs (ignores clustering;
+             descriptive only).
+
+Usage:
+  python src/event_metric.py --start 42 --count 30            # development seeds
+  python src/event_metric.py --start 72 --count 30 --label confirm_72_101
 """
 
-import contextlib
+from __future__ import annotations
+
+import argparse
 import csv
-import io
-import math
 import os
+import random
 import sys
 from collections import defaultdict
 
 SRC_DIR = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, SRC_DIR)
+if SRC_DIR not in sys.path:
+    sys.path.insert(0, SRC_DIR)
 
-SEEDS = list(range(42, 72))
-SCENARIOS = ["single-link", "all-links"]
+import scenarios as scn
+import sim
+from config import ROUTINE_INTERVAL_S
+from logging_utils import DATA_DIR
+from traffic import FLOOD_LEAD_TIME_S
+from stats_utils import paired_t, mcnemar_exact
+
+BOOTSTRAP_DRAWS = 5000
+BOOTSTRAP_SEED = 20261128
 
 
-def reload_sim_chain():
-    """Clear sim-dependent modules so they re-pick up config.SEED next import."""
-    for mod in ['sim', 'traffic', 'routing', 'routing_predictive',
-                'probing', 'battery', 'network', 'dodag',
-                'logging_utils', 'scenarios', 'config']:
-        sys.modules.pop(mod, None)
-
-
-def initial_subtree(seed):
-    """Sensor DEGRADE_TARGET + its initial-DODAG descendants. Method-neutral."""
-    from network import make_network
-    from dodag import build_dodag
-    import scenarios as s
-    nodes = make_network(n_random=25, n_far=5, seed=seed)
-    initial = build_dodag(nodes)
+def initial_subtree(initial_parent: dict, target: int) -> set[int]:
     children = defaultdict(list)
-    for nid, info in initial.items():
-        p = info["parent"]
+    for nid, p in initial_parent.items():
         if p is not None:
             children[p].append(nid)
-    subtree = {s.DEGRADE_TARGET}
-    stack = [s.DEGRADE_TARGET]
+    sub, stack = {target}, [target]
     while stack:
         cur = stack.pop()
         for c in children.get(cur, []):
-            if c not in subtree:
-                subtree.add(c)
+            if c not in sub:
+                sub.add(c)
                 stack.append(c)
-    return subtree
+    return sub
 
 
-def event_alarms(msg_path, cohort, event_start, event_end):
-    eligible = 0
-    miss = 0
-    with open(msg_path, newline='', encoding='utf-8') as f:
-        for row in csv.DictReader(f):
-            if row['msg_type'] != 'alarm':
-                continue
-            if int(row['sensor_id']) not in cohort:
-                continue
-            t_gen = float(row['generated_at_s'])
-            if not (event_start <= t_gen < event_end):
-                continue
-            eligible += 1
-            if row['status'] in ('late', 'lost'):
-                miss += 1
-    return eligible, miss
+def window_alarms(result, cohort, start, end) -> dict:
+    """{(sensor, gen): missed?} for cohort alarms generated in [start, end)."""
+    out = {}
+    for (sensor, gen), status in result.alarm_outcomes().items():
+        if sensor in cohort and start <= float(gen) < end:
+            out[(sensor, gen)] = status != "on_time"
+    return out
 
 
-def paired_test(diffs):
-    n = len(diffs)
-    if n < 2:
-        return None
-    mean = sum(diffs) / n
-    var = sum((d - mean) ** 2 for d in diffs) / (n - 1)
-    sd = math.sqrt(var)
-    se = sd / math.sqrt(n)
-    t_crit = 2.045 if (n - 1) >= 29 else 2.131
-    return {
-        'n': n, 'mean': mean, 'sd': sd, 't': mean / se if se > 0 else 0.0,
-        'ci_half': t_crit * se, 't_crit': t_crit,
-    }
+def cluster_bootstrap(per_seed: list[tuple[int, int, int]], draws=BOOTSTRAP_DRAWS,
+                      seed=BOOTSTRAP_SEED) -> tuple[float, float, float]:
+    """per_seed = [(n_eligible, base_miss, method_miss)]. Returns
+    (pooled diff, ci_low, ci_high) in rate units, resampling whole seeds."""
+    n = sum(x[0] for x in per_seed)
+    point = (sum(x[2] for x in per_seed) - sum(x[1] for x in per_seed)) / n
+    rng = random.Random(seed)
+    k = len(per_seed)
+    vals = []
+    for _ in range(draws):
+        sample = [per_seed[rng.randrange(k)] for _ in range(k)]
+        ns = sum(x[0] for x in sample)
+        vals.append((sum(x[2] for x in sample) - sum(x[1] for x in sample)) / ns)
+    vals.sort()
+    return point, vals[int(0.025 * draws)], vals[int(0.975 * draws) - 1]
 
 
-def run_configs_and_analyze():
-    for scn in SCENARIOS:
-        print(f"\n{'='*84}")
-        print(f"FIXED-COHORT EVENT METRIC — scenario: {scn}")
-        print(f"{'='*84}")
+def analyze(scenario_name: str, seeds: list[int], method: str = "predictive",
+            target: int = 17, routine_interval_s: float = ROUTINE_INTERVAL_S,
+            quiet: bool = False, csv_path: str | None = None,
+            baseline: str = "mrhof", cohort_mode: str = "subtree",
+            cache: dict | None = None) -> dict:
+    """Paired comparison of `method` against `baseline` on the event metric.
+    cohort_mode: "subtree" (target + initial descendants; PRIMARY) or
+                 "target" (target sensor only; SECONDARY).
+    cache: optional dict reused across calls to avoid re-running identical sims."""
+    cfg = scn.preset(scenario_name, target=target)
+    start, end = scn.flood_window(cfg, FLOOD_LEAD_TIME_S) or (cfg.start_s, cfg.end_s)
 
-        pair_diffs = []
-        rows_out = []
+    diffs, rows, clusters = [], [], []
+    only_base_ok = only_method_ok = 0
+    def get(m, seed):
+        key = (scenario_name, m, seed, routine_interval_s, target)
+        if cache is not None and key in cache:
+            return cache[key]
+        r = sim.run(seed=seed, scenario=cfg, method=m, routine_interval_s=routine_interval_s)
+        if cache is not None:
+            cache[key] = r
+        return r
 
-        for seed in SEEDS:
-            # Reload to force sim to pick up the new SEED and SCENARIO
-            reload_sim_chain()
-            import config as _cfg
-            _cfg.SEED = seed
-            import scenarios as _scn
-            _scn.SCENARIO = scn
+    for seed in seeds:
+        base = get(baseline, seed)
+        meth = get(method, seed)
+        cohort = (initial_subtree(base.initial_parent, target)
+                  if cohort_mode == "subtree" else {target})
+        a = window_alarms(base, cohort, start, end)
+        b = window_alarms(meth, cohort, start, end)
+        assert a.keys() == b.keys(), "alarm schedules differ between methods"
+        if not a:
+            rows.append((seed, base.topology_hash, len(cohort), 0, 0, 0, None))
+            continue
+        for k in a:
+            if a[k] and not b[k]:
+                only_method_ok += 1
+            elif b[k] and not a[k]:
+                only_base_ok += 1
+        m_miss, p_miss = sum(a.values()), sum(b.values())
+        d = (p_miss - m_miss) / len(a)
+        diffs.append(d)
+        clusters.append((len(a), m_miss, p_miss))
+        rows.append((seed, base.topology_hash, len(cohort), len(a), m_miss, p_miss, d))
 
-            # Now import sim fresh; it grabs SEED and reads scenarios.SCENARIO
-            import sim
+    t = paired_t(diffs) if len(diffs) > 1 else None
+    boot = cluster_bootstrap(clusters) if clusters else None
+    p_mc = mcnemar_exact(only_base_ok, only_method_ok)
 
-            print(f"  seed {seed}: running...", end='', flush=True)
-            with contextlib.redirect_stdout(io.StringIO()):
-                sim.run(publish_to_mqtt=False, method="mrhof")
-                sim.run(publish_to_mqtt=False, method="predictive")
+    if csv_path:
+        os.makedirs(os.path.dirname(csv_path), exist_ok=True)
+        with open(csv_path, "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(["seed", "topology_hash", "cohort_size", "eligible_alarms",
+                        f"{baseline}_miss", f"{method}_miss", "diff_rate"])
+            for r in rows:
+                w.writerow(list(r[:6]) + ["" if r[6] is None else f"{r[6]:.6f}"])
 
-            from logging_utils import DATA_DIR
-            from traffic import FLOOD_LEAD_TIME_S
-
-            TARGET = _scn.DEGRADE_TARGET
-            EVENT_START = _scn.DEGRADE_START_S - FLOOD_LEAD_TIME_S
-            EVENT_END = _scn.DEGRADE_END_S
-
-            cohort = initial_subtree(seed)
-            m_path = os.path.join(DATA_DIR, f"{scn}_mrhof_seed{seed}_messages.csv")
-            p_path = os.path.join(DATA_DIR, f"{scn}_predictive_seed{seed}_messages.csv")
-
-            m_elig, m_miss = event_alarms(m_path, cohort, EVENT_START, EVENT_END)
-            p_elig, p_miss = event_alarms(p_path, cohort, EVENT_START, EVENT_END)
-
-            if m_elig == 0 or p_elig == 0:
-                print(f" skipped (m_elig={m_elig}, p_elig={p_elig})")
-                continue
-
-            m_rate = m_miss / m_elig
-            p_rate = p_miss / p_elig
-            diff = p_rate - m_rate
-            pair_diffs.append(diff)
-            rows_out.append((seed, len(cohort), m_elig, m_miss, m_rate,
-                             p_elig, p_miss, p_rate, diff))
-            print(f" cohort={len(cohort):>2}  "
-                  f"m={m_miss}/{m_elig}  p={p_miss}/{p_elig}  "
-                  f"diff={diff*100:+.2f}pp")
-
-        # Summary table
-        print()
-        print(f"  {'seed':>4} {'coh':>4} {'m_e':>4} {'m_m':>4} {'m_rate':>7} "
-              f"{'p_e':>4} {'p_m':>4} {'p_rate':>7} {'diff pp':>8}")
-        print("  " + "-" * 66)
-        for r in rows_out:
-            seed, csize, me, mm, mr, pe, pm, pr, d = r
-            print(f"  {seed:>4} {csize:>4} {me:>4} {mm:>4} {mr*100:>6.1f}% "
-                  f"{pe:>4} {pm:>4} {pr*100:>6.1f}% {d*100:>+7.2f}")
-
-        if pair_diffs:
-            r = paired_test(pair_diffs)
-            lo = (r['mean'] - r['ci_half']) * 100
-            hi = (r['mean'] + r['ci_half']) * 100
-            print(f"\n  Paired result across {r['n']} seeds (predictive − MRHOF):")
-            print(f"    Mean:      {r['mean']*100:+.2f} pp")
-            print(f"    95% CI:    [{lo:+.2f}, {hi:+.2f}] pp")
-            print(f"    t-stat:    {r['t']:.2f}   (t_crit={r['t_crit']:.3f})")
-            sig = 'YES' if abs(r['t']) > r['t_crit'] else 'no'
-            print(f"    Significant at p<0.05: {sig}")
+    if not quiet:
+        print(f"\n{'=' * 82}\nEVENT METRIC [{cohort_mode}] — {scenario_name}, {method} vs {baseline}, routine "
+              f"{routine_interval_s:g} s, window [{start:g}, {end:g}) s, seeds {seeds[0]}..{seeds[-1]}"
+              f"\n{'=' * 82}")
+        print(f"  {'seed':>4} {'cohort':>6} {'alarms':>6} {'m_miss':>6} {'x_miss':>6} {'diff pp':>8}")
+        for seed, _h, c, n, mm, pm, d in rows:
+            ds = f"{100 * d:+8.2f}" if d is not None else "    skip"
+            print(f"  {seed:>4} {c:>6} {n:>6} {mm:>6} {pm:>6} {ds}")
+        if t:
+            print(f"\n  PRIMARY   per-seed paired ({t['n']} seeds): mean {100 * t['mean']:+.2f} pp, "
+                  f"95% CI [{100 * (t['mean'] - t['ci_half']):+.2f}, {100 * (t['mean'] + t['ci_half']):+.2f}], "
+                  f"t={t['t']:.2f} (crit {t['t_crit']:.3f}), significant: "
+                  f"{'YES' if t['significant'] else 'no'}")
+        if boot:
+            print(f"  SECONDARY pooled: {100 * boot[0]:+.2f} pp, cluster-bootstrap 95% CI "
+                  f"[{100 * boot[1]:+.2f}, {100 * boot[2]:+.2f}]")
+        print(f"  SUPPLEMENT McNemar: only-{baseline}-delivered={only_base_ok}, "
+              f"only-{method}-delivered={only_method_ok}, exact p={p_mc:.4f}")
+    return {"t": t, "bootstrap": boot, "method": method, "baseline": baseline,
+            "base_rate_mean": (sum(r[4] / r[3] for r in rows if r[6] is not None)
+                               / max(1, sum(1 for r in rows if r[6] is not None))),
+            "method_rate_mean": (sum(r[5] / r[3] for r in rows if r[6] is not None)
+                                 / max(1, sum(1 for r in rows if r[6] is not None))), "mcnemar_p": p_mc, "only_base_ok": only_base_ok,
+            "only_method_ok": only_method_ok, "rows": rows}
 
 
-if __name__ == '__main__':
-    run_configs_and_analyze()
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--start", type=int, default=42)
+    ap.add_argument("--count", type=int, default=30)
+    ap.add_argument("--methods", nargs="+", default=["predictive"])
+    ap.add_argument("--baseline", default="mrhof")
+    ap.add_argument("--cohort", choices=["subtree", "target"], default="subtree")
+    ap.add_argument("--scenarios", nargs="+", default=["single-link", "all-links"])
+    ap.add_argument("--routine", type=float, default=ROUTINE_INTERVAL_S)
+    ap.add_argument("--label", default=None, help="write per-seed CSVs under data/experiments/<label>/")
+    args = ap.parse_args()
+    seeds = list(range(args.start, args.start + args.count))
+    for s in args.scenarios:
+        for m in args.methods:
+            path = (os.path.join(DATA_DIR, "experiments", args.label,
+                                 f"event_{args.cohort}_{s}_{m}_vs_{args.baseline}_routine{args.routine:g}.csv")
+                    if args.label else None)
+            analyze(s, seeds, method=m, routine_interval_s=args.routine, csv_path=path,
+                    baseline=args.baseline, cohort_mode=args.cohort)
+
+
+if __name__ == "__main__":
+    main()

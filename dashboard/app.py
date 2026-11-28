@@ -11,11 +11,10 @@ Stage 1 features:
 Stage 2 (next): any-sensor weaken/kill with start-time control.
 """
 
-import importlib
-import io
 import os
 import sys
-import contextlib
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import streamlit as st
 
@@ -56,99 +55,23 @@ run_clicked = st.sidebar.button("Run both methods", type="primary", use_containe
 
 
 # ---------- Sim runner ----------
-def reload_sim_chain():
-    for mod in ['sim', 'traffic', 'routing', 'routing_predictive',
-                'probing', 'battery', 'network', 'dodag',
-                'logging_utils', 'scenarios', 'config']:
-        sys.modules.pop(mod, None)
+import sim
+import scenarios as scn
 
 
 @st.cache_data(show_spinner=False)
-def run_one(method: str, scn: str, sd: int):
-    """Run one sim.run() and return stats + topology + switches."""
-    reload_sim_chain()
-    import config as _cfg
-    _cfg.SEED = sd
-    import scenarios as _scn
-    _scn.SCENARIO = scn
-    import sim
-
-    with contextlib.redirect_stdout(io.StringIO()):
-        # Patch sim.run to return stats; we call pieces directly instead
-        import simpy
-        import random
-        from network import make_network
-        from dodag import build_dodag
-        from battery import BatteryManager
-        from routing import Router
-        from routing_predictive import PredictiveRouter
-        from probing import Prober
-        from traffic import TrafficManager
-        from logging_utils import MessageLogger
-        from config import SIM_DURATION_S, DRAIN_TIME_S
-
-        env = simpy.Environment()
-        rng_traffic = random.Random(sd)
-        rng_link = random.Random(sd + 1)
-        rng_data = random.Random(sd + 2)
-
-        nodes = make_network(n_random=25, n_far=5, seed=sd)
-        initial_dodag = build_dodag(nodes)
-        by_id = {n.node_id: n for n in nodes}
-        queues = {n.node_id: simpy.Store(env) for n in nodes}
-
-        if method == "predictive":
-            router = PredictiveRouter(nodes, by_id, initial_dodag, rng_link, None)
-        else:
-            router = Router(nodes, by_id, initial_dodag, rng_link, None)
-        battery = BatteryManager(nodes, by_id, router.parent, router.rank)
-        router.battery = battery
-
-        effective_etx = _scn.make_effective_etx(env, router.initial_parent)
-        prober = Prober(nodes, by_id, router, battery, rng_link, effective_etx)
-        logger = MessageLogger()
-        log_fn = logger.make_log_fn(env)
-        traffic = TrafficManager(nodes, by_id, router, battery, queues,
-                                  rng_traffic, rng_data, effective_etx,
-                                  log_fn, lambda *a, **k: None)
-        if hasattr(router, "set_traffic"):
-            router.set_traffic(traffic)
-        router.bind_env(env)
-        prober.bind_env(env)
-        traffic.bind_env(env)
-        battery.env = env
-
-        for n in nodes:
-            env.process(traffic.forwarder(n.node_id))
-            if not n.is_gateway:
-                env.process(traffic.sensor_generator(n.node_id))
-        env.process(router.mrhof_process())
-        env.process(prober.regular_process())
-        env.process(prober.recovery_process())
-
-        env.run(until=SIM_DURATION_S + DRAIN_TIME_S)
-        traffic.drain_leftover_queues()
-
-    # Collect results
-    stats = dict(traffic.stats)
-    total_alarms = stats["alarms_generated"]
-    miss_rate = (stats["alarms_late"] + stats["alarms_lost"]) / total_alarms if total_alarms else 0
-    node_coords = [(n.node_id, n.x, n.y, n.is_gateway) for n in nodes]
-    parent_map = {nid: p for nid, p in router.parent.items()}
-    dead = list(battery.dead_sensors)
-    switches = router.total_switches
-    operational = sum(1 for n in nodes
-                      if not n.is_gateway and n.node_id not in battery.dead_sensors)
-
+def run_one(method: str, scn_name: str, sd: int):
+    """Run one simulation via sim.run() and return plain data for rendering."""
+    r = sim.run(seed=sd, scenario=scn.preset(scn_name), method=method)
     return {
-        "stats": stats,
-        "miss_rate": miss_rate,
-        "node_coords": node_coords,
-        "parent_map": parent_map,
-        "dead_sensors": dead,
-        "switches": switches,
-        "operational": operational,
-        "total_sensors": sum(1 for n in nodes if not n.is_gateway),
+        "stats": r.stats,
+        "miss_rate": r.alarm_miss_rate,
+        "node_coords": [(nid, x, y, gw) for nid, x, y, gw, _ in r.node_coords],
+        "parent_map": r.final_parent,
+        "dead_sensors": r.dead_sensors,
+        "switches": r.total_switches,
+        "operational": r.battery["total"] - len(r.dead_sensors),
+        "total_sensors": r.battery["total"],
     }
 
 

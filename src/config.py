@@ -7,7 +7,8 @@ SIM_DURATION_S = 300
 DRAIN_TIME_S = 5.0
 
 # Traffic
-ROUTINE_INTERVAL_S = 5.0
+ROUTINE_INTERVAL_S = 60.0   # one reading per minute, as in the original design (project_prompt.md)
+ROUTINE_INTERVAL_HIGH_LOAD_S = 5.0  # secondary higher-load comparison
 ALARM_PROB_PER_S = 0.01
 ALARM_DEADLINE_S = 2.0
 
