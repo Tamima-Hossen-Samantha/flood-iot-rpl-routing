@@ -35,7 +35,7 @@ The repository provides:
 
 ![Flood-IoT dashboard showing the sensor network and event controls](docs/demo/dashboard.png)
 
-**[Watch the project demonstration](YOUR_VIDEO_URL)**
+https://github.com/user-attachments/assets/68b84d1e-1297-4c9e-bb86-cee718976c09
 
 The demonstration shows scenario configuration, parent-route changes,
 alarm delivery results, and real MQTT messages received through Mosquitto
