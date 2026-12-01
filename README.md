@@ -45,12 +45,12 @@ alarm delivery results, and real MQTT messages received through Mosquitto.
 <details>
 <summary>Routing comparison results</summary>
 
-![Alarm delivery and parent-switching results for one deployment](docs/demo/image)
+![Alarm delivery and parent-switching results for one deployment](docs/demo/dashboard)
 
 Results from one deployment illustrate system behaviour.
 The multi-deployment evaluation and its uncertainty are reported below.
 
-</details>
+
 
 Gateway deliveries are published as JSON messages and received by
 a subscriber. The displayed latency and deadline status come from
