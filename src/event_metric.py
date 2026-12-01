@@ -186,6 +186,8 @@ def main():
     ap.add_argument("--label", default=None, help="write per-seed CSVs under data/experiments/<label>/")
     args = ap.parse_args()
     seeds = list(range(args.start, args.start + args.count))
+    from guard import require_clean_for
+    require_clean_for(seeds)
     for s in args.scenarios:
         for m in args.methods:
             path = (os.path.join(DATA_DIR, "experiments", args.label,

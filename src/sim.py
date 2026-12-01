@@ -132,7 +132,9 @@ def run(seed: int = SEED,
         save_dir: str | None = None,
         realtime_factor: float | None = None,
         verbose: bool = False,
-        routine_interval_s: float = ROUTINE_INTERVAL_S) -> RunResult:
+        routine_interval_s: float = ROUTINE_INTERVAL_S,
+        alarm_rate_scale: float = 1.0,
+        alarm_deadline_s: float | None = None) -> RunResult:
     """Run one simulation.
 
     seed            topology + all randomness
@@ -156,8 +158,9 @@ def run(seed: int = SEED,
     nodes = make_network(n_random=25, n_far=5, seed=seed)
     initial_dodag = build_dodag(nodes)
     by_id = {n.node_id: n for n in nodes}
-    if scenario.target not in by_id or by_id[scenario.target].is_gateway:
-        raise ValueError(f"scenario target {scenario.target} is not a sensor id")
+    for ev in scn.events(scenario):
+        if ev.action != "none" and (ev.target not in by_id or by_id[ev.target].is_gateway):
+            raise ValueError(f"scenario target {ev.target} is not a sensor id")
     queues = {n.node_id: simpy.Store(env) for n in nodes}
 
     # Initial measured-ETX noise: same draws for every method on this seed.
@@ -174,7 +177,10 @@ def run(seed: int = SEED,
     logger = MessageLogger()
     traffic = TrafficManager(nodes, by_id, router, battery, queues, seed, scenario,
                              effective_etx, logger.make_log_fn(env), on_deliver,
-                             routine_interval_s=routine_interval_s)
+                             routine_interval_s=routine_interval_s,
+                             alarm_rate_scale=alarm_rate_scale,
+                             **({"alarm_deadline_s": alarm_deadline_s}
+                                if alarm_deadline_s is not None else {}))
     if hasattr(router, "set_traffic"):
         router.set_traffic(traffic)
 
@@ -195,8 +201,9 @@ def run(seed: int = SEED,
     traffic.drain_leftover_queues()
 
     dead = set(battery.dead_sensors)
-    if scn.is_dead(scenario, scenario.target, env.now):
-        dead.add(scenario.target)
+    for ev in scn.events(scenario):
+        if scn.is_dead(scenario, ev.target, env.now):
+            dead.add(ev.target)
 
     result = RunResult(
         seed=seed, method=method, scenario=scenario,

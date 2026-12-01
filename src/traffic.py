@@ -39,7 +39,8 @@ def message_uid(msg: dict) -> str:
 class TrafficManager:
     def __init__(self, nodes, by_id, router, battery, queues, seed: int,
                  scenario: scn.ScenarioConfig, effective_etx_fn, log_fn,
-                 on_deliver=None, routine_interval_s: float = ROUTINE_INTERVAL_S):
+                 on_deliver=None, routine_interval_s: float = ROUTINE_INTERVAL_S,
+                 alarm_rate_scale: float = 1.0, alarm_deadline_s: float = ALARM_DEADLINE_S):
         self.nodes = nodes
         self.by_id = by_id
         self.router = router
@@ -53,10 +54,15 @@ class TrafficManager:
         self.env = None
         self.generation_stop_time = SIM_DURATION_S
         self.routine_interval_s = float(routine_interval_s)
+        self.alarm_prob = ALARM_PROB_PER_S * float(alarm_rate_scale)
+        self.alarm_deadline_s = float(alarm_deadline_s)
 
         self.rng_traffic = {n.node_id: keyed_rng(seed, "traffic", n.node_id) for n in nodes}
         self.rng_data = {n.node_id: keyed_rng(seed, "water", n.node_id) for n in nodes}
-        self._flood = scn.flood_window(scenario, FLOOD_LEAD_TIME_S)
+        # {target: (start, end)}; first event per target wins.
+        self._floods = {}
+        for target, start, end in scn.flood_windows(scenario, FLOOD_LEAD_TIME_S):
+            self._floods.setdefault(target, (start, end))
 
         self.stats = {
             "routine_generated": 0, "routine_delivered": 0, "routine_dropped": 0,
@@ -73,15 +79,16 @@ class TrafficManager:
     # ----- Flood event modeling -----
 
     def _in_flood_event(self, node_id: int, now: float) -> bool:
-        if self._flood is None or node_id != self.scenario.target:
+        w = self._floods.get(node_id)
+        if w is None:
             return False
-        start, end = self._flood
+        start, end = w
         return start <= now < end
 
-    def _flood_water_level(self, now: float) -> float:
+    def _flood_water_level(self, node_id: int, now: float) -> float:
         """Linear ramp from baseline to peak over FLOOD_RAMP_DURATION_S, then
         hold at peak until the flood event ends."""
-        flood_start = self._flood[0]
+        flood_start = self._floods[node_id][0]
         frac = (now - flood_start) / FLOOD_RAMP_DURATION_S
         frac = max(0.0, min(1.0, frac))
         return FLOOD_BASELINE_WATER_M + frac * (FLOOD_PEAK_WATER_M - FLOOD_BASELINE_WATER_M)
@@ -90,7 +97,7 @@ class TrafficManager:
         now = self.env.now
         rng = self.rng_data[node_id]
         if self._in_flood_event(node_id, now):
-            base = self._flood_water_level(now)
+            base = self._flood_water_level(node_id, now)
             noise = rng.uniform(-FLOOD_WATER_NOISE_M, FLOOD_WATER_NOISE_M)
             return round(max(0.5, base + noise), 2)
         return round(rng.uniform(0.5, 2.0), 2)
@@ -99,7 +106,7 @@ class TrafficManager:
         now = self.env.now
         rng = self.rng_data[node_id]
         if self._in_flood_event(node_id, now):
-            base = self._flood_water_level(now)
+            base = self._flood_water_level(node_id, now)
             noise = rng.uniform(-FLOOD_WATER_NOISE_M, FLOOD_WATER_NOISE_M)
             # An alarm firing means water observed high -> floor at WARNING.
             return round(max(ss.WARNING_LEVEL_M, base + noise), 2)
@@ -107,8 +114,8 @@ class TrafficManager:
 
     def _alarm_prob(self, node_id: int) -> float:
         if self._in_flood_event(node_id, self.env.now):
-            return min(1.0, ALARM_PROB_PER_S * FLOOD_ALARM_PROB_MULT)
-        return ALARM_PROB_PER_S
+            return min(1.0, self.alarm_prob * FLOOD_ALARM_PROB_MULT)
+        return self.alarm_prob
 
     def _set_state(self, node_id: int, water: float) -> None:
         if hasattr(self.router, "sensor_state"):
@@ -142,7 +149,7 @@ class TrafficManager:
                     self.stats["alarms_suppressed"] += 1
                     self.log({"id": f"a{node_id}-{now:.0f}", "type": "alarm",
                               "source": node_id, "generated": now,
-                              "deadline": now + ALARM_DEADLINE_S, "path": [node_id]},
+                              "deadline": now + self.alarm_deadline_s, "path": [node_id]},
                              "suppressed", "sensor dead")
                 yield self.env.timeout(1.0)
                 continue
@@ -171,7 +178,7 @@ class TrafficManager:
                     "type": "alarm",
                     "source": node_id,
                     "generated": now,
-                    "deadline": now + ALARM_DEADLINE_S,
+                    "deadline": now + self.alarm_deadline_s,
                     "water": water,
                     "path": [node_id],
                     "hop": 0,
@@ -230,7 +237,7 @@ class TrafficManager:
             self.stats["routine_delivered"] += 1
             status = "delivered"
         else:
-            if latency_s <= ALARM_DEADLINE_S:
+            if latency_s <= self.alarm_deadline_s:
                 self.stats["alarms_on_time"] += 1
                 status = "on_time"
             else:

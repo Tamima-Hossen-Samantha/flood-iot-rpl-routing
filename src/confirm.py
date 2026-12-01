@@ -145,7 +145,7 @@ def main():
     args = ap.parse_args()
     seeds = DEV_SEEDS if args.dry_run else HELDOUT_SEEDS
     rev = git_revision()
-    if not args.dry_run and rev.get("dirty"):
+    if not args.dry_run and (rev.get("dirty") or rev.get("commit") is None):
         sys.exit("Refusing the held-out run: tracked files have uncommitted changes. "
                  "Commit the locked plan and code first (git status must be clean).")
     label = "dryrun_dev_42_71" if args.dry_run else "confirm_heldout_72_101"

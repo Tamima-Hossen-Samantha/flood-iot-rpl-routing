@@ -178,6 +178,8 @@ def main():
     args = ap.parse_args()
 
     seeds = list(range(args.start, args.start + args.count))
+    from guard import require_clean_for
+    require_clean_for(seeds)
     label = args.label or f"seeds_{seeds[0]}_{seeds[-1]}_routine{args.routine:g}"
     out_dir = os.path.join(DATA_DIR, "experiments", label)
     os.makedirs(out_dir, exist_ok=True)

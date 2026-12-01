@@ -38,6 +38,10 @@ class ScenarioConfig:
     end_s: float = 180.0
     multiplier: float = 4.0
     flood: bool = False          # rising-water + elevated-alarm model at target
+    # Additional simultaneous events (dashboard "custom everything" mode).
+    # Each is a ScenarioConfig with its own action/target/times; their nested
+    # `extra` is ignored. Empty for all presets and the evaluation.
+    extra: tuple = ()
 
     def __post_init__(self):
         if self.action not in ACTIONS:
@@ -76,6 +80,19 @@ def custom(action: str, target: int, start_s: float, end_s: float = 180.0,
                           multiplier=float(multiplier), flood=flood)
 
 
+def events(cfg: ScenarioConfig) -> tuple:
+    """The primary event followed by any extra events."""
+    return (cfg,) + tuple(cfg.extra)
+
+
+def multi(event_list: list, name: str = "custom") -> ScenarioConfig:
+    """Combine several single events into one scenario (first = primary)."""
+    if not event_list:
+        return ScenarioConfig(name=name, action="none")
+    first = replace(event_list[0], name=name, extra=())
+    return replace(first, extra=tuple(replace(e, extra=()) for e in event_list[1:]))
+
+
 def degradation_factor(cfg: ScenarioConfig, now: float) -> float:
     if now < cfg.start_s:
         return 1.0
@@ -85,12 +102,40 @@ def degradation_factor(cfg: ScenarioConfig, now: float) -> float:
     return 1.0 + f * (cfg.multiplier - 1.0)
 
 
-def is_dead(cfg: ScenarioConfig, node_id: int, now: float) -> bool:
+def _is_dead_one(cfg: ScenarioConfig, node_id: int, now: float) -> bool:
     return cfg.action == "kill" and node_id == cfg.target and now >= cfg.start_s
 
 
+def is_dead(cfg: ScenarioConfig, node_id: int, now: float) -> bool:
+    if not cfg.extra:
+        return _is_dead_one(cfg, node_id, now)
+    return any(_is_dead_one(e, node_id, now) for e in events(cfg))
+
+
 def make_effective_etx(env, cfg: ScenarioConfig, initial_parent: dict):
-    """Return f(from_node, to_node) -> true ETX at the current sim time."""
+    """Return f(from_node, to_node) -> true ETX at the current sim time.
+    With extra events, a dead endpoint makes the link unusable; otherwise the
+    weakening factors of all matching events multiply."""
+    if cfg.extra:
+        evs = events(cfg)
+
+        def effective_multi(from_node, to_node) -> float:
+            base = link_etx(from_node, to_node)
+            now = env.now
+            a, b = from_node.node_id, to_node.node_id
+            factor = 1.0
+            for e in evs:
+                if e.action == "kill" and (a == e.target or b == e.target) and now >= e.start_s:
+                    return DEAD_LINK_ETX
+                if e.action == "weaken-parent" and a == e.target \
+                        and b == initial_parent.get(e.target):
+                    factor *= degradation_factor(e, now)
+                elif e.action == "weaken-all" and a == e.target:
+                    factor *= degradation_factor(e, now)
+            return base * factor
+
+        return effective_multi
+
     def effective_etx(from_node, to_node) -> float:
         base = link_etx(from_node, to_node)
         now = env.now
@@ -120,7 +165,19 @@ def flood_window(cfg: ScenarioConfig, lead_time_s: float) -> tuple[float, float]
     return (cfg.start_s - lead_time_s, cfg.end_s)
 
 
+def flood_windows(cfg: ScenarioConfig, lead_time_s: float) -> list:
+    """[(target, start, end)] for every event with the flood model on."""
+    return [(e.target, e.start_s - lead_time_s, e.end_s) for e in events(cfg) if e.flood]
+
+
 def describe(cfg: ScenarioConfig) -> str:
+    if cfg.extra:
+        return " + ".join(_describe_one(replace(e, name=f"event {i + 1}"))
+                          for i, e in enumerate(events(cfg)))
+    return _describe_one(cfg)
+
+
+def _describe_one(cfg: ScenarioConfig) -> str:
     if cfg.action == "none":
         return f"{cfg.name} (no degradation)"
     if cfg.action == "weaken-parent":

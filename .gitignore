@@ -19,3 +19,20 @@ logs/
 *.swp
 .DS_Store
 Thumbs.db
+
+
+@'
+
+flood-iot/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*
+logs/
+data/
+*.zip
+mqtt_live.jsonl
+'@ | Add-Content -Path .gitignore -Encoding utf8
